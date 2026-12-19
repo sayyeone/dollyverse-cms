@@ -79,12 +79,6 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
         {/* ================= HEADER SECTION ================= */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            {/* Eyebrow Pill Badge */}
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>PRODUK UNGGULAN</span>
-            </div>
-
             {/* Headline with Block Badge Sticker */}
             <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
               PILIH PRODUK <br />

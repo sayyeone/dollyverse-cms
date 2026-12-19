@@ -38,12 +38,6 @@ export default function AboutTeaser({ settings }) {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 flex flex-col gap-6"
           >
-            {/* Pill Eyebrow */}
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
-              <Users size={14} className="text-indigo" />
-              <span>TENTANG KAMI</span>
-            </div>
-
             {/* Heading with Lucide Sparkles */}
             <div className="space-y-2 relative">
               <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.15]">

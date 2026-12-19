@@ -223,10 +223,6 @@ export default function PelatihanView() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>KURIKULUM TERPADU</span>
-            </div>
             <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-tight">
               Materi yang Akan <span className="text-indigo">Kamu Kuasai</span>
             </h2>
@@ -279,10 +275,6 @@ export default function PelatihanView() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs border border-purple-100">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>PILIHAN KELAS</span>
-            </div>
             <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-tight">
               Pilih Program <span className="text-indigo">Sesuai Kebutuhanmu</span>
             </h2>

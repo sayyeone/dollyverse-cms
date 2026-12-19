@@ -67,12 +67,6 @@ export default function WhyUs() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 flex flex-col gap-6"
           >
-            {/* Eyebrow Pill Badge - serasi 100% dengan Cerita Kampung Dolly */}
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>KENAPA DOLLYVERSE</span>
-            </div>
-
             {/* Heading - serasi 100% font-black text-indigo */}
             <div className="space-y-1 relative">
               <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.15]">

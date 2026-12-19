@@ -47,12 +47,6 @@ export default function FAQ() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 lg:sticky lg:top-32 space-y-4"
           >
-            {/* Pill Eyebrow */}
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>PERTANYAAN UMUM</span>
-            </div>
-
             {/* Title */}
             <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.1]">
               Frequently <br />

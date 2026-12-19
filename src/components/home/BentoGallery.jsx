@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Lightbox from '../shared/Lightbox';
 import { urlFor } from '@/sanity/client';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const defaultBentoItems = [
   {
@@ -104,10 +104,6 @@ export default function BentoGallery({ sanityGallery = [] }) {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lilac/70 text-indigo font-heading font-bold text-xs uppercase tracking-wider mb-3">
-              <Sparkles size={14} />
-              Dokumentasi & Portofolio
-            </div>
             <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
               Aksi Nyata & <span className="text-indigo">Hasil Karya Kami</span>
             </h2>

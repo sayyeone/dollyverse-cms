@@ -133,12 +133,6 @@ export default function ServiceCards() {
             transition={{ duration: 0.6 }}
             className="order-1 lg:order-2 lg:col-span-4 flex flex-col gap-5 sm:gap-6"
           >
-            {/* Pill Eyebrow */}
-            <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo" />
-              <span>LAYANAN KAMI</span>
-            </div>
-
             {/* Heading */}
             <div className="relative">
               <h2 className="font-heading font-black text-4xl sm:text-5xl text-ink leading-[1.15]">
