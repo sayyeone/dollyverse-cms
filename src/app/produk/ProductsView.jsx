@@ -53,7 +53,7 @@ export default function ProductsView({ sanityProducts = [] }) {
 
   return (
     <>
-      <div className="pt-28 pb-16 bg-navy relative overflow-hidden">
+      <div className="pt-28 md:pt-32 pb-16 bg-navy relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo/20 to-violet/10" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-8">
           <motion.div
@@ -72,8 +72,8 @@ export default function ProductsView({ sanityProducts = [] }) {
       </div>
 
       <div className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
             {items.map((product, i) => (
               <motion.article
                 key={product.id}

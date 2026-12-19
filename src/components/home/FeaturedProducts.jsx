@@ -112,11 +112,11 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
         {/* ================= CAROUSEL / HORIZONTAL SCROLL CARDS ================= */}
         <div className="relative">
           
-          {/* Navigation Arrows (Float Left & Right) */}
+          {/* Navigation Arrows (Float Left & Right, never clipped on md/lg/xl) */}
           <button
             type="button"
             onClick={() => scroll('left')}
-            className="hidden md:flex absolute -left-5 top-[40%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md shadow-lg border border-purple-100 text-indigo items-center justify-center hover:bg-indigo hover:text-white transition-all duration-200 hover:scale-110 active:scale-95"
+            className="hidden md:flex absolute left-1 lg:-left-3 xl:-left-5 top-[40%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-purple-100 text-indigo items-center justify-center hover:bg-indigo hover:text-white transition-all duration-200 hover:scale-110 active:scale-95"
             aria-label="Scroll ke kiri"
           >
             <ChevronLeft size={22} />
@@ -125,7 +125,7 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
           <button
             type="button"
             onClick={() => scroll('right')}
-            className="hidden md:flex absolute -right-5 top-[40%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md shadow-lg border border-purple-100 text-indigo items-center justify-center hover:bg-indigo hover:text-white transition-all duration-200 hover:scale-110 active:scale-95"
+            className="hidden md:flex absolute right-1 lg:-right-3 xl:-right-5 top-[40%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-purple-100 text-indigo items-center justify-center hover:bg-indigo hover:text-white transition-all duration-200 hover:scale-110 active:scale-95"
             aria-label="Scroll ke kanan"
           >
             <ChevronRight size={22} />
@@ -134,7 +134,7 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
           {/* Scrollable Container */}
           <div
             ref={scrollRef}
-            className="flex gap-5 md:gap-6 overflow-x-auto pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
+            className="flex gap-4 sm:gap-5 md:gap-6 overflow-x-auto pb-8 pt-2 px-1 scrollbar-none snap-x snap-mandatory"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {products.map((item) => (
@@ -142,7 +142,7 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
                 key={item.num}
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.25 }}
-                className="shrink-0 w-64 sm:w-72 md:w-80 bg-white rounded-2xl p-3 md:p-3.5 border-2 border-navy/90 shadow-[0_8px_0_0_#2F3552] flex flex-col justify-between snap-start group"
+                className="shrink-0 w-[248px] sm:w-72 md:w-80 bg-white rounded-2xl p-3 md:p-3.5 border-2 border-navy/90 shadow-[0_8px_0_0_#2F3552] flex flex-col justify-between snap-start group"
               >
                 {/* Image Window Frame */}
                 <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-gray-100 border border-gray-200">

@@ -42,8 +42,8 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo rounded-lg"
-            aria-label="KUB Dollyverse â€” Ke Beranda"
+            className="flex items-center shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo rounded-lg"
+            aria-label="KUB Dollyverse — Ke Beranda"
           >
             <img
               src="/logo-2.png"
@@ -55,7 +55,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className={`hidden lg:flex items-center gap-1 backdrop-blur-md px-3 py-1.5 rounded-full border shadow-xs transition-colors ${
+          <div className={`hidden lg:flex items-center gap-0.5 xl:gap-1 backdrop-blur-md px-2.5 xl:px-3 py-1.5 rounded-full border shadow-xs transition-colors ${
             !solid && isDarkPage 
               ? 'bg-white/10 border-white/15 text-white' 
               : 'bg-white/80 border-gray-200/60'
@@ -66,7 +66,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 ${
+                  className={`px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 ${
                     active
                       ? (!solid && isDarkPage ? 'bg-white text-ink shadow-xs' : 'bg-ink text-white shadow-xs')
                       : (!solid && isDarkPage ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:text-ink hover:bg-black/5')

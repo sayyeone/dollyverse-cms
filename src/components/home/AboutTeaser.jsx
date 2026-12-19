@@ -72,45 +72,45 @@ export default function AboutTeaser({ settings }) {
             </div>
 
             {/* 3 Metric White Cards Row */}
-            <div className="grid grid-cols-3 gap-3 md:gap-4 pt-2">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 md:gap-4 pt-2">
               {/* Card 1 */}
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div className="bg-white p-3 sm:p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow min-w-0">
                 <div className="w-8 h-8 rounded-xl bg-lilac/70 text-indigo flex items-center justify-center mb-2">
                   <Users size={16} />
                 </div>
                 <div>
-                  <div className="font-heading font-black text-ink text-2xl md:text-3xl leading-none">
+                  <div className="font-heading font-black text-ink text-xl sm:text-2xl md:text-3xl leading-none">
                     <StatCounter value={statMembers} suffix="" />
                   </div>
-                  <div className="font-heading font-bold text-xs text-ink mt-1">anggota tim</div>
+                  <div className="font-heading font-bold text-[11px] sm:text-xs text-ink mt-1">anggota tim</div>
                   <div className="text-gray-400 font-sans text-[10px] md:text-[11px] mt-0.5 leading-tight">Pemuda RW 12</div>
                 </div>
               </div>
 
               {/* Card 2 */}
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div className="bg-white p-3 sm:p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow min-w-0">
                 <div className="w-8 h-8 rounded-xl bg-lilac/70 text-indigo flex items-center justify-center mb-2">
                   <Box size={16} />
                 </div>
                 <div>
-                  <div className="font-heading font-black text-ink text-2xl md:text-3xl leading-none">
+                  <div className="font-heading font-black text-ink text-xl sm:text-2xl md:text-3xl leading-none">
                     <StatCounter value={statLocations} suffix="" />
                   </div>
-                  <div className="font-heading font-bold text-xs text-ink mt-1">pusat produksi</div>
+                  <div className="font-heading font-bold text-[11px] sm:text-xs text-ink mt-1">pusat produksi</div>
                   <div className="text-gray-400 font-sans text-[10px] md:text-[11px] mt-0.5 leading-tight">Workshop di Sby</div>
                 </div>
               </div>
 
               {/* Card 3 */}
-              <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+              <div className="bg-white p-3 sm:p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow min-w-0">
                 <div className="w-8 h-8 rounded-xl bg-lilac/70 text-indigo flex items-center justify-center mb-2">
                   <Shirt size={16} />
                 </div>
                 <div>
-                  <div className="font-heading font-black text-ink text-2xl md:text-3xl leading-none">
+                  <div className="font-heading font-black text-ink text-xl sm:text-2xl md:text-3xl leading-none">
                     <StatCounter value={statCapacity} suffix="+" />
                   </div>
-                  <div className="font-heading font-bold text-xs text-ink mt-1">kaos / hari</div>
+                  <div className="font-heading font-bold text-[11px] sm:text-xs text-ink mt-1">kaos / hari</div>
                   <div className="text-gray-400 font-sans text-[10px] md:text-[11px] mt-0.5 leading-tight">Kapasitas sablon</div>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default function AboutTeaser({ settings }) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-6 relative flex items-center justify-center pt-8 pb-6 lg:py-0"
+            className="lg:col-span-6 relative flex items-center justify-center pt-6 pb-8 sm:pt-8 lg:py-0 px-2 sm:px-4"
           >
             <div className="relative w-full max-w-[540px] aspect-[4/3] flex items-center justify-center">
 
@@ -178,9 +178,9 @@ export default function AboutTeaser({ settings }) {
               </div>
 
               {/* 5. Right Floating Badge */}
-              <div className="absolute top-[42%] right-[-10px] z-30 bg-indigo text-white px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2">
-                <TrendingUp size={15} className="text-[#8A63FF]" />
-                <span className="text-xs font-heading font-bold">Bertumbuh Bersama</span>
+              <div className="absolute top-[42%] right-0 sm:-right-2 z-30 bg-indigo text-white px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xl flex items-center gap-1.5 sm:gap-2">
+                <TrendingUp size={15} className="text-[#8A63FF] shrink-0" />
+                <span className="text-[11px] sm:text-xs font-heading font-bold whitespace-nowrap">Bertumbuh Bersama</span>
               </div>
 
               {/* 6. MASCOT DOLLYVERSE */}
@@ -189,7 +189,7 @@ export default function AboutTeaser({ settings }) {
                 whileInView={{ y: 0, opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="absolute -bottom-8 left-2 sm:-left-4 z-30 w-36 sm:w-44 md:w-52 pointer-events-none drop-shadow-[0_15px_25px_rgba(74,60,158,0.35)]"
+                className="absolute -bottom-6 sm:-bottom-8 left-0 sm:-left-3 z-30 w-28 sm:w-44 md:w-52 pointer-events-none drop-shadow-[0_15px_25px_rgba(74,60,158,0.35)]"
               >
                 <img
                   src="/mascot-1.png"

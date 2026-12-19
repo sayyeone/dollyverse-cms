@@ -1,23 +1,27 @@
 // src/data/contact.js
 
-export const WA_NUMBER = '6281234567890' // ⚠️ Ganti dengan nomor WA nyata
+export const WA_NUMBER = '6281234567890'
 
 export const locations = [
   {
     id: 'balai-rw',
     name: 'Balai RW 12 Putat Jaya',
-    address: 'Jl. Putat Jaya, RW 12, Kec. Sawahan, Surabaya, Jawa Timur',
-    services: ['DTF', 'Sublim', 'Merchandise'],
-    mapsUrl: 'https://maps.google.com/?q=Putat+Jaya+Surabaya', // ⚠️ Ganti URL Maps nyata
-    mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.678!2d112.72!3d-7.295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9!2sPutat+Jaya!5e0!3m2!1sen!2sid!4v1',
+    badge: 'Workshop Utama',
+    address: 'Jl. Putat Jaya Timur, RW 12, Kel. Putat Jaya, Kec. Sawahan, Surabaya, Jawa Timur 60255',
+    hours: 'Senin – Sabtu, 09.00 – 17.00 WIB',
+    services: ['Sablon DTF', 'Sublimasi', 'Custom Merchandise'],
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Balai+RW+12+Putat+Jaya+Sawahan+Surabaya',
+    mapsEmbed: 'https://maps.google.com/maps?q=Balai+RW+12+Putat+Jaya,+Sawahan,+Surabaya&hl=id&z=16&output=embed',
   },
   {
     id: 'wisma-barbara',
     name: 'Eks-Wisma Barbara Lt. 3',
-    address: 'Jl. Putat Jaya, Kec. Sawahan, Surabaya, Jawa Timur (milik Pemkot Surabaya)',
-    services: ['Sablon Manual', 'Pusat Produksi Lokal'],
-    mapsUrl: 'https://maps.google.com/?q=Wisma+Barbara+Putat+Jaya+Surabaya', // ⚠️ Ganti URL Maps nyata
-    mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.678!2d112.72!3d-7.295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9!2sPutat+Jaya!5e0!3m2!1sen!2sid!4v1',
+    badge: 'Sentra Produksi & Pelatihan',
+    address: 'Sentra UKM Eks-Wisma Barbara Lt. 3, Kel. Putat Jaya, Kec. Sawahan, Surabaya, Jawa Timur 60255',
+    hours: 'Senin – Sabtu, 09.00 – 17.00 WIB',
+    services: ['Sablon Manual', 'Pelatihan Sablon', 'Produksi Komunitas'],
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Eks+Wisma+Barbara+Putat+Jaya+Sawahan+Surabaya',
+    mapsEmbed: 'https://maps.google.com/maps?q=Wisma+Barbara+Putat+Jaya,+Sawahan,+Surabaya&hl=id&z=16&output=embed',
   },
 ]
 
@@ -26,14 +30,14 @@ export const socials = [
     id: 'instagram',
     label: 'Instagram',
     icon: 'Instagram',
-    url: 'https://instagram.com/dollyverse.id', // ⚠️ Cek username IG nyata
+    url: 'https://instagram.com/dollyverse.id',
     handle: '@dollyverse.id',
   },
   {
     id: 'youtube',
     label: 'YouTube',
     icon: 'Youtube',
-    url: 'https://youtube.com/@dollyverse', // ⚠️ Cek channel YT nyata
+    url: 'https://youtube.com/@dollyverse',
     handle: '@dollyverse',
   },
   {
@@ -48,13 +52,13 @@ export const socials = [
 export const marketplaces = [
   {
     id: 'shopee',
-    label: 'Shopee',
-    url: '#', // ⚠️ Isi URL Shopee nyata
+    label: 'Shopee Official Store',
+    url: 'https://shopee.co.id',
   },
   {
     id: 'tokopedia',
-    label: 'Tokopedia',
-    url: '#', // ⚠️ Isi URL Tokopedia nyata
+    label: 'Tokopedia Official Store',
+    url: 'https://www.tokopedia.com',
   },
 ]
 

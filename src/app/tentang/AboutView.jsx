@@ -35,7 +35,7 @@ export default function AboutView() {
   return (
     <>
       {/* Page header */}
-      <div className="pt-28 pb-16 bg-navy relative overflow-hidden">
+      <div className="pt-28 md:pt-32 pb-16 bg-navy relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo/20 to-violet/10" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-8">
           <motion.div
@@ -81,7 +81,7 @@ export default function AboutView() {
               </div>
 
               {/* Ciri khas cards dengan Lucide React Icons bersih */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {features.map(({ icon: Icon, title, desc }) => (
                   <div key={title} className="p-5 rounded-2xl bg-lilac/40 border border-lilac hover:border-indigo/40 transition-colors">
                     <div className="w-10 h-10 rounded-xl bg-white text-indigo flex items-center justify-center mb-3 shadow-xs">
@@ -130,16 +130,20 @@ export default function AboutView() {
               subtitle="Pihak-pihak yang telah mendukung perjalanan KUB Dollyverse."
               className="mb-12"
             />
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {partners.map(({ name, role }) => (
-                <div
-                  key={name}
-                  className="p-5 rounded-2xl border border-lilac bg-white shadow-xs hover:border-violet transition-colors flex flex-col justify-between"
-                >
-                  <span className="font-heading font-bold text-navy text-sm">{name}</span>
-                  <span className="text-xs text-gray-400 mt-2">{role}</span>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              {partners.map((partner, idx) => {
+                const name = typeof partner === 'string' ? partner : partner.name;
+                const role = typeof partner === 'string' ? 'Mitra Pendukung' : partner.role;
+                return (
+                  <div
+                    key={name || idx}
+                    className="p-5 rounded-2xl border border-lilac bg-white shadow-xs hover:border-violet transition-colors flex flex-col justify-between"
+                  >
+                    <span className="font-heading font-bold text-navy text-sm">{name}</span>
+                    <span className="text-xs text-gray-400 mt-2">{role}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

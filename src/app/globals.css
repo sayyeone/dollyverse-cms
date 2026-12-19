@@ -7,10 +7,12 @@
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
 }
 
+html,
 body {
   color: #121316;
   background-color: #FAF9F5;
   font-family: var(--font-jakarta);
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {

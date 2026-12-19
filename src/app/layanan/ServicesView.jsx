@@ -14,7 +14,7 @@ export default function ServicesView() {
       
 
       {/* Page header */}
-      <div className="pt-24 pb-16 bg-navy relative overflow-hidden">
+      <div className="pt-28 md:pt-32 pb-16 bg-navy relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo/20 to-violet/10" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -44,7 +44,7 @@ export default function ServicesView() {
                   className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''}`}
                 >
                   {/* Icon panel */}
-                  <div className={`p-10 rounded-3xl bg-gradient-to-br from-indigo/10 to-violet/10 border border-indigo/20 flex flex-col items-start gap-4 ${i % 2 === 1 ? 'lg:order-last' : ''}`}>
+                  <div className={`p-6 sm:p-8 md:p-10 rounded-3xl bg-gradient-to-br from-indigo/10 to-violet/10 border border-indigo/20 flex flex-col items-start gap-4 ${i % 2 === 1 ? 'lg:order-last' : ''}`}>
                     <div className="w-16 h-16 rounded-2xl bg-indigo/10 flex items-center justify-center text-indigo">
                       <Icon size={32} />
                     </div>
@@ -86,7 +86,7 @@ export default function ServicesView() {
               align="center"
               className="mb-12"
             />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {orderSteps.map(({ step, title, desc }, i) => (
                 <motion.div
                   key={step}

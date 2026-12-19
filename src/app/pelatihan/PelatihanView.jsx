@@ -164,7 +164,7 @@ export default function PelatihanView() {
               </div>
 
               {/* Floating Stat Badge */}
-              <div className="absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl border border-gray-100 shadow-xl flex items-center gap-3 text-ink">
+              <div className="absolute -bottom-5 left-2 sm:-left-4 bg-white p-3.5 sm:p-4 rounded-2xl border border-gray-100 shadow-xl flex items-center gap-3 text-ink">
                 <div className="w-11 h-11 rounded-xl bg-lilac/70 text-indigo flex items-center justify-center shrink-0">
                   <Award size={22} />
                 </div>
@@ -299,11 +299,11 @@ export default function PelatihanView() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl p-8 border-2 border-navy shadow-[0_8px_0_0_#2F3552] flex flex-col justify-between"
+                className="bg-white rounded-3xl p-5 sm:p-8 border-2 border-navy shadow-[0_8px_0_0_#2F3552] flex flex-col justify-between"
               >
                 <div className="space-y-6">
                   {/* Badge & Title */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="px-3.5 py-1 rounded-full bg-[#ECE7FE] text-indigo font-heading font-bold text-xs uppercase tracking-wider">
                       {pkg.badge}
                     </span>

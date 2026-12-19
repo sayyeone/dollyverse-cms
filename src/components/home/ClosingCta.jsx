@@ -79,14 +79,14 @@ export default function ClosingCta() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-4 mt-8"
+          className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-8 w-full sm:w-auto"
         >
           {/* Button 1: WhatsApp */}
           <a
             href={buildWaUrl('Halo Dollyverse, saya ingin konsultasi dan pesan sablon/merchandise!')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-[#8A63FF] hover:bg-[#784eed] text-white font-heading font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg hover:shadow-[#8A63FF]/30 hover:scale-105 active:scale-95 transition-all duration-200"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#8A63FF] hover:bg-[#784eed] text-white font-heading font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg hover:shadow-[#8A63FF]/30 hover:scale-105 active:scale-95 transition-all duration-200"
           >
             <MessageCircle size={18} className="fill-white" />
             <span>Pesan via WhatsApp</span>
@@ -96,7 +96,7 @@ export default function ClosingCta() {
           {/* Button 2: Lihat Produk */}
           <Link
             href="/produk"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white font-heading font-bold text-sm sm:text-base transition-all duration-200 backdrop-blur-md group hover:border-white/30"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white font-heading font-bold text-sm sm:text-base transition-all duration-200 backdrop-blur-md group hover:border-white/30"
           >
             <span>Lihat Produk Kami</span>
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

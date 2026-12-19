@@ -46,12 +46,12 @@ export default function ServiceCards() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-center">
           
-          {/* ================= SISI KIRI (3 KARTU NEO-BORDER DENGAN SHADOW TEBAL) ================= */}
-          <div className="lg:col-span-8 grid sm:grid-cols-3 gap-6 relative">
+          {/* ================= SISI KIRI DI DESKTOP, BAWAH DI MOBILE/TABLET ================= */}
+          <div className="order-2 lg:order-1 lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-6 relative">
             {/* Sparkle decorative lines on top left of first card */}
-            <div className="absolute -top-6 -left-3 text-indigo text-lg font-mono font-black select-none pointer-events-none hidden sm:block">
+            <div className="absolute -top-6 -left-3 text-indigo text-lg font-mono font-black select-none pointer-events-none hidden md:block">
               彡
             </div>
 
@@ -65,15 +65,15 @@ export default function ServiceCards() {
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   whileHover={{ y: -6 }}
-                  className={`relative rounded-3xl p-6 sm:p-7 border-2 border-navy flex flex-col justify-between shadow-[0_8px_0_0_#2F3552] transition-transform duration-300 ${
+                  className={`relative rounded-3xl p-5 xl:p-7 border-2 border-navy flex flex-col justify-between shadow-[0_8px_0_0_#2F3552] transition-transform duration-300 ${
                     card.isFeatured
                       ? 'bg-[#FEF6E4]' // Cream hangat khas kartu 02
                       : 'bg-white'
                   }`}
                 >
                   {/* Top Row: Icon Box + Large Number */}
-                  <div className="flex items-start justify-between mb-8">
-                    <div className={`w-13 h-13 rounded-2xl flex items-center justify-center p-3 border border-indigo/20 shadow-xs ${
+                  <div className="flex items-start justify-between mb-6 xl:mb-8">
+                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center p-3 border border-indigo/20 shadow-xs shrink-0 ${
                       card.isFeatured ? 'bg-indigo text-white' : 'bg-[#ECE7FE] text-indigo'
                     }`}>
                       <Icon size={24} />
@@ -85,8 +85,8 @@ export default function ServiceCards() {
                   </div>
 
                   {/* Title & Desc */}
-                  <div className="space-y-3 flex-1 mb-8">
-                    <h3 className="font-heading font-black text-xl text-ink leading-tight">
+                  <div className="space-y-3 flex-1 mb-6 xl:mb-8">
+                    <h3 className="font-heading font-black text-lg xl:text-xl text-ink leading-tight">
                       {card.title}
                     </h3>
 
@@ -125,13 +125,13 @@ export default function ServiceCards() {
           </div>
 
 
-          {/* ================= SISI KANAN (HEADLINE, BODY, & TOMBOL CTA) ================= */}
+          {/* ================= SISI KANAN DI DESKTOP, ATAS DI MOBILE/TABLET ================= */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-4 flex flex-col gap-6"
+            className="order-1 lg:order-2 lg:col-span-4 flex flex-col gap-5 sm:gap-6"
           >
             {/* Pill Eyebrow */}
             <div className="inline-flex items-center gap-2 bg-[#ECE7FE] text-indigo text-xs font-heading font-extrabold px-4 py-1.5 rounded-full w-max shadow-2xs">
