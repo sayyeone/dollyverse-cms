@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { MessageCircle, MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { WA_NUMBER, buildWaUrl } from '../../data/contact'
 
 // Custom SVG Icons for Brands (Instagram, TikTok, YouTube)
 function InstagramIcon({ size = 16, className = "" }) {
@@ -58,7 +59,7 @@ export default function Footer() {
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://instagram.com/dollyverse.id"
+                href="https://www.instagram.com/dollyverse_official/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Dollyverse"
@@ -76,16 +77,16 @@ export default function Footer() {
                 <TiktokIcon size={15} />
               </a>
               <a
-                href="https://youtube.com/@dollyverse"
+                href="https://www.youtube.com/results?search_query=Dollyverse+Official"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="YouTube Dollyverse"
+                aria-label="YouTube Dollyverse Official"
                 className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#8A63FF] hover:border-[#8A63FF] transition-all duration-200"
               >
                 <YoutubeIcon size={16} />
               </a>
               <a
-                href="https://wa.me/6281234567890"
+                href={buildWaUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Dollyverse"
@@ -149,7 +150,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone size={15} className="text-[#8A63FF] shrink-0" />
-                <a href="https://wa.me/6281234567890" className="hover:text-white transition-colors">+62 812-3456-7890</a>
+                <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">+62 897-3841-304</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail size={15} className="text-[#8A63FF] shrink-0" />

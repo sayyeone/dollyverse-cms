@@ -1,6 +1,6 @@
 // src/data/contact.js
 
-export const WA_NUMBER = '6281234567890'
+export const WA_NUMBER = '628973841304'
 
 export const locations = [
   {
@@ -30,30 +30,30 @@ export const socials = [
     id: 'instagram',
     label: 'Instagram',
     icon: 'Instagram',
-    url: 'https://instagram.com/dollyverse.id',
-    handle: '@dollyverse.id',
+    url: 'https://www.instagram.com/dollyverse_official/',
+    handle: '@dollyverse_official',
   },
   {
     id: 'youtube',
     label: 'YouTube',
     icon: 'Youtube',
-    url: 'https://youtube.com/@dollyverse',
-    handle: '@dollyverse',
+    url: 'https://www.youtube.com/results?search_query=Dollyverse+Official',
+    handle: 'Dollyverse Official',
   },
   {
     id: 'whatsapp',
     label: 'WhatsApp',
     icon: 'MessageCircle',
     url: `https://wa.me/${WA_NUMBER}`,
-    handle: '+62 812-3456-7890',
+    handle: '+62 897-3841-304',
   },
 ]
 
 export const marketplaces = [
   {
     id: 'shopee',
-    label: 'Shopee Official Store',
-    url: 'https://shopee.co.id',
+    label: 'Shopee — DollyMart',
+    url: 'https://shopee.co.id/search?keyword=DollyMart',
   },
   {
     id: 'tokopedia',

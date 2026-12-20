@@ -45,7 +45,7 @@ export const settings = {
       name: 'whatsappNumber',
       title: 'Nomor WhatsApp Pemesanan (Format: 628xxxx)',
       type: 'string',
-      initialValue: '628123456789',
+      initialValue: '628973841304',
     },
   ],
 };

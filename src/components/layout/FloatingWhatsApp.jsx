@@ -1,12 +1,13 @@
 ﻿'use client';
 // src/components/layout/FloatingWhatsApp.jsx
 import { MessageCircle } from 'lucide-react'
+import { buildWaUrl } from '../../data/contact'
 
 export default function FloatingWhatsApp() {
   return (
     <a
       id="floating-whatsapp"
-      href="https://wa.me/6281234567890?text=Halo+Dollyverse%2C+saya+ingin+bertanya."
+      href={buildWaUrl('Halo Dollyverse, saya ingin bertanya.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat WhatsApp Dollyverse"
