@@ -106,27 +106,6 @@ export default function ServicesView() {
             </div>
           </div>
         </section>
-
-        {/* Kapasitas */}
-        <section className="py-16 bg-white">
-          <div className="max-w-3xl mx-auto px-4 text-center flex flex-col items-center gap-4">
-            <span className="text-xs font-semibold tracking-[0.15em] uppercase text-indigo">Kapasitas</span>
-            <h2 className="font-heading font-extrabold text-navy text-3xl md:text-4xl">
-              Hingga <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo to-violet">200 kaos/hari</span>
-            </h2>
-            <p className="text-gray-500 max-w-lg leading-relaxed">
-              Dengan mesin DTF, sublim, dan tim sablon manual yang berpengalaman, kami siap menangani pesanan kelompok mulai 10 pcs hingga ribuan pcs.
-            </p>
-            <a
-              href={buildWaUrl('Halo Dollyverse, saya ingin tanya kapasitas produksi dan estimasi waktu pengerjaan.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-indigo to-violet text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-            >
-              Diskusikan Kebutuhan Kamu
-            </a>
-          </div>
-        </section>
       </main>
     </>
   )
