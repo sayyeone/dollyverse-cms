@@ -20,7 +20,7 @@ const defaultImages = {
   mug: '/product-mug.jpg',
   'tote-bag': '/product-totebag.jpg',
   tumbler: '/product-tumbler.jpg',
-  lanyard: '/product-kaos.jpg',
+  lanyard: '/product-lanyard.jpg',
   topi: '/product-kaos.jpg',
 }
 

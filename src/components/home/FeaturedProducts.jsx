@@ -49,6 +49,12 @@ const defaultCatalog = [
     desc: 'Stainless tahan panas dingin',
     imageSrc: '/product-tumbler.jpg',
   },
+  {
+    num: '08',
+    name: 'LANYARD CUSTOM',
+    desc: 'Untuk event & ID card kantor',
+    imageSrc: '/product-lanyard.jpg',
+  },
 ];
 
 export default function FeaturedProducts({ sanityProducts = [] }) {
