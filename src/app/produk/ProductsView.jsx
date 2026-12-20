@@ -21,7 +21,7 @@ const defaultImages = {
   'tote-bag': '/product-totebag.jpg',
   tumbler: '/product-tumbler.jpg',
   lanyard: '/product-lanyard.jpg',
-  topi: '/product-kaos.jpg',
+  topi: '/product-topi.jpg',
 }
 
 export default function ProductsView({ sanityProducts = [] }) {

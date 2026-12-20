@@ -55,6 +55,12 @@ const defaultCatalog = [
     desc: 'Untuk event & ID card kantor',
     imageSrc: '/product-lanyard.jpg',
   },
+  {
+    num: '09',
+    name: 'TOPI CUSTOM',
+    desc: 'Baseball & trucker bordir/DTF',
+    imageSrc: '/product-topi.jpg',
+  },
 ];
 
 export default function FeaturedProducts({ sanityProducts = [] }) {
