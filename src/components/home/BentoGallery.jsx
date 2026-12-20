@@ -39,8 +39,8 @@ const defaultBentoItems = [
   },
   {
     id: 4,
-    title: 'Kaos Custom Satuan & Desain Otentik',
-    subtitle: 'Tanpa minimum order, melayani pesanan individu, kaos kelas, hingga apparel komunitas.',
+    title: 'Kaos Custom & Desain Otentik',
+    subtitle: 'Minimal order 10 pcs, melayani kaos kelas, panitia event, hingga apparel komunitas.',
     category: 'Katalog',
     tag: 'BEST SELLER',
     src: '/product-kaos.jpg',

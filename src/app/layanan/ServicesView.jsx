@@ -115,7 +115,7 @@ export default function ServicesView() {
               Hingga <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo to-violet">200 kaos/hari</span>
             </h2>
             <p className="text-gray-500 max-w-lg leading-relaxed">
-              Dengan mesin DTF, sublim, dan tim sablon manual yang berpengalaman, kami siap menangani pesanan dari satuan hingga ribuan pcs.
+              Dengan mesin DTF, sublim, dan tim sablon manual yang berpengalaman, kami siap menangani pesanan kelompok mulai 10 pcs hingga ribuan pcs.
             </p>
             <a
               href={buildWaUrl('Halo Dollyverse, saya ingin tanya kapasitas produksi dan estimasi waktu pengerjaan.')}

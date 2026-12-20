@@ -118,7 +118,7 @@ export default function Footer() {
               Layanan Kami
             </h4>
             <ul className="space-y-2.5 font-sans text-xs sm:text-sm text-white/60">
-              <li><Link href="/layanan" className="hover:text-white transition-colors">Kaos Satuan</Link></li>
+              <li><Link href="/layanan" className="hover:text-white transition-colors">Kaos Custom (Min. 10 Pcs)</Link></li>
               <li><Link href="/layanan" className="hover:text-white transition-colors">Pesanan Kelompok / Seragam</Link></li>
               <li><Link href="/pelatihan" className="hover:text-white transition-colors">Pelatihan Sablon</Link></li>
             </ul>

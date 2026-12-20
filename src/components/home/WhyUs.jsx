@@ -39,7 +39,7 @@ const features = [
     num: '05',
     icon: Settings,
     title: 'Produksi Fleksibel',
-    desc: 'Melayani pemesanan dari satuan hingga jumlah besar.',
+    desc: 'Melayani pemesanan kelompok mulai 10 pcs hingga jumlah besar.',
   },
   {
     num: '06',

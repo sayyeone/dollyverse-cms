@@ -7,7 +7,7 @@ export const products = [
     name: 'Kaos Custom',
     slug: 'kaos-custom',
     category: 'Sablon Digital',
-    description: 'Kaos custom satuan atau kelompok dengan teknik DTF dan sublim. Desain bebas, warna tajam, dan tahan lama.',
+    description: 'Kaos custom kelompok minimal 10 pcs dengan teknik DTF dan sublim. Desain bebas, warna tajam, dan tahan lama.',
     price: 55000,
     priceLabel: 'mulai dari',
     badge: 'Best Seller',

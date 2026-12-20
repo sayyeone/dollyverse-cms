@@ -6,8 +6,8 @@ import { Plus, Minus } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'Apakah bisa pesan kaos custom satuan tanpa minimal order?',
-    a: 'Bisa banget! Kami melayani pesanan mulai dari 1 pcs menggunakan teknologi cetak DTF (Direct to Film) berkualitas tinggi dengan harga yang sangat ramah kantong.',
+    q: 'Berapa minimal order untuk pesan kaos custom di Dollyverse?',
+    a: 'Untuk saat ini kami belum melayani pemesanan satuan. Minimal pemesanan kaos custom adalah 10 pcs (sistem kelompok/komunitas) menggunakan teknik cetak DTF atau sablon manual berkualitas.',
   },
   {
     q: 'Teknik sablon apa saja yang tersedia di KUB Dollyverse?',
@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Berapa lama proses pengerjaan pesanan kaos atau merchandise?',
-    a: 'Untuk pesanan satuan (1-5 pcs), biasanya selesai dalam 1-2 hari kerja. Untuk pesanan kelompok/seragam partai banyak, estimasi pengerjaan 3-7 hari kerja tergantung kuantitas dan antrean.',
+    a: 'Untuk pesanan kelompok kecil (mulai 10 pcs), biasanya selesai dalam 3-5 hari kerja. Untuk pesanan seragam partai banyak, estimasi pengerjaan 5-7 hari kerja tergantung kuantitas dan antrean.',
   },
   {
     q: 'Bagaimana jika saya belum punya desain yang siap cetak?',

@@ -2,19 +2,19 @@
 
 export const services = [
   {
-    id: 'kaos-satuan',
+    id: 'kaos-custom',
     icon: 'Shirt',
-    title: 'Kaos Satuan',
-    description: 'Pesan mulai 1 pcs tanpa minimum order. Cocok untuk hadiah, souvenir, atau ekspresi diri.',
+    title: 'Kaos Custom (Min. 10 Pcs)',
+    description: 'Pemesanan kaos custom minimal 10 pcs. Cocok untuk kaos kelas, panitia event, atau komunitas.',
     detail: [
-      'Minimal order 1 pcs',
+      'Minimal order 10 pcs (pemesanan kelompok)',
       'Teknik DTF (full color, detail tinggi)',
       'Teknik sublim (warna cerah, tahan lama)',
       'Pilihan bahan cotton combed 24s, 30s',
       'Ukuran S–3XL',
       'Estimasi 3–5 hari kerja',
     ],
-    waText: 'Halo Dollyverse, saya ingin pesan kaos satuan. Bisa bantu saya?',
+    waText: 'Halo Dollyverse, saya ingin pesan kaos custom (minimal 10 pcs). Bisa bantu saya?',
   },
   {
     id: 'pesanan-kelompok',

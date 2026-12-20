@@ -11,7 +11,7 @@ const marqueeItems = [
   '★',
   'DARI KAMPUNG DOLLY',
   '★',
-  'KAOS CUSTOM SATUAN',
+  'KAOS CUSTOM MIN. 10 PCS',
   '★',
   'MERCHANDISE TERJANGKAU',
   '★',

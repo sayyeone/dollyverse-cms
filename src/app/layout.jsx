@@ -17,7 +17,7 @@ const montserrat = Montserrat({
 
 export const metadata = {
   title: 'KUB Dollyverse | Jagonya Sablon Digital Murah di Surabaya',
-  description: 'Kelompok usaha bersama pemuda RW 12 Putat Jaya, Surabaya. Sablon kaos custom satuan, merchandise, dan pelatihan sablon.',
+  description: 'Kelompok usaha bersama pemuda RW 12 Putat Jaya, Surabaya. Sablon kaos custom mulai 10 pcs, merchandise, dan pelatihan sablon.',
 };
 
 export default function RootLayout({ children }) {

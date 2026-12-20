@@ -11,8 +11,8 @@ import { Shirt, Coins, Palette, Zap } from 'lucide-react'
 const features = [
   { 
     icon: Shirt, 
-    title: 'Custom Satuan', 
-    desc: 'Mulai 1 pcs, tanpa minimal order.' 
+    title: 'Minimal 10 Pcs', 
+    desc: 'Melayani pesanan kelompok mulai 10 pcs.' 
   },
   { 
     icon: Coins, 

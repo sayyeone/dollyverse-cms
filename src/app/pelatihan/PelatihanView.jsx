@@ -40,7 +40,7 @@ const curriculum = [
   {
     step: '04',
     title: 'Finishing & Strategi Usaha',
-    desc: 'Quality control, packaging kaos, kalkulasi HPP produk, serta trik pemasaran kaos custom satuan hingga pesanan massal.',
+    desc: 'Quality control, packaging kaos, kalkulasi HPP produk, serta trik pemasaran kaos custom komunitas hingga pesanan massal.',
     icon: Award,
   },
 ];

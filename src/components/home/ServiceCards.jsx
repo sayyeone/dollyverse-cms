@@ -8,8 +8,8 @@ const serviceCards = [
   {
     num: '01',
     icon: Shirt,
-    title: 'Kaos Satuan',
-    desc: 'Pesan mulai 1 pcs tanpa minimum order. Cocok untuk hadiah, souvenir, atau ekspresi diri.',
+    title: 'Kaos Custom (Min. 10 Pcs)',
+    desc: 'Pemesanan kaos custom minimal 10 pcs. Cocok untuk kaos kelas, panitia event, atau komunitas.',
     isFeatured: false,
     lineColor: 'bg-gold',
   },
