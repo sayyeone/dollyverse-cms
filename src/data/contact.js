@@ -55,11 +55,6 @@ export const marketplaces = [
     label: 'Shopee — DollyMart',
     url: 'https://shopee.co.id/search?keyword=DollyMart',
   },
-  {
-    id: 'tokopedia',
-    label: 'Tokopedia Official Store',
-    url: 'https://www.tokopedia.com',
-  },
 ]
 
 export function buildWaUrl(text = 'Halo Dollyverse, saya ingin bertanya. Bisa bantu saya?') {
