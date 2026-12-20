@@ -17,19 +17,19 @@ const defaultCatalog = [
     num: '02',
     name: 'POLO SHIRT',
     desc: 'Untuk komunitas dan kantor',
-    imageSrc: '/mockup-1.png',
+    imageSrc: '/product-polo.jpg',
   },
   {
     num: '03',
     name: 'HOODIE',
     desc: 'Nyaman, desain bebas',
-    imageSrc: '/product-kaos.png',
+    imageSrc: '/product-hoodie.jpg',
   },
   {
     num: '04',
     name: 'JERSEY',
     desc: 'Untuk tim dan event',
-    imageSrc: '/product-kaos.png',
+    imageSrc: '/product-jersey.jpg',
   },
   {
     num: '05',
