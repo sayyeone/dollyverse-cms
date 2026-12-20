@@ -11,7 +11,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Navbar />
+      <Navbar darkHero activePath="/tentang" />
       <main className="flex-1">
         <AboutView />
       </main>

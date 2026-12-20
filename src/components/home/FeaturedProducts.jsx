@@ -80,7 +80,7 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             {/* Headline with Block Badge Sticker */}
-            <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
+            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-ink leading-tight">
               PILIH PRODUK <br />
               <span className="inline-block bg-[#8A63FF] text-white px-4 py-1 rounded-xl shadow-sm -rotate-1 mt-1">
                 CUSTOMMU.

@@ -69,7 +69,7 @@ export default function WhyUs() {
           >
             {/* Heading - serasi 100% font-black text-indigo */}
             <div className="space-y-1 relative">
-              <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.15]">
+              <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[44px] text-ink leading-[1.15]">
                 Beda dari <br />
                 <span className="text-indigo">yang Lain</span>
               </h2>

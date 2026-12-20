@@ -27,7 +27,7 @@ export default function SectionHeading({
         </span>
       )}
       <h2
-        className={`font-heading font-extrabold text-3xl md:text-4xl lg:text-5xl leading-tight ${textColor}`}
+        className={`font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl xl:text-[42px] leading-tight ${textColor}`}
       >
         {title}
       </h2>

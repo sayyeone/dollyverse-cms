@@ -2,19 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-montserrat: 'Montserrat', sans-serif;
-  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
-}
-
 html,
 body {
   color: #121316;
   background-color: #FAF9F5;
-  font-family: var(--font-jakarta);
+  font-family: var(--font-jakarta), sans-serif;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-montserrat);
+  font-family: var(--font-montserrat), sans-serif;
 }

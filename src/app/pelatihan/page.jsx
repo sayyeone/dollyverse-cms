@@ -11,7 +11,7 @@ export const metadata = {
 export default function PelatihanPage() {
   return (
     <>
-      <Navbar />
+      <Navbar darkHero activePath="/pelatihan" />
       <main className="flex-1">
         <PelatihanView />
       </main>

@@ -31,7 +31,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar activePath="/" />
       <main className="flex-1">
         {/* 1. Hero Section tetap orisinil milik Anda */}
         <Hero settings={settings} />

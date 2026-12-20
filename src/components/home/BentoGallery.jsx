@@ -104,7 +104,7 @@ export default function BentoGallery({ sanityGallery = [] }) {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-ink leading-tight">
+            <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[44px] text-ink leading-tight">
               Aksi Nyata & <span className="text-indigo">Hasil Karya Kami</span>
             </h2>
             <p className="text-gray-600 font-sans text-sm md:text-base mt-2 max-w-xl">

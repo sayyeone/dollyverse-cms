@@ -16,16 +16,17 @@ const navLinks = [
   { href: '/kontak', label: 'Kontak' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ darkHero = false, activePath = '/' }) {
   const scrollY = useScrollPosition()
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
+  const currentPath = pathname || activePath
 
   // Close menu on route change
-  useEffect(() => setMenuOpen(false), [pathname])
+  useEffect(() => setMenuOpen(false), [currentPath])
 
   const solid = scrollY > 20
-  const isDarkPage = pathname !== '/' // Halaman selain beranda memiliki header gelap (navy)
+  const useDarkTopStyle = !solid && darkHero
 
   return (
     <>
@@ -33,9 +34,9 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           solid
             ? 'bg-white/95 backdrop-blur-md shadow-sm py-2.5 border-b border-gray-200/60'
-            : isDarkPage
+            : darkHero
             ? 'bg-navy/80 backdrop-blur-md py-3 md:py-4 border-b border-white/10'
-            : 'bg-transparent py-4 md:py-5'
+            : 'bg-transparent py-3.5 md:py-4'
         }`}
       >
         <nav className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
@@ -48,28 +49,28 @@ export default function Navbar() {
             <img
               src="/logo-2.png"
               alt="Logo KUB Dollyverse"
-              className={`h-9 md:h-11 w-auto object-contain transition-all duration-200 group-hover:scale-105 ${
-                !solid && isDarkPage ? 'brightness-0 invert' : ''
+              className={`h-8 sm:h-9 md:h-10 w-auto object-contain transition-all duration-200 group-hover:scale-105 ${
+                useDarkTopStyle ? 'brightness-0 invert' : ''
               }`}
             />
           </Link>
 
           {/* Desktop Nav Links */}
           <div className={`hidden lg:flex items-center gap-0.5 xl:gap-1 backdrop-blur-md px-2.5 xl:px-3 py-1.5 rounded-full border shadow-xs transition-colors ${
-            !solid && isDarkPage 
-              ? 'bg-white/10 border-white/15 text-white' 
-              : 'bg-white/80 border-gray-200/60'
+            useDarkTopStyle
+              ? 'bg-white/10 border-white/15 text-white'
+              : 'bg-white/85 border-gray-200/70 text-ink'
           }`}>
             {navLinks.map((link) => {
-              const active = pathname === link.href
+              const active = currentPath === link.href
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 ${
                     active
-                      ? (!solid && isDarkPage ? 'bg-white text-ink shadow-xs' : 'bg-ink text-white shadow-xs')
-                      : (!solid && isDarkPage ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:text-ink hover:bg-black/5')
+                      ? (useDarkTopStyle ? 'bg-white text-ink shadow-xs' : 'bg-ink text-white shadow-xs')
+                      : (useDarkTopStyle ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:text-ink hover:bg-black/5')
                   }`}
                 >
                   {link.label}
@@ -83,7 +84,7 @@ export default function Navbar() {
             <Link
               href="/produk"
               className={`hidden sm:inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full shadow-xs hover:shadow-md transition-all duration-200 ${
-                !solid && isDarkPage
+                useDarkTopStyle
                   ? 'bg-[#8A63FF] hover:bg-[#784eed] text-white'
                   : 'bg-ink hover:bg-navy text-white'
               }`}
@@ -97,7 +98,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen(true)}
               className={`lg:hidden p-2 rounded-xl transition-colors ${
-                !solid && isDarkPage ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-black/5'
+                useDarkTopStyle ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-black/5'
               }`}
               aria-label="Buka menu navigasi"
             >
@@ -112,9 +113,8 @@ export default function Navbar() {
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         links={navLinks}
-        currentPath={pathname}
+        currentPath={currentPath}
       />
     </>
   )
 }
-

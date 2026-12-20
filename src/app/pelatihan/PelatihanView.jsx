@@ -105,7 +105,7 @@ export default function PelatihanView() {
               </div>
 
               {/* Title */}
-              <h1 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1]">
+              <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl text-white leading-[1.12]">
                 Belajar Sablon <br />
                 <span className="text-[#8A63FF] relative inline-block">
                   Dari Nol Sampai Buka Usaha.

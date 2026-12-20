@@ -58,7 +58,7 @@ export default function ClosingCta() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="space-y-1"
         >
-          <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
+          <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-white leading-tight">
             Yuk, Wujudkan Desainmu <br />
             <span className="text-[#8A63FF] relative inline-block">
               Bersama Kami

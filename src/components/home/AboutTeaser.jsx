@@ -40,7 +40,7 @@ export default function AboutTeaser({ settings }) {
           >
             {/* Heading with Lucide Sparkles */}
             <div className="space-y-2 relative">
-              <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-ink leading-[1.15]">
+              <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[44px] text-ink leading-[1.15]">
                 Cerita tentang <br />
                 <span className="text-indigo">Kampung Dolly</span>
                 <span className="inline-flex items-center ml-2 text-violet align-middle">

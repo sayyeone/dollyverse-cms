@@ -48,7 +48,7 @@ export default function FAQ() {
             className="lg:col-span-5 lg:sticky lg:top-32 space-y-4"
           >
             {/* Title */}
-            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.1]">
+            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl text-ink leading-[1.1]">
               Frequently <br />
               <span className="text-indigo">asked</span> <br />
               questions

@@ -25,7 +25,7 @@ export default async function ProductsPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar darkHero activePath="/produk" />
       <main className="flex-1">
         <ProductsView sanityProducts={sanityProducts} />
       </main>

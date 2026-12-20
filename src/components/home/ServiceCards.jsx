@@ -135,7 +135,7 @@ export default function ServiceCards() {
           >
             {/* Heading */}
             <div className="relative">
-              <h2 className="font-heading font-black text-4xl sm:text-5xl text-ink leading-[1.15]">
+              <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[44px] text-ink leading-[1.15]">
                 Apa yang Bisa <br />
                 <span className="text-indigo">Kami Bantu?</span>
                 <span className="inline-block ml-3 text-gold text-2xl md:text-3xl font-mono select-none">

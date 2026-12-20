@@ -11,7 +11,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
+      <Navbar darkHero activePath="/kontak" />
       <main className="flex-1">
         <ContactView />
       </main>
