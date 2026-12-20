@@ -4,8 +4,8 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import ServicesView from './ServicesView';
 
 export const metadata = {
-  title: 'Layanan & Pelatihan — KUB Dollyverse',
-  description: 'Layanan sablon digital DTF, sublim, sablon manual, dan pelatihan wirausaha sablon KUB Dollyverse Surabaya.',
+  title: 'Layanan Custom Sablon — KUB Dollyverse',
+  description: 'Layanan sablon digital DTF, sublimasi, sablon manual, dan custom merchandise KUB Dollyverse Surabaya.',
 };
 
 export default function ServicesPage() {

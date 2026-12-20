@@ -62,7 +62,6 @@ export default function ProductsView({ sanityProducts = [] }) {
             transition={{ duration: 0.6 }}
           >
             <SectionHeading
-              eyebrow="Produk Kami"
               title="Custom Sesukamu, Mulai 10 Pcs"
               subtitle="Pilih produk, chat WhatsApp, dan kami siap bantu wujudkan desainmu."
               light

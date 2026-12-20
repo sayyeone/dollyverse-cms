@@ -1,9 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { 
-  GraduationCap, 
   CheckCircle2, 
   MapPin, 
   Calendar, 
@@ -98,12 +96,6 @@ export default function PelatihanView() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7 space-y-6"
             >
-              {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 text-[#8A63FF] text-xs font-heading font-extrabold uppercase tracking-wider">
-                <GraduationCap size={15} />
-                <span>PROGRAM PEMBERDAYAAN & EDUKASI</span>
-              </div>
-
               {/* Title */}
               <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl text-white leading-[1.12]">
                 Belajar Sablon <br />

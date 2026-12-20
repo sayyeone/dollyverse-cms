@@ -20,7 +20,6 @@ export default function ContactView() {
             transition={{ duration: 0.6 }}
           >
             <SectionHeading
-              eyebrow="Hubungi Kami"
               title="Yuk, Ngobrol dengan Kami"
               subtitle="Kami senang mendengar cerita dan kebutuhanmu. Chat WhatsApp atau datang langsung ke workshop produksi kami di Surabaya."
               light
@@ -34,7 +33,6 @@ export default function ContactView() {
         <section className="py-16 sm:py-20 md:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
             <SectionHeading
-              eyebrow="Lokasi Produksi"
               title="Dua Pusat Produksi Terpadu"
               subtitle="Kunjungi langsung workshop sablon digital dan sentra pelatihan sablon manual KUB Dollyverse di Putat Jaya, Surabaya."
               className="mb-10 md:mb-12"
@@ -120,47 +118,38 @@ export default function ContactView() {
         {/* Kontak & Sosial */}
         <section className="py-16 md:py-20 bg-lilac/30 border-t border-purple-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
-              {/* Social media */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+              {/* Kanal Resmi & Marketplace */}
               <div>
                 <SectionHeading
-                  eyebrow="Media Sosial"
-                  title="Temukan Kami Di Sini"
+                  title="Kanal Resmi & Marketplace"
                   className="mb-6"
                 />
                 <div className="flex flex-col gap-3.5 sm:gap-4">
-                  {socials.map((s) => {
-                    const Icon = socialIcons[s.icon]
-                    return (
-                      <a
-                        key={s.id}
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-lilac hover:border-indigo/40 hover:shadow-md transition-all duration-200 group"
-                      >
-                        <div className="w-11 h-11 rounded-xl bg-indigo/10 flex items-center justify-center text-indigo shrink-0 group-hover:bg-indigo group-hover:text-white transition-colors duration-200">
-                          <Icon size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="font-semibold text-navy text-sm">{s.label}</div>
-                          <div className="text-gray-400 text-xs truncate">{s.handle}</div>
-                        </div>
-                        <ExternalLink size={14} className="ml-auto shrink-0 text-gray-300 group-hover:text-indigo transition-colors" />
-                      </a>
-                    )
-                  })}
-                </div>
-              </div>
+                  {socials
+                    .filter((s) => s.id !== 'whatsapp')
+                    .map((s) => {
+                      const Icon = socialIcons[s.icon]
+                      return (
+                        <a
+                          key={s.id}
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-lilac hover:border-indigo/40 hover:shadow-md transition-all duration-200 group"
+                        >
+                          <div className="w-11 h-11 rounded-xl bg-indigo/10 flex items-center justify-center text-indigo shrink-0 group-hover:bg-indigo group-hover:text-white transition-colors duration-200">
+                            <Icon size={20} />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-semibold text-navy text-sm">{s.label}</div>
+                            <div className="text-gray-400 text-xs truncate">{s.handle}</div>
+                          </div>
+                          <ExternalLink size={14} className="ml-auto shrink-0 text-gray-300 group-hover:text-indigo transition-colors" />
+                        </a>
+                      )
+                    })}
 
-              {/* Marketplace & Direct WA */}
-              <div>
-                <SectionHeading
-                  eyebrow="Marketplace"
-                  title="Belanja Online"
-                  className="mb-6"
-                />
-                <div className="flex flex-col gap-3.5 sm:gap-4">
                   {marketplaces.map((m) => (
                     <a
                       key={m.id}
@@ -172,24 +161,32 @@ export default function ContactView() {
                       <div className="w-11 h-11 rounded-xl bg-indigo/10 flex items-center justify-center font-heading font-extrabold text-indigo text-sm shrink-0 group-hover:bg-indigo group-hover:text-white transition-colors">
                         {m.label.slice(0, 2).toUpperCase()}
                       </div>
-                      <div className="font-semibold text-navy text-sm">{m.label}</div>
+                      <div className="min-w-0">
+                        <div className="font-semibold text-navy text-sm">{m.label}</div>
+                        <div className="text-gray-400 text-xs truncate">Belanja online resmi KUB Dollyverse</div>
+                      </div>
                       <ExternalLink size={14} className="ml-auto shrink-0 text-gray-300 group-hover:text-indigo transition-colors" />
                     </a>
                   ))}
                 </div>
+              </div>
 
-                {/* Direct WA CTA */}
-                <div className="mt-6 sm:mt-8 p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-indigo to-[#8A63FF] text-white shadow-lg">
-                  <h3 className="font-heading font-bold text-lg sm:text-xl mb-2">Langsung Chat Kami</h3>
-                  <p className="text-white/85 text-sm mb-5 leading-relaxed">
-                    Butuh info cepat atau mau konsultasi desain? Chat WhatsApp sekarang, tim kami siap merespon dengan ramah.
+              {/* Direct WA CTA */}
+              <div className="lg:pt-14">
+                <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo to-[#8A63FF] text-white shadow-lg">
+                  <h3 className="font-heading font-bold text-xl sm:text-2xl mb-2">Konsultasi Langsung via WhatsApp</h3>
+                  <p className="text-white/85 text-sm mb-4 leading-relaxed">
+                    Butuh estimasi harga, diskusi desain, atau jadwal pelatihan? Hubungi nomor resmi kami dan tim Dollyverse siap merespon dengan ramah.
                   </p>
+                  <div className="text-white/90 font-mono text-sm font-semibold mb-6">
+                    +62 897-3841-304 · Senin – Sabtu (09.00 – 17.00 WIB)
+                  </div>
                   <a
                     id="kontak-wa-btn"
                     href={buildWaUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-white text-indigo font-heading font-bold text-sm px-6 py-3 rounded-xl hover:bg-white/95 transition-colors shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-white text-indigo font-heading font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-white/95 transition-colors shadow-sm"
                   >
                     <MessageCircle size={17} />
                     <span>Buka WhatsApp</span>

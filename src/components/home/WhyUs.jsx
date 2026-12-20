@@ -81,14 +81,9 @@ export default function WhyUs() {
             </p>
 
             {/* Visual Photo Card dengan jarak ekstra (mt-8 sm:mt-12) dari paragraf */}
-            <div className="relative mt-8 sm:mt-12 pt-6 max-w-sm">
-              <div className="absolute -top-1 left-2 z-20 text-[11px] font-sans font-semibold text-gray-400 rotate-[-8deg] flex items-center gap-1 pointer-events-none">
-                <span>Dari Komunitas Untuk Komunitas</span>
-                <span className="text-sm">⤵</span>
-              </div>
-
+            <div className="relative mt-8 sm:mt-12 pt-4 max-w-sm">
               {/* Purple Washi Tape Decor */}
-              <div className="absolute top-2 right-12 z-20 w-16 h-5 bg-indigo/70 rotate-[12deg] shadow-xs backdrop-blur-xs rounded-xs" />
+              <div className="absolute top-1 right-12 z-20 w-16 h-5 bg-indigo/70 rotate-[12deg] shadow-xs backdrop-blur-xs rounded-xs" />
 
               {/* Photo Frame */}
               <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white rotate-[-3deg] hover:rotate-0 transition-transform duration-500 group">

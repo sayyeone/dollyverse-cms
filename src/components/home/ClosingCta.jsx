@@ -9,7 +9,7 @@ const guarantees = [
   {
     icon: Clock,
     title: 'Respon cepat',
-    desc: 'Tim kami siap membantu',
+    desc: 'Senin – Sabtu, 09.00 – 17.00 WIB',
   },
   {
     icon: Palette,
@@ -38,18 +38,6 @@ export default function ClosingCta() {
       <div className="absolute right-8 top-1/3 -translate-y-1/2 w-64 h-64 border-4 border-[#8A63FF]/10 rounded-full blur-xs pointer-events-none rotate-45 hidden md:block" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 text-center flex flex-col items-center">
-        
-        {/* Eyebrow */}
-        <motion.span
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="text-xs font-heading font-extrabold tracking-[0.2em] uppercase text-[#8A63FF] mb-3"
-        >
-          SIAP PESAN?
-        </motion.span>
-
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

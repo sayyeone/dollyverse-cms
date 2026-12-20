@@ -2,22 +2,24 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Shirt, Users, GraduationCap, ArrowRight } from 'lucide-react'
+import { Shirt, Package, GraduationCap, ArrowRight } from 'lucide-react'
 
 const serviceCards = [
   {
     num: '01',
     icon: Shirt,
-    title: 'Kaos Custom (Min. 10 Pcs)',
-    desc: 'Pemesanan kaos custom minimal 10 pcs. Cocok untuk kaos kelas, panitia event, atau komunitas.',
+    title: 'Sablon Kaos & Seragam',
+    desc: 'Pemesanan kelompok minimal 10 pcs untuk kaos komunitas, kelas, panitia event, hingga seragam instansi.',
+    href: '/layanan',
     isFeatured: false,
     lineColor: 'bg-gold',
   },
   {
     num: '02',
-    icon: Users,
-    title: 'Pesanan Kelompok / Seragam',
-    desc: 'Seragam komunitas, instansi, atau event — harga makin hemat untuk pemesanan banyak.',
+    icon: Package,
+    title: 'Custom Merchandise',
+    desc: 'Cetak mug, tote bag, tumbler, lanyard, dan topi custom berkualitas untuk souvenir maupun kebutuhan acara.',
+    href: '/layanan',
     isFeatured: true, // Kartu tengah warna cream hangat dengan tombol aktif
     lineColor: 'bg-gold',
   },
@@ -25,7 +27,8 @@ const serviceCards = [
     num: '03',
     icon: GraduationCap,
     title: 'Pelatihan Sablon',
-    desc: 'Belajar sablon dari nol bersama pengrajin berpengalaman. Dapat sertifikat dan bimbingan usaha.',
+    desc: 'Belajar sablon manual & digital langsung di workshop bersama pengrajin berpengalaman, lengkap dengan sertifikat.',
+    href: '/pelatihan',
     isFeatured: false,
     lineColor: 'bg-gold',
   },
@@ -98,25 +101,25 @@ export default function ServiceCards() {
                     </p>
                   </div>
 
-                  {/* Bottom Row: Link / Action */}
-                  <div className="flex items-center justify-between pt-2">
+                  {/* Bottom Row: Single Clean Link / Action */}
+                  <div className="pt-2">
                     <Link
-                      href="/layanan"
-                      className="font-heading font-bold text-xs sm:text-sm text-indigo hover:text-navy transition-colors select-none"
-                    >
-                      Lihat Detail
-                    </Link>
-
-                    <Link
-                      href="/layanan"
-                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm ${
-                        card.isFeatured
-                          ? 'bg-indigo text-white hover:bg-navy hover:scale-105'
-                          : 'bg-[#ECE7FE] text-indigo hover:bg-indigo hover:text-white'
-                      }`}
+                      href={card.href}
+                      className="group/link flex items-center justify-between w-full"
                       aria-label={`Detail ${card.title}`}
                     >
-                      <ArrowRight size={16} />
+                      <span className="font-heading font-bold text-xs sm:text-sm text-indigo group-hover/link:text-navy transition-colors select-none">
+                        Lihat Detail
+                      </span>
+                      <span
+                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm ${
+                          card.isFeatured
+                            ? 'bg-indigo text-white group-hover/link:bg-navy group-hover/link:scale-105'
+                            : 'bg-[#ECE7FE] text-indigo group-hover/link:bg-indigo group-hover/link:text-white'
+                        }`}
+                      >
+                        <ArrowRight size={16} />
+                      </span>
                     </Link>
                   </div>
                 </motion.article>
@@ -146,7 +149,7 @@ export default function ServiceCards() {
 
             {/* Paragraph Body */}
             <p className="font-sans font-normal text-gray-600 text-sm md:text-base leading-relaxed">
-              Dollyverse menyediakan berbagai layanan untuk mendukung kebutuhan komunitas, instansi, sekolah, maupun individu dalam membuat produk sablon yang berkualitas.
+              Dollyverse menyediakan berbagai layanan untuk mendukung kebutuhan komunitas, sekolah, instansi, hingga penyelenggara acara dalam membuat produk sablon yang berkualitas.
             </p>
 
             {/* Main CTA Button */}

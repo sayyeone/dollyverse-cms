@@ -1,12 +1,12 @@
 ﻿'use client';
 // src/pages/Services.jsx
 import { motion } from 'framer-motion'
-import { Shirt, Users, GraduationCap, CheckCircle2 } from 'lucide-react'
+import { Shirt, Package, CheckCircle2 } from 'lucide-react'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { services, orderSteps } from '@/data/services'
 import { buildWaUrl } from '@/data/contact'
 
-const icons = { Shirt, Users, GraduationCap }
+const icons = { Shirt, Package }
 
 export default function ServicesView() {
   return (
@@ -19,9 +19,8 @@ export default function ServicesView() {
         <div className="relative max-w-7xl mx-auto px-4 md:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <SectionHeading
-              eyebrow="Layanan Kami"
-              title="Apa yang Bisa Kami Kerjakan?"
-              subtitle="Tiga layanan utama untuk semua kebutuhan sablon dan merchandise kamu."
+              title="Layanan Custom Sablon & Merchandise"
+              subtitle="Solusi cetak sablon pakaian dan merchandise custom untuk komunitas, sekolah, hingga instansi."
               light
             />
           </motion.div>
@@ -78,11 +77,10 @@ export default function ServicesView() {
         </section>
 
         {/* Cara Pesan */}
-        <section className="py-16 md:py-20 bg-lilac/30">
+        <section id="cara-pesan" className="py-16 md:py-20 bg-lilac/30">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
             <SectionHeading
-              eyebrow="Cara Pesan"
-              title="4 Langkah Mudah"
+              title="4 Langkah Mudah Memesan"
               align="center"
               className="mb-12"
             />

@@ -4,28 +4,23 @@ import { motion } from 'framer-motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Timeline from '@/components/shared/Timeline'
 import { timeline, partners } from '@/data/timeline'
-import { Shirt, Coins, Palette, Zap } from 'lucide-react'
+import { Sparkles, ThumbsUp, Compass } from 'lucide-react'
 
-const features = [
-  { 
-    icon: Shirt, 
-    title: 'Minimal 10 Pcs', 
-    desc: 'Melayani pesanan kelompok mulai 10 pcs.' 
+const brandIdentity = [
+  {
+    icon: Sparkles,
+    title: 'Dolly + Universe',
+    desc: 'Semesta kreativitas yang lahir dari semangat transformasi Kampung Dolly menuju pusat ekonomi kreatif.',
   },
-  { 
-    icon: Coins, 
-    title: 'Harga Terjangkau', 
-    desc: 'Untuk semua kalangan.' 
+  {
+    icon: ThumbsUp,
+    title: 'Logo Jempol',
+    desc: 'Melambangkan semangat perubahan positif dan komitmen menjaga kualitas pada setiap hasil cetak.',
   },
-  { 
-    icon: Palette, 
-    title: 'Desain Otentik', 
-    desc: 'Menggambarkan transformasi Dolly.' 
-  },
-  { 
-    icon: Zap, 
-    title: 'Kapasitas Tinggi', 
-    desc: 'Hingga 200 kaos per hari.' 
+  {
+    icon: Compass,
+    title: 'Maskot Sura & Buaya',
+    desc: 'Perpaduan ikon khas Surabaya sebagai tekad membangun usaha sablon komunitas yang membanggakan kota.',
   },
 ];
 
@@ -42,7 +37,6 @@ export default function AboutView() {
             transition={{ duration: 0.6 }}
           >
             <SectionHeading
-              eyebrow="Tentang Kami"
               title="Transformasi Kampung Dolly Lewat Kreativitas"
               subtitle="Cerita lengkap KUB Dollyverse — siapa kami, dari mana kami berasal, dan ke mana kami menuju."
               light
@@ -58,35 +52,33 @@ export default function AboutView() {
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <div>
                 <SectionHeading
-                  eyebrow="Siapa Kami"
-                  title="KUB Dollyverse"
+                  title="Mengenal KUB Dollyverse"
                   className="mb-6"
                 />
                 <div className="space-y-4 text-gray-600 leading-relaxed font-sans text-sm md:text-base">
                   <p>
-                    KUB Dollyverse beranggotakan <strong className="text-navy">10 orang pemuda</strong> dari RW 12 Kelurahan Putat Jaya, kawasan eks-lokalisasi Dolly, Kecamatan Sawahan, Surabaya.
+                    KUB Dollyverse adalah kelompok usaha bersama beranggotakan <strong className="text-navy">10 orang pemuda</strong> dari RW 12 Kelurahan Putat Jaya, kawasan eks-lokalisasi Dolly, Kecamatan Sawahan, Surabaya.
                   </p>
                   <p>
-                    Kami bergerak di bidang <strong className="text-navy">penjualan kaos berdesain otentik</strong>, jasa sablon kaos, merchandise (lanyard, mug, tumbler, sablon bolpoin, tote bag, topi, pin), dan jasa pelatihan sablon.
+                    Kami bergerak di bidang <strong className="text-navy">penjualan kaos berdesain otentik</strong>, jasa sablon kaos kelompok, merchandise acara (lanyard, mug, tumbler, tote bag, topi, pin), serta pelatihan keterampilan sablon bagi warga.
                   </p>
                   <p>
-                    Dengan teknik <strong className="text-navy">DTF dan sublim</strong> (hingga 200 kaos per hari) serta sablon manual, kami beroperasi dari dua lokasi: Balai RW 12 dan eks-Wisma Barbara lantai 3.
-                  </p>
-                  <p>
-                    Nama <em className="text-indigo">Dolly + universe = Dollyverse</em> — semesta kreativitas dari Kampung Dolly. Logo jempol melambangkan spirit perubahan dan jaminan kualitas. Maskot gabungan sura dan buaya menandakan ambisi menjadi usaha ikonik Surabaya.
+                    Dengan teknik <strong className="text-navy">DTF, sublimasi, dan sablon manual</strong>, kami beroperasi dari dua pusat produksi terpadu di Balai RW 12 dan eks-Wisma Barbara lantai 3.
                   </p>
                 </div>
               </div>
 
-              {/* Ciri khas cards dengan Lucide React Icons bersih */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {features.map(({ icon: Icon, title, desc }) => (
-                  <div key={title} className="p-5 rounded-2xl bg-lilac/40 border border-lilac hover:border-indigo/40 transition-colors">
-                    <div className="w-10 h-10 rounded-xl bg-white text-indigo flex items-center justify-center mb-3 shadow-xs">
+              {/* Filosofi & Identitas Brand */}
+              <div className="flex flex-col gap-4">
+                {brandIdentity.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="p-5 rounded-2xl bg-lilac/40 border border-lilac hover:border-indigo/40 transition-colors flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white text-indigo flex items-center justify-center shrink-0 shadow-xs">
                       <Icon size={20} />
                     </div>
-                    <div className="font-heading font-bold text-navy text-sm mb-1">{title}</div>
-                    <div className="text-gray-500 font-sans text-xs leading-relaxed">{desc}</div>
+                    <div>
+                      <div className="font-heading font-bold text-navy text-sm mb-1">{title}</div>
+                      <div className="text-gray-500 font-sans text-xs leading-relaxed">{desc}</div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -103,7 +95,6 @@ export default function AboutView() {
         <section className="py-20 md:py-24 bg-lilac/20">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
             <SectionHeading
-              eyebrow="Perjalanan Kami"
               title="Latar Belakang & Jejak Langkah"
               subtitle="Dari inisiasi warga hingga menjadi kelompok usaha sablon mandiri."
               className="mb-14"
@@ -123,7 +114,6 @@ export default function AboutView() {
         <section className="py-20 md:py-24">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
             <SectionHeading
-              eyebrow="Kolaborasi"
               title="Mitra & Dukungan"
               subtitle="Pihak-pihak yang telah mendukung perjalanan KUB Dollyverse."
               className="mb-12"

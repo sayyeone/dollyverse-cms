@@ -29,9 +29,9 @@ export const timeline = [
 ]
 
 export const partners = [
-  'Kelurahan Putat Jaya',
-  'Kecamatan Sawahan',
-  'Dinas Tenaga Kerja Surabaya',
-  'Kementerian Sosial RI',
-  'Universitas-universitas Surabaya',
+  { name: 'Kelurahan Putat Jaya', role: 'Inisiator & Pembina Wilayah' },
+  { name: 'Kecamatan Sawahan', role: 'Fasilitasi Sarana Usaha' },
+  { name: 'Dinas Tenaga Kerja Surabaya', role: 'Pelatihan Sablon Profesional' },
+  { name: 'Kementerian Sosial RI', role: 'Bantuan Peralatan Produksi' },
+  { name: 'Universitas di Surabaya', role: 'Pendampingan & Riset Kampus' },
 ]

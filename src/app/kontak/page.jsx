@@ -1,6 +1,5 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import ContactView from './ContactView';
 
 export const metadata = {
@@ -16,7 +15,6 @@ export default function ContactPage() {
         <ContactView />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </>
   );
 }

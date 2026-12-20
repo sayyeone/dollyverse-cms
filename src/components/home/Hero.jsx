@@ -39,7 +39,7 @@ export default function Hero({ settings }) {
           className="hidden xl:flex absolute top-2 right-10 xl:right-12 flex-col z-30"
         >
           {[
-            { label: "Custom T-Shirt", num: "01", href: "/produk" },
+            { label: "Custom T-Shirt", num: "01", href: "/layanan" },
             { label: "Merchandise", num: "02", href: "/produk" },
             { label: "Pelatihan Kreatif", num: "03", href: "/pelatihan" },
             { label: "Komunitas", num: "04", href: "/tentang" },
