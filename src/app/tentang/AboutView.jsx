@@ -3,9 +3,7 @@
 import { motion } from 'framer-motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Timeline from '@/components/shared/Timeline'
-import Button from '@/components/ui/Button'
 import { timeline, partners } from '@/data/timeline'
-import { buildWaUrl } from '@/data/contact'
 import { Shirt, Coins, Palette, Zap } from 'lucide-react'
 
 const features = [
@@ -145,25 +143,6 @@ export default function AboutView() {
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-16 bg-navy text-white text-center">
-          <div className="max-w-2xl mx-auto px-4">
-            <h2 className="font-heading font-black text-2xl md:text-3xl mb-4 text-white">
-              Ingin Bekerja Sama atau Memesan?
-            </h2>
-            <p className="text-white/70 mb-8 font-sans text-sm md:text-base">
-              Kami siap melayani kebutuhan kaos custom, merchandise, maupun pelatihan sablon.
-            </p>
-            <Button
-              variant="primary"
-              href={buildWaUrl('Halo Dollyverse, saya ingin tahu lebih banyak tentang KUB Dollyverse!')}
-              external
-            >
-              Hubungi via WhatsApp
-            </Button>
           </div>
         </section>
       </main>

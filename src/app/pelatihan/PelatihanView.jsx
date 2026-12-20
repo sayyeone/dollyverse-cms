@@ -347,35 +347,6 @@ export default function PelatihanView() {
         </div>
       </section>
 
-
-      {/* ================= BOTTOM CTA BANNER ================= */}
-      <section className="py-20 bg-ink text-white relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 md:px-8 text-center relative z-10 space-y-6">
-          <span className="text-xs font-heading font-extrabold tracking-[0.2em] uppercase text-[#8A63FF]">
-            SIAP MEMULAI?
-          </span>
-          <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-white">
-            Waktunya Memiliki Keterampilan <br />
-            <span className="text-[#8A63FF]">Kreatif yang Menghasilkan.</span>
-          </h2>
-          <p className="text-white/60 font-sans text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            Hubungi kami sekarang untuk cek jadwal batch pelatihan terdekat atau rancang kurikulum khusus untuk instansi Anda.
-          </p>
-          <div className="pt-2">
-            <a
-              href={buildWaUrl('Halo Dollyverse, saya mau tanya jadwal batch terdekat untuk pelatihan sablon!')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-[#8A63FF] hover:bg-[#784eed] text-white font-heading font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg hover:shadow-[#8A63FF]/30 hover:scale-105 active:scale-95 transition-all duration-200"
-            >
-              <MessageCircle size={18} />
-              <span>Tanya Jadwal Pelatihan</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }
