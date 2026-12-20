@@ -93,7 +93,7 @@ export default function WhyUs() {
               {/* Photo Frame */}
               <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white rotate-[-3deg] hover:rotate-0 transition-transform duration-500 group">
                 <img
-                  src="/gallery-produksi.png"
+                  src="/gallery-produksi.jpg"
                   alt="Proses sablon manual dan digital KUB Dollyverse"
                   className="w-full h-52 object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700"
                 />

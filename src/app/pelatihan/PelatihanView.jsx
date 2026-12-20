@@ -148,7 +148,7 @@ export default function PelatihanView() {
             >
               <div className="relative rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl bg-white group rotate-1 hover:rotate-0 transition-transform duration-500">
                 <img
-                  src="/gallery-pelatihan.png"
+                  src="/gallery-pelatihan.jpg"
                   alt="Suasana Pelatihan Sablon di Wisma Barbara"
                   className="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
                 />

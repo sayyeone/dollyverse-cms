@@ -11,7 +11,7 @@ const defaultCatalog = [
     num: '01',
     name: 'KAOS CUSTOM',
     desc: 'Regular & oversized',
-    imageSrc: '/product-kaos.png',
+    imageSrc: '/product-kaos.jpg',
   },
   {
     num: '02',
@@ -35,13 +35,19 @@ const defaultCatalog = [
     num: '05',
     name: 'TOTE BAG',
     desc: 'Canvas dan drill',
-    imageSrc: '/product-totebag.png',
+    imageSrc: '/product-totebag.jpg',
   },
   {
     num: '06',
-    name: 'MUG & TUMBLER',
+    name: 'MUG CUSTOM',
     desc: 'Souvenir acara & kantor',
-    imageSrc: '/product-mug.png',
+    imageSrc: '/product-mug.jpg',
+  },
+  {
+    num: '07',
+    name: 'TUMBLER',
+    desc: 'Stainless tahan panas dingin',
+    imageSrc: '/product-tumbler.jpg',
   },
 ];
 
@@ -64,7 +70,7 @@ export default function FeaturedProducts({ sanityProducts = [] }) {
         num: String(idx + 1).padStart(2, '0'),
         name: p.name.toUpperCase(),
         desc: p.category || 'Custom merchandise',
-        imageSrc: p.image ? urlFor(p.image)?.url() : '/product-kaos.png',
+        imageSrc: p.image ? urlFor(p.image)?.url() : '/product-kaos.jpg',
       }))
     : defaultCatalog;
 

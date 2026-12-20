@@ -16,12 +16,12 @@ function formatRupiah(n) {
 }
 
 const defaultImages = {
-  'kaos-custom': '/product-kaos.png',
-  mug: '/product-mug.png',
-  'tote-bag': '/product-totebag.png',
-  tumbler: '/product-tumbler.png',
-  lanyard: '/product-kaos.png',
-  topi: '/product-kaos.png',
+  'kaos-custom': '/product-kaos.jpg',
+  mug: '/product-mug.jpg',
+  'tote-bag': '/product-totebag.jpg',
+  tumbler: '/product-tumbler.jpg',
+  lanyard: '/product-kaos.jpg',
+  topi: '/product-kaos.jpg',
 }
 
 export default function ProductsView({ sanityProducts = [] }) {
@@ -35,7 +35,7 @@ export default function ProductsView({ sanityProducts = [] }) {
         price: p.price,
         priceLabel: p.priceLabel || 'Mulai dari',
         badge: p.badge,
-        imageSrc: p.image ? urlFor(p.image)?.url() : '/product-kaos.png',
+        imageSrc: p.image ? urlFor(p.image)?.url() : '/product-kaos.jpg',
         imageAlt: p.imageAlt || p.name,
         waText: p.waText || `Halo Dollyverse, saya mau tanya harga untuk produk: ${p.name}`,
       }))
@@ -46,7 +46,7 @@ export default function ProductsView({ sanityProducts = [] }) {
         price: p.price,
         priceLabel: p.priceLabel,
         badge: p.badge,
-        imageSrc: defaultImages[p.id] || '/product-kaos.png',
+        imageSrc: defaultImages[p.id] || '/product-kaos.jpg',
         imageAlt: p.imageAlt,
         waText: p.waText,
       }))

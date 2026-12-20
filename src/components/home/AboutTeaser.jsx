@@ -125,7 +125,7 @@ export default function AboutTeaser({ settings }) {
               {/* 1. Main Workshop Card */}
               <div className="relative z-10 w-[78%] h-[82%] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
                 <img
-                  src="/gallery-produksi.png"
+                  src="/gallery-produksi.jpg"
                   alt="Aktivitas Workshop Pemuda KUB Dollyverse"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -138,7 +138,7 @@ export default function AboutTeaser({ settings }) {
               <div className="absolute -top-3 right-0 z-20 w-[42%] bg-white p-2.5 pb-4 rounded-2xl shadow-xl border-2 border-white rotate-[8deg] hover:rotate-2 transition-transform duration-300">
                 <div className="aspect-[4/3] rounded-xl overflow-hidden bg-gray-100">
                   <img
-                    src="/gallery-bazar.png"
+                    src="/gallery-bazar.jpg"
                     alt="Karya Warga Dollyverse"
                     className="w-full h-full object-cover"
                   />
@@ -149,7 +149,7 @@ export default function AboutTeaser({ settings }) {
               <div className="absolute -bottom-6 right-2 z-20 w-[46%] bg-white p-2.5 pb-4 rounded-2xl shadow-xl border-2 border-white rotate-[4deg] hover:rotate-0 transition-transform duration-300">
                 <div className="aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 mb-2">
                   <img
-                    src="/gallery-pelatihan.png"
+                    src="/gallery-pelatihan.jpg"
                     alt="Pelatihan Sablon"
                     className="w-full h-full object-cover"
                   />

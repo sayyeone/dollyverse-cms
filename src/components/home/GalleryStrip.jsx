@@ -7,10 +7,10 @@ import Lightbox from '../shared/Lightbox'
 import { urlFor } from '@/sanity/client'
 
 const defaultGalleryImages = [
-  { src: '/gallery-produksi.png', alt: 'Proses produksi DTF di workshop Dollyverse' },
-  { src: '/gallery-bazar.png', alt: 'Stand Dollyverse di bazar lokal Surabaya' },
-  { src: '/gallery-pelatihan.png', alt: 'Pelatihan sablon di Wisma Barbara' },
-  { src: '/product-kaos.png', alt: 'Kaos custom hasil produksi Dollyverse' },
+  { src: '/gallery-produksi.jpg', alt: 'Proses produksi DTF di workshop Dollyverse' },
+  { src: '/gallery-bazar.jpg', alt: 'Stand Dollyverse di bazar lokal Surabaya' },
+  { src: '/gallery-pelatihan.jpg', alt: 'Pelatihan sablon di Wisma Barbara' },
+  { src: '/product-kaos.jpg', alt: 'Kaos custom hasil produksi Dollyverse' },
 ]
 
 export default function GalleryStrip({ sanityGallery = [] }) {
@@ -19,7 +19,7 @@ export default function GalleryStrip({ sanityGallery = [] }) {
   const hasSanity = sanityGallery && sanityGallery.length > 0;
   const galleryImages = hasSanity
     ? sanityGallery.map((g) => ({
-        src: g.image ? urlFor(g.image)?.url() : '/gallery-produksi.png',
+        src: g.image ? urlFor(g.image)?.url() : '/gallery-produksi.jpg',
         alt: g.alt || g.title || 'Foto Kegiatan Dollyverse',
       }))
     : defaultGalleryImages;
