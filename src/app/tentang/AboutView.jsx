@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import SectionHeading from '@/components/ui/SectionHeading'
+import HeaderAccent from '@/components/ui/HeaderAccent'
 import Timeline from '@/components/shared/Timeline'
 import { timeline, partners } from '@/data/timeline'
 import { Sparkles, ThumbsUp, Compass } from 'lucide-react'
@@ -28,9 +29,9 @@ export default function AboutView() {
   return (
     <>
       {/* Page header */}
-      <div className="pt-28 md:pt-32 pb-16 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo/20 to-violet/10" />
-        <div className="relative max-w-7xl mx-auto px-4 md:px-8">
+      <div className="pt-28 md:pt-36 pb-16 md:pb-20 bg-navy relative overflow-hidden">
+        <HeaderAccent />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
