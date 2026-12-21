@@ -239,12 +239,6 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 })}
               </div>
             )}
-
-            {/* Zoom Helper Note */}
-            <p className="text-[11px] text-gray-400 flex items-center gap-1.5 px-0.5">
-              <ZoomIn size={13} className="text-[#8A63FF] shrink-0" />
-              <span>Arahkan kursor pada foto untuk zoom detail, atau klik untuk layar penuh.</span>
-            </p>
           </div>
 
           {/* ================= COL 2: PRODUCT DETAIL (lg:col-span-5) ================= */}
