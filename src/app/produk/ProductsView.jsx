@@ -249,10 +249,10 @@ export default function ProductsView({ sanityProducts = [] }) {
                   transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.25) }}
                   className="group bg-white rounded-3xl overflow-hidden border border-purple-100/90 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo/10 transition-all duration-300 flex flex-col"
                 >
-                  {/* Product Image -> Navigate to /produk/[slug] */}
+                  {/* Product Image -> Full-bleed edge-to-edge */}
                   <Link
                     href={`/produk/${product.slug}`}
-                    className="relative aspect-[4/3] m-3 mb-0 rounded-2xl overflow-hidden bg-lilac/40 block"
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-lilac/40 block"
                   >
                     <img
                       src={product.imageSrc}
