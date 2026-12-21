@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Shirt, Package, CheckCircle2 } from 'lucide-react'
 import SectionHeading from '@/components/ui/SectionHeading'
 import HeaderAccent from '@/components/ui/HeaderAccent'
+import CustomMockupStudio from '@/components/services/CustomMockupStudio'
 import { services, orderSteps } from '@/data/services'
 import { buildWaUrl } from '@/data/contact'
 
@@ -29,6 +30,9 @@ export default function ServicesView() {
       </div>
 
       <main className="bg-white">
+        {/* Interactive Mockup Customizer Studio (Kaos & Tote Bag) */}
+        <CustomMockupStudio />
+
         {/* Services detail */}
         <section className="py-20 md:py-24">
           <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-16">
