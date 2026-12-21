@@ -212,9 +212,9 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
               </button>
             </div>
 
-            {/* Thumbnail Strip */}
+            {/* Thumbnail Strip — Flex-wrapped to match exact count without empty slots */}
             {gallery.length > 1 && (
-              <div className="grid grid-cols-4 gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {gallery.map((imgSrc, idx) => {
                   const isSelected = activeIndex === idx
                   return (
@@ -223,7 +223,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Lihat foto ${idx + 1}`}
-                      className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${
+                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                         isSelected
                           ? 'border-[#8A63FF] ring-2 ring-[#8A63FF]/25'
                           : 'border-gray-200 hover:border-indigo/50 opacity-80 hover:opacity-100'
@@ -610,7 +610,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 setZoomLevel((z) => (z > 1 ? 1 : 2))
               }}
               onMouseMove={handleImageMouseMove}
-              className={`relative max-w-[90vw] max-h-[85vh] overflow-hidden bg-white shadow-2xl flex items-center justify-center ${
+              className={`relative max-w-[90vw] max-h-[85vh] overflow-hidden rounded-xl shadow-2xl flex items-center justify-center ${
                 zoomLevel > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
               }`}
             >
