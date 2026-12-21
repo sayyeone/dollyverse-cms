@@ -23,7 +23,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: 'Best Seller',
     imageSrc: '/product-kaos.jpg',
-    gallery: ['/product-kaos.jpg', '/gallery-produksi.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-kaos.jpg', '/product-kaos-wear.jpg'],
     imageAlt: 'Kaos custom sablon digital Dollyverse',
     specs: {
       material: 'Cotton Combed 24s / 30s',
@@ -52,7 +52,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-polo.jpg',
-    gallery: ['/product-polo.jpg', '/gallery-produksi.jpg'],
+    gallery: ['/product-polo.jpg', '/product-polo-wear.jpg'],
     imageAlt: 'Polo shirt custom seragam Dollyverse',
     specs: {
       material: 'Lacoste Cotton Pique / CVC',
@@ -81,7 +81,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-hoodie.jpg',
-    gallery: ['/product-hoodie.jpg', '/gallery-produksi.jpg'],
+    gallery: ['/product-hoodie.jpg', '/product-hoodie-wear.jpg'],
     imageAlt: 'Hoodie custom sablon DTF Dollyverse',
     specs: {
       material: 'Cotton Fleece Premium 280 – 330 gsm',
@@ -110,7 +110,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-jersey.jpg',
-    gallery: ['/product-jersey.jpg', '/gallery-produksi.jpg'],
+    gallery: ['/product-jersey.jpg', '/product-jersey-wear.jpg'],
     imageAlt: 'Jersey custom sublimasi Dollyverse',
     specs: {
       material: 'Dryfit Milano / Brazil / Benzema',
@@ -139,7 +139,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: 'Populer',
     imageSrc: '/product-mug.jpg',
-    gallery: ['/product-mug.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-mug.jpg', '/product-mug-wear.jpg'],
     imageAlt: 'Mug custom merchandise Dollyverse',
     specs: {
       material: 'Keramik SNI Coating Sublim (325 ml)',
@@ -168,7 +168,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-tumbler.jpg',
-    gallery: ['/product-tumbler.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-tumbler.jpg', '/product-tumbler-wear.jpg'],
     imageAlt: 'Tumbler custom merchandise Dollyverse',
     specs: {
       material: 'Stainless Steel Vacuum / Insert Paper',
@@ -197,7 +197,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-totebag.jpg',
-    gallery: ['/product-totebag.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-totebag.jpg', '/product-totebag-wear.jpg'],
     imageAlt: 'Tote bag custom merchandise Dollyverse',
     specs: {
       material: 'Kanvas Marsoto / Blacu / American Drill',
@@ -226,7 +226,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-lanyard.jpg',
-    gallery: ['/product-lanyard.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-lanyard.jpg', '/product-lanyard-wear.jpg'],
     imageAlt: 'Lanyard custom merchandise Dollyverse',
     specs: {
       material: 'Tali Tisu Halus Lebar 2 cm',
@@ -255,7 +255,7 @@ export const products = [
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-topi.jpg',
-    gallery: ['/product-topi.jpg', '/gallery-bazar.jpg'],
+    gallery: ['/product-topi.jpg', '/product-topi-wear.jpg'],
     imageAlt: 'Topi custom merchandise Dollyverse',
     specs: {
       material: 'Rafell / Twill Drill / Jaring Trucker',

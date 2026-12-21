@@ -65,7 +65,7 @@ async function getProductBySlug(slug) {
         imageAlt: sanityItem.imageAlt || sanityItem.name,
         gallery: localProduct?.gallery
           ? [imageUrl, ...localProduct.gallery.filter((img) => img !== imageUrl)]
-          : [imageUrl, '/gallery-produksi.jpg', '/gallery-bazar.jpg'],
+          : [imageUrl],
         specs: localProduct?.specs || {
           material: 'Bahan pilihan berkualitas standar distro & merchandise',
           method: 'Sablon DTF / Sublimasi / Manual',
