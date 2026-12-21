@@ -132,7 +132,7 @@ export default function ProductsView({ sanityProducts = [] }) {
   return (
     <>
       {/* ================= PAGE HEADER WITH BATIK ACCENTS ================= */}
-      <div className="pt-28 md:pt-36 pb-16 md:pb-20 bg-navy relative overflow-hidden">
+      <div className="pt-28 md:pt-32 pb-12 md:pb-14 bg-navy relative overflow-hidden">
         <HeaderAccent />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
           <motion.div
@@ -150,10 +150,10 @@ export default function ProductsView({ sanityProducts = [] }) {
       </div>
 
       {/* ================= CATALOG SECTION ================= */}
-      <div className="py-12 md:py-16 bg-[#FAF9FF] min-h-[60vh]">
+      <div className="pt-6 md:pt-8 pb-16 bg-[#FAF9FF] min-h-[60vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
           {/* Search Bar & Category Filter Pills */}
-          <div className="mb-10 space-y-5">
+          <div className="mb-8 space-y-4">
             {/* Search Input */}
             <div className="relative max-w-xl">
               <Search
