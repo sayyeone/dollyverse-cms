@@ -5,7 +5,7 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import HeaderAccent from '@/components/ui/HeaderAccent'
 import Timeline from '@/components/shared/Timeline'
 import { timeline, partners } from '@/data/timeline'
-import { Sparkles, ThumbsUp, Compass } from 'lucide-react'
+import { Sparkles, ThumbsUp, Compass, ChevronDown } from 'lucide-react'
 
 const brandIdentity = [
   {
@@ -93,14 +93,32 @@ export default function AboutView() {
         </div>
 
         {/* Timeline */}
-        <section className="py-20 md:py-24 bg-lilac/20">
+        <section className="py-20 md:py-24 bg-[#F8F7FC]">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
+            {/* Mobile heading (layout awal) */}
             <SectionHeading
               title="Latar Belakang & Jejak Langkah"
               subtitle="Dari inisiasi warga hingga menjadi kelompok usaha sablon mandiri."
-              className="mb-14"
+              className="mb-14 lg:hidden"
             />
-            <div className="max-w-3xl">
+
+            {/* Desktop heading — centered with ornament divider */}
+            <div className="hidden lg:flex flex-col items-center text-center mb-20">
+              <SectionHeading
+                title="Latar Belakang & Jejak Langkah"
+                subtitle="Dari inisiasi warga hingga menjadi kelompok usaha sablon mandiri."
+                align="center"
+              />
+              <div aria-hidden="true" className="mt-6 flex items-center gap-2">
+                <span className="w-14 h-px bg-[#8A63FF]/40" />
+                <span className="w-5 h-5 rounded-full bg-[#8A63FF] ring-4 ring-[#8A63FF]/20 text-white flex items-center justify-center">
+                  <ChevronDown size={12} strokeWidth={3} />
+                </span>
+                <span className="w-14 h-px bg-[#8A63FF]/40" />
+              </div>
+            </div>
+
+            <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl lg:mx-auto lg:w-full">
               <Timeline items={timeline} />
             </div>
           </div>
