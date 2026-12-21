@@ -470,15 +470,15 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 </p>
               </div>
 
-              {/* Primary & Secondary CTAs — Side-by-side on mobile/tablet, stacked on desktop sidebar */}
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
+              {/* Primary & Secondary CTAs — Side-by-side on mobile/tablet without overflow, stacked on desktop sidebar */}
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-2.5 pt-1">
                 <a
                   href={buildWaUrl(orderWaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-gradient-to-r from-indigo to-[#8A63FF] hover:from-navy hover:to-indigo text-white font-heading font-bold text-xs sm:text-sm shadow-md shadow-[#8A63FF]/25 transition-all whitespace-nowrap"
+                  className="w-full min-w-0 inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl bg-gradient-to-r from-indigo to-[#8A63FF] hover:from-navy hover:to-indigo text-white font-heading font-bold text-[11px] sm:text-sm text-center leading-tight shadow-md shadow-[#8A63FF]/25 transition-all"
                 >
-                  <MessageCircle size={15} className="shrink-0" />
+                  <MessageCircle size={14} className="shrink-0 hidden min-[380px]:inline" />
                   <span>Pesan Sekarang</span>
                 </a>
 
@@ -486,7 +486,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                   href={buildWaUrl(consultWaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 sm:px-4 rounded-xl border-2 border-indigo text-indigo hover:bg-[#FAF9FF] font-heading font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  className="w-full min-w-0 inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl border-2 border-indigo text-indigo hover:bg-[#FAF9FF] font-heading font-bold text-[11px] sm:text-sm text-center leading-tight transition-colors"
                 >
                   <span>Konsultasi Desain</span>
                 </a>
