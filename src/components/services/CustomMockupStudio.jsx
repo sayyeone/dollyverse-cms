@@ -16,6 +16,7 @@ import {
   AlignCenter,
   Minus,
   Plus,
+  Box,
 } from 'lucide-react'
 import { buildWaUrl } from '@/data/contact'
 
@@ -27,13 +28,13 @@ const PRODUCTS = {
     price: 55000,
     hasSides: true,
     colors: [
-      { id: 'black', name: 'Hitam', hex: '#1B1B1F', isDark: true },
-      { id: 'white', name: 'Putih', hex: '#F8F8FA', isDark: false },
-      { id: 'navy', name: 'Navy', hex: '#1E2A4A', isDark: true },
-      { id: 'purple', name: 'Ungu Dolly', hex: '#4A3C9E', isDark: true },
-      { id: 'cream', name: 'Cream', hex: '#EFE8D8', isDark: false },
-      { id: 'maroon', name: 'Maroon', hex: '#641E2B', isDark: true },
-      { id: 'sage', name: 'Sage', hex: '#6D7E6A', isDark: true },
+      { id: 'black', name: 'Hitam', hex: '#232328', isDark: true },
+      { id: 'white', name: 'Putih', hex: '#F9F9FB', isDark: false },
+      { id: 'navy', name: 'Navy', hex: '#223156', isDark: true },
+      { id: 'purple', name: 'Ungu Dolly', hex: '#5443B3', isDark: true },
+      { id: 'cream', name: 'Cream', hex: '#F0E8D8', isDark: false },
+      { id: 'maroon', name: 'Maroon', hex: '#732232', isDark: true },
+      { id: 'sage', name: 'Sage', hex: '#768973', isDark: true },
     ],
   },
   totebag: {
@@ -44,9 +45,9 @@ const PRODUCTS = {
     hasSides: false,
     colors: [
       { id: 'natural', name: 'Natural Cream', hex: '#EFE7D6', isDark: false },
-      { id: 'black', name: 'Hitam', hex: '#1C1C21', isDark: true },
-      { id: 'white', name: 'Putih', hex: '#F8F8FA', isDark: false },
-      { id: 'navy', name: 'Navy', hex: '#1E2A4A', isDark: true },
+      { id: 'black', name: 'Hitam', hex: '#232328', isDark: true },
+      { id: 'white', name: 'Putih', hex: '#F9F9FB', isDark: false },
+      { id: 'navy', name: 'Navy', hex: '#223156', isDark: true },
     ],
   },
 }
@@ -70,122 +71,243 @@ function formatRupiah(n) {
   }).format(n)
 }
 
-function TshirtSvg({ fill, isDark, side }) {
-  const stroke = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(20,24,42,0.14)'
-  const collarShade = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(20,24,42,0.10)'
+/**
+ * Photorealistic 3D T-Shirt layer using transparent studio ghost-mannequin render
+ * + real-time CSS mask color tint + multiply fabric folds
+ */
+function RealisticTshirt3D({ color, side }) {
   return (
-    <svg
-      viewBox="0 0 420 460"
-      className="w-full h-full drop-shadow-[0_18px_32px_rgba(24,24,48,0.16)] select-none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="shirtSheen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.09' : '0.45'} />
-          <stop offset="55%" stopColor="#000000" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity={isDark ? '0.25' : '0.09'} />
-        </linearGradient>
-      </defs>
-
-      {/* Main Garment Silhouette */}
-      <path
-        d="M150 42 C166 58 254 58 270 42 L316 56 L392 132 L344 188 L308 158 L308 424 C308 432 301 438 292 438 L128 438 C119 438 112 432 112 424 L112 158 L76 188 L28 132 L104 56 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="2"
-        strokeLinejoin="round"
+    <div className="relative w-full h-full flex items-center justify-center select-none pointer-events-none">
+      {/* Grounded 3D floating floor shadow */}
+      <div
+        className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[56%] h-7 rounded-full blur-xl opacity-30"
+        style={{ background: 'radial-gradient(ellipse at center, #1E1B3A 0%, transparent 72%)' }}
       />
 
-      {/* Fabric Shading Overlay */}
-      <path
-        d="M150 42 C166 58 254 58 270 42 L316 56 L392 132 L344 188 L308 158 L308 424 C308 432 301 438 292 438 L128 438 C119 438 112 432 112 424 L112 158 L76 188 L28 132 L104 56 Z"
-        fill="url(#shirtSheen)"
+      {/* Base Color Fill Masked to Exact 3D T-Shirt Silhouette */}
+      <div
+        className="absolute inset-0 transition-colors duration-300"
+        style={{
+          backgroundColor: color.hex,
+          WebkitMaskImage: "url('/mockup-kaos-3d.png')",
+          maskImage: "url('/mockup-kaos-3d.png')",
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskPosition: 'center',
+          maskPosition: 'center',
+        }}
       />
 
-      {/* Collar Detail (Front deeper scoop vs Back higher crew) */}
-      {side === 'front' ? (
-        <>
-          <path
-            d="M150 42 C166 86 254 86 270 42 C252 62 168 62 150 42 Z"
-            fill={collarShade}
-          />
-          <path
-            d="M144 45 C163 96 257 96 276 45"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="2"
-          />
-        </>
-      ) : (
-        <>
-          <path
-            d="M150 42 C172 64 248 64 270 42 C250 52 170 52 150 42 Z"
-            fill={collarShade}
-          />
-          <path
-            d="M146 44 C170 70 250 70 274 44"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="2"
-          />
-        </>
+      {/* Real 3D Cotton Folds, Collar & Shadows Multiplied onto Color */}
+      <img
+        src="/mockup-kaos-3d.png"
+        alt={`Mockup 3D Kaos ${side === 'front' ? 'Depan' : 'Belakang'}`}
+        className="relative w-full h-full object-contain mix-blend-multiply drop-shadow-[0_20px_28px_rgba(24,20,54,0.22)]"
+        draggable={false}
+      />
+
+      {/* Subtle 3D Specular Rim Highlight for Dark Fabrics */}
+      {color.isDark && (
+        <img
+          src="/mockup-kaos-3d.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-contain mix-blend-screen opacity-[0.14]"
+          draggable={false}
+        />
       )}
 
-      {/* Sleeve & Hem Stitching Hints */}
-      <path d="M112 158 L104 56" stroke={stroke} strokeWidth="1.2" strokeDasharray="3 3" opacity="0.65" />
-      <path d="M308 158 L316 56" stroke={stroke} strokeWidth="1.2" strokeDasharray="3 3" opacity="0.65" />
-      <line x1="114" y1="426" x2="306" y2="426" stroke={stroke} strokeWidth="1.2" strokeDasharray="3 3" opacity="0.65" />
-    </svg>
+      {/* Subtle Back-View Collar Indicator Badge when viewing Back */}
+      {side === 'back' && (
+        <span className="absolute top-[11%] left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-ink/70 text-white text-[10px] font-heading font-bold tracking-wider uppercase backdrop-blur-xs">
+          Sisi Belakang
+        </span>
+      )}
+    </div>
   )
 }
 
-function ToteBagSvg({ fill, isDark }) {
-  const stroke = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(20,24,42,0.16)'
+/**
+ * Photorealistic 3D Studio-Lit Canvas Tote Bag with woven texture,
+ * 3D gusset depth, realistic curved straps, and soft floor shadow
+ */
+function RealisticToteBag3D({ color }) {
+  const isDark = color.isDark
+  const stroke = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(30,27,58,0.14)'
+
   return (
-    <svg
-      viewBox="0 0 420 460"
-      className="w-full h-full drop-shadow-[0_18px_32px_rgba(24,24,48,0.16)] select-none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="toteSheen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.08' : '0.42'} />
-          <stop offset="60%" stopColor="#000000" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity={isDark ? '0.28' : '0.1'} />
-        </linearGradient>
-      </defs>
-
-      {/* Straps */}
-      <path
-        d="M148 164 L148 92 C148 48 272 48 272 92 L272 164"
-        fill="none"
-        stroke={fill}
-        strokeWidth="20"
-        strokeLinecap="round"
-      />
-      <path
-        d="M148 164 L148 92 C148 48 272 48 272 92 L272 164"
-        fill="none"
-        stroke={stroke}
-        strokeWidth="2"
+    <div className="relative w-full h-full flex items-center justify-center select-none pointer-events-none">
+      {/* Grounded 3D floating floor shadow */}
+      <div
+        className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[58%] h-8 rounded-full blur-xl opacity-35"
+        style={{ background: 'radial-gradient(ellipse at center, #1E1B3A 0%, transparent 72%)' }}
       />
 
-      {/* Bag Body */}
-      <path
-        d="M92 156 L328 156 L320 422 C320 432 312 438 302 438 L118 438 C108 438 100 432 100 422 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M92 156 L328 156 L320 422 C320 432 312 438 302 438 L118 438 C108 438 100 432 100 422 Z"
-        fill="url(#toteSheen)"
-      />
+      <svg
+        viewBox="0 0 460 500"
+        className="w-full h-full drop-shadow-[0_22px_30px_rgba(24,20,54,0.22)]"
+        aria-hidden="true"
+      >
+        <defs>
+          {/* Woven canvas micro-texture */}
+          <filter id="canvasWeave" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" result="noise" />
+            <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+            <feComponentTransfer in="grayNoise" result="softNoise">
+              <feFuncA type="linear" slope={isDark ? '0.09' : '0.07'} />
+            </feComponentTransfer>
+            <feComposite in="softNoise" in2="SourceGraphic" operator="in" />
+          </filter>
 
-      {/* Top Hem Stitch */}
-      <line x1="96" y1="176" x2="324" y2="176" stroke={stroke} strokeWidth="1.4" strokeDasharray="4 3" opacity="0.7" />
-    </svg>
+          {/* 3D Cylindrical Front Volume Shading */}
+          <linearGradient id="tote3dVolume" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#000000" stopOpacity={isDark ? '0.32' : '0.16'} />
+            <stop offset="16%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.10' : '0.28'} />
+            <stop offset="48%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.06' : '0.18'} />
+            <stop offset="84%" stopColor="#000000" stopOpacity={isDark ? '0.18' : '0.08'} />
+            <stop offset="100%" stopColor="#000000" stopOpacity={isDark ? '0.42' : '0.22'} />
+          </linearGradient>
+
+          {/* Vertical Gravity Drape Shadow */}
+          <linearGradient id="toteVerticalDrape" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#000000" stopOpacity={isDark ? '0.22' : '0.11'} />
+            <stop offset="14%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.08' : '0.22'} />
+            <stop offset="76%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="#000000" stopOpacity={isDark ? '0.38' : '0.22'} />
+          </linearGradient>
+
+          {/* Soft 3D Corner Crease Highlight */}
+          <radialGradient id="toteCenterGlow" cx="46%" cy="42%" r="55%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isDark ? '0.12' : '0.32'} />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Inner Bag Cavity Shadow */}
+          <linearGradient id="bagInterior" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.18" />
+          </linearGradient>
+        </defs>
+
+        {/* Back Strap (Recessed 3D Depth) */}
+        <path
+          d="M174 176 L174 96 C174 44 294 44 294 96 L294 176"
+          fill="none"
+          stroke={color.hex}
+          strokeWidth="18"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+        <path
+          d="M174 176 L174 96 C174 44 294 44 294 96 L294 176"
+          fill="none"
+          stroke="#000000"
+          strokeWidth="18"
+          strokeLinecap="round"
+          opacity="0.22"
+        />
+
+        {/* Interior Mouth Opening */}
+        <ellipse cx="230" cy="176" rx="116" ry="12" fill={color.hex} />
+        <ellipse cx="230" cy="176" rx="116" ry="12" fill="url(#bagInterior)" />
+
+        {/* Right 3D Side Gusset Depth Panel */}
+        <path
+          d="M342 176 L356 184 L344 434 C344 444 334 452 322 454 L330 438 Z"
+          fill={color.hex}
+        />
+        <path
+          d="M342 176 L356 184 L344 434 C344 444 334 452 322 454 L330 438 Z"
+          fill="#000000"
+          opacity={isDark ? '0.45' : '0.24'}
+        />
+
+        {/* Main 3D Front Bag Body */}
+        <path
+          d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z"
+          fill={color.hex}
+          stroke={stroke}
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        {/* 3D Lighting & Drape Overlays */}
+        <path
+          d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z"
+          fill="url(#tote3dVolume)"
+        />
+        <path
+          d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z"
+          fill="url(#toteVerticalDrape)"
+        />
+        <path
+          d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z"
+          fill="url(#toteCenterGlow)"
+        />
+        {/* Subtle Natural Woven Canvas Grain */}
+        <path
+          d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z"
+          fill="#808080"
+          filter="url(#canvasWeave)"
+        />
+
+        {/* Soft Corner Folds */}
+        <path
+          d="M126 410 Q144 432 162 456"
+          fill="none"
+          stroke="#000000"
+          strokeWidth="5"
+          strokeLinecap="round"
+          opacity={isDark ? '0.2' : '0.07'}
+        />
+        <path
+          d="M332 410 Q314 432 296 456"
+          fill="none"
+          stroke="#000000"
+          strokeWidth="5"
+          strokeLinecap="round"
+          opacity={isDark ? '0.22' : '0.08'}
+        />
+
+        {/* Top Rim Double Stitch */}
+        <path
+          d="M116 192 C164 200 296 200 342 192"
+          fill="none"
+          stroke={stroke}
+          strokeWidth="1.5"
+          strokeDasharray="4 3"
+        />
+
+        {/* Front Strap with Realistic Stitch & Shadow */}
+        <path
+          d="M164 198 L164 106 C164 52 292 52 292 106 L292 198"
+          fill="none"
+          stroke="#000000"
+          strokeWidth="22"
+          strokeLinecap="round"
+          opacity="0.14"
+          transform="translate(3, 5)"
+        />
+        <path
+          d="M164 198 L164 106 C164 52 292 52 292 106 L292 198"
+          fill="none"
+          stroke={color.hex}
+          strokeWidth="20"
+          strokeLinecap="round"
+        />
+        <path
+          d="M164 198 L164 106 C164 52 292 52 292 106 L292 198"
+          fill="none"
+          stroke={stroke}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        {/* Strap Box-X Attachment Stitches */}
+        <rect x="155" y="182" width="18" height="22" rx="2" fill="none" stroke={stroke} strokeWidth="1.2" strokeDasharray="2 2" />
+        <rect x="283" y="182" width="18" height="22" rx="2" fill="none" stroke={stroke} strokeWidth="1.2" strokeDasharray="2 2" />
+      </svg>
+    </div>
   )
 }
 
@@ -195,6 +317,8 @@ export default function CustomMockupStudio() {
   const [selectedColorId, setSelectedColorId] = useState('black')
   const [qty, setQty] = useState(10)
   const [showGuide, setShowGuide] = useState(true)
+  const [enable3DTilt, setEnable3DTilt] = useState(true)
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 })
   const [isDownloading, setIsDownloading] = useState(false)
 
   // Separate artwork layers per product & side
@@ -224,9 +348,25 @@ export default function CustomMockupStudio() {
   const handleProductSwitch = (nextType) => {
     setProductType(nextType)
     setSide('front')
+    setTilt({ rotateX: 0, rotateY: 0 })
     const nextProd = PRODUCTS[nextType]
     setSelectedColorId(nextProd.colors[0].id)
     setQty(nextProd.minQty)
+  }
+
+  const handleStageMouseMove = (e) => {
+    if (!enable3DTilt || dragState.current) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({
+      rotateX: Math.round(-ny * 18),
+      rotateY: Math.round(nx * 22),
+    })
+  }
+
+  const handleStageMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0 })
   }
 
   const handleFileUpload = (file) => {
@@ -261,6 +401,7 @@ export default function CustomMockupStudio() {
   const handlePointerDown = (e) => {
     if (!currentArt.image && !currentArt.text) return
     e.currentTarget.setPointerCapture(e.pointerId)
+    setTilt({ rotateX: 0, rotateY: 0 })
     dragState.current = {
       startX: e.clientX,
       startY: e.clientY,
@@ -283,57 +424,81 @@ export default function CustomMockupStudio() {
     dragState.current = null
   }
 
-  // Export clean PNG preview via HTML5 Canvas
+  // Export photorealistic 3D PNG mockup via HTML5 Canvas
   const handleDownloadMockup = async () => {
     setIsDownloading(true)
     try {
       const canvas = document.createElement('canvas')
-      canvas.width = 900
-      canvas.height = 980
+      canvas.width = 960
+      canvas.height = 1020
       const ctx = canvas.getContext('2d')
 
-      // Background
-      ctx.fillStyle = '#F6F4FE'
+      // Soft studio backdrop
+      const bgGrad = ctx.createRadialGradient(480, 440, 80, 480, 480, 620)
+      bgGrad.addColorStop(0, '#FFFFFF')
+      bgGrad.addColorStop(1, '#EFEAFE')
+      ctx.fillStyle = bgGrad
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      // Draw SVG garment onto canvas
-      const isDark = currentColor.isDark
-      const stroke = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(20,24,42,0.16)'
-      const collarShade = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(20,24,42,0.10)'
-
-      const svgMarkup =
-        productType === 'kaos'
-          ? `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="920" viewBox="0 0 420 460">
-              <path d="M150 42 C166 58 254 58 270 42 L316 56 L392 132 L344 188 L308 158 L308 424 C308 432 301 438 292 438 L128 438 C119 438 112 432 112 424 L112 158 L76 188 L28 132 L104 56 Z" fill="${currentColor.hex}" stroke="${stroke}" stroke-width="2"/>
-              <path d="${
-                side === 'front'
-                  ? 'M150 42 C166 86 254 86 270 42 C252 62 168 62 150 42 Z'
-                  : 'M150 42 C172 64 248 64 270 42 C250 52 170 52 150 42 Z'
-              }" fill="${collarShade}"/>
-            </svg>`
-          : `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="920" viewBox="0 0 420 460">
-              <path d="M148 164 L148 92 C148 48 272 48 272 92 L272 164" fill="none" stroke="${currentColor.hex}" stroke-width="20" stroke-linecap="round"/>
-              <path d="M92 156 L328 156 L320 422 C320 432 312 438 302 438 L118 438 C108 438 100 432 100 422 Z" fill="${currentColor.hex}" stroke="${stroke}" stroke-width="2"/>
-            </svg>`
-
-      const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' })
-      const svgUrl = URL.createObjectURL(svgBlob)
-      await new Promise((resolve, reject) => {
-        const img = new Image()
-        img.onload = () => {
-          ctx.drawImage(img, 30, 30, 840, 920)
-          URL.revokeObjectURL(svgUrl)
-          resolve()
-        }
-        img.onerror = reject
-        img.src = svgUrl
-      })
+      if (productType === 'kaos') {
+        // Composite tinted 3D transparent t-shirt onto offscreen canvas
+        await new Promise((resolve) => {
+          const baseImg = new Image()
+          baseImg.crossOrigin = 'anonymous'
+          baseImg.onload = () => {
+            const off = document.createElement('canvas')
+            off.width = 880
+            off.height = 880
+            const octx = off.getContext('2d')
+            octx.drawImage(baseImg, 0, 0, 880, 880)
+            octx.globalCompositeOperation = 'source-atop'
+            octx.fillStyle = currentColor.hex
+            octx.fillRect(0, 0, 880, 880)
+            octx.globalCompositeOperation = 'multiply'
+            octx.drawImage(baseImg, 0, 0, 880, 880)
+            ctx.drawImage(off, 40, 40, 880, 880)
+            resolve()
+          }
+          baseImg.onerror = resolve
+          baseImg.src = '/mockup-kaos-3d.png'
+        })
+      } else {
+        // Draw 3D tote bag onto canvas
+        const isDark = currentColor.isDark
+        const stroke = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(30,27,58,0.16)'
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="900" viewBox="0 0 460 500">
+          <defs>
+            <linearGradient id="v" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#000" stop-opacity="0.24"/>
+              <stop offset="22%" stop-color="#fff" stop-opacity="0.18"/>
+              <stop offset="82%" stop-color="#000" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0.32"/>
+            </linearGradient>
+          </defs>
+          <path d="M174 176 L174 96 C174 44 294 44 294 96 L294 176" fill="none" stroke="${currentColor.hex}" stroke-width="18" stroke-linecap="round" opacity="0.72"/>
+          <path d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z" fill="${currentColor.hex}" stroke="${stroke}" stroke-width="2"/>
+          <path d="M112 174 C162 182 298 182 346 174 L336 438 C335 450 326 458 314 458 L146 458 C134 458 125 450 124 438 Z" fill="url(#v)"/>
+          <path d="M164 198 L164 106 C164 52 292 52 292 106 L292 198" fill="none" stroke="${currentColor.hex}" stroke-width="20" stroke-linecap="round"/>
+        </svg>`
+        const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' })
+        const svgUrl = URL.createObjectURL(svgBlob)
+        await new Promise((resolve) => {
+          const img = new Image()
+          img.onload = () => {
+            ctx.drawImage(img, 60, 20, 840, 900)
+            URL.revokeObjectURL(svgUrl)
+            resolve()
+          }
+          img.onerror = resolve
+          img.src = svgUrl
+        })
+      }
 
       // Printable box coordinates matching CSS overlay
       const box =
         productType === 'kaos'
-          ? { left: 295, top: 275, width: 310, height: 390 }
-          : { left: 270, top: 430, width: 360, height: 340 }
+          ? { left: 318, top: 270, width: 324, height: 396 }
+          : { left: 295, top: 430, width: 370, height: 350 }
 
       const centerX = box.left + box.width / 2 + (currentArt.x / 100) * box.width
       const centerY = box.top + box.height / 2 + (currentArt.y / 100) * box.height
@@ -350,6 +515,7 @@ export default function CustomMockupStudio() {
             ctx.save()
             ctx.translate(centerX, centerY)
             ctx.rotate((currentArt.rotate * Math.PI) / 180)
+            ctx.globalAlpha = 0.94
             ctx.drawImage(artImg, -drawW / 2, -drawH / 2, drawW, drawH)
             ctx.restore()
             resolve()
@@ -361,7 +527,7 @@ export default function CustomMockupStudio() {
 
       if (currentArt.text.trim()) {
         ctx.save()
-        ctx.translate(centerX, centerY + (currentArt.image ? 110 : 0))
+        ctx.translate(centerX, centerY + (currentArt.image ? 115 : 0))
         ctx.rotate((currentArt.rotate * Math.PI) / 180)
         ctx.fillStyle = currentArt.textColor
         ctx.font = '800 32px Montserrat, sans-serif'
@@ -371,18 +537,17 @@ export default function CustomMockupStudio() {
         ctx.restore()
       }
 
-      // Subtle footer credit
       ctx.fillStyle = '#4A3C9E'
       ctx.font = '700 18px sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText(
-        `Preview Mockup KUB Dollyverse · ${currentProduct.label} (${currentColor.name})`,
+        `Preview 3D Mockup KUB Dollyverse · ${currentProduct.label} (${currentColor.name})`,
         canvas.width / 2,
-        952
+        984
       )
 
       const link = document.createElement('a')
-      link.download = `mockup-${productType}-${currentColor.id}.png`
+      link.download = `mockup-3d-${productType}-${currentColor.id}.png`
       link.href = canvas.toDataURL('image/png')
       link.click()
     } finally {
@@ -404,7 +569,7 @@ export default function CustomMockupStudio() {
       : 'Sisi Depan'
 
   const waMessage = [
-    `Halo KUB Dollyverse, saya sudah buat preview mockup *${currentProduct.label}*:`,
+    `Halo KUB Dollyverse, saya sudah buat preview mockup 3D *${currentProduct.label}*:`,
     `• Warna: ${currentColor.name}`,
     `• Sisi Cetak: ${sidesSummary}`,
     `• Jumlah: ${qty} pcs`,
@@ -424,19 +589,23 @@ export default function CustomMockupStudio() {
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[42px] text-ink leading-[1.15]">
-            Coba Mockup <span className="text-indigo">Desainmu</span>
+            Coba Mockup 3D <span className="text-indigo">Desainmu</span>
           </h2>
           <p className="mt-2.5 font-sans text-gray-600 text-sm md:text-base">
-            Upload logo atau gambar desainmu, atur posisi langsung di atas kaos atau tote bag, lalu unduh hasilnya dan kirim ke WhatsApp kami.
+            Upload logo atau gambar desainmu, lihat pratinjau 3D realistis pada kaos atau tote bag, lalu unduh hasilnya dan kirim ke WhatsApp kami.
           </p>
         </div>
 
         {/* Main 2-Column Studio Card */}
         <div className="bg-white rounded-3xl border border-purple-200/80 shadow-lg shadow-indigo/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* ================= LEFT: LIVE MOCKUP CANVAS (lg:col-span-7) ================= */}
-          <div className="lg:col-span-7 bg-[#F5F2FE] p-5 sm:p-8 flex flex-col justify-between gap-5 relative">
-            {/* Top Bar: Product Switcher & Front/Back Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          {/* ================= LEFT: LIVE 3D MOCKUP STAGE (lg:col-span-7) ================= */}
+          <div
+            onMouseMove={handleStageMouseMove}
+            onMouseLeave={handleStageMouseLeave}
+            className="lg:col-span-7 bg-gradient-to-b from-[#FAF8FF] via-[#F2EDFF] to-[#EAE2FF] p-5 sm:p-8 flex flex-col justify-between gap-5 relative overflow-hidden"
+          >
+            {/* Top Bar: Product Switcher, Front/Back & 3D Tilt Toggle */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 z-10">
               <div className="inline-flex p-1 rounded-full bg-white border border-purple-100 shadow-2xs">
                 <button
                   type="button"
@@ -464,107 +633,149 @@ export default function CustomMockupStudio() {
                 </button>
               </div>
 
-              {currentProduct.hasSides && (
-                <div className="inline-flex p-1 rounded-full bg-white border border-purple-100 shadow-2xs">
-                  <button
-                    type="button"
-                    onClick={() => setSide('front')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-all ${
-                      side === 'front'
-                        ? 'bg-[#8A63FF] text-white'
-                        : 'text-gray-500 hover:text-indigo'
-                    }`}
-                  >
-                    Depan
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSide('back')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-all ${
-                      side === 'back'
-                        ? 'bg-[#8A63FF] text-white'
-                        : 'text-gray-500 hover:text-indigo'
-                    }`}
-                  >
-                    Belakang
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Garment Interactive Stage */}
-            <div className="relative mx-auto w-full max-w-[400px] aspect-[420/460] flex items-center justify-center">
-              {productType === 'kaos' ? (
-                <TshirtSvg fill={currentColor.hex} isDark={currentColor.isDark} side={side} />
-              ) : (
-                <ToteBagSvg fill={currentColor.hex} isDark={currentColor.isDark} />
-              )}
-
-              {/* Interactive Printable Safe Area Overlay */}
-              <div
-                ref={printAreaRef}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                className={`absolute flex flex-col items-center justify-center overflow-hidden touch-none ${
-                  productType === 'kaos'
-                    ? 'top-[25%] left-[31%] w-[38%] h-[44%]'
-                    : 'top-[44%] left-[29%] w-[42%] h-[38%]'
-                } ${
-                  showGuide
-                    ? `border border-dashed rounded-lg ${
-                        currentColor.isDark ? 'border-white/35' : 'border-indigo/35'
-                      }`
-                    : ''
-                } ${currentArt.image || currentArt.text ? 'cursor-grab active:cursor-grabbing' : ''}`}
-              >
-                {!currentArt.image && !currentArt.text ? (
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className={`flex flex-col items-center justify-center gap-1.5 p-3 text-center transition-opacity hover:opacity-100 opacity-75 ${
-                      currentColor.isDark ? 'text-white/80' : 'text-indigo/80'
-                    }`}
-                  >
-                    <Upload size={20} />
-                    <span className="text-[11px] font-heading font-bold leading-tight">
-                      Klik untuk Upload Desain
-                    </span>
-                  </button>
-                ) : (
-                  <div
-                    style={{
-                      transform: `translate(${currentArt.x}%, ${currentArt.y}%) rotate(${currentArt.rotate}deg)`,
-                    }}
-                    className="flex flex-col items-center justify-center w-full h-full pointer-events-none select-none"
-                  >
-                    {currentArt.image && (
-                      <img
-                        src={currentArt.image}
-                        alt="Preview desain custom"
-                        style={{
-                          width: `${currentArt.scale}%`,
-                          maxHeight: '85%',
-                        }}
-                        className="object-contain pointer-events-none select-none"
-                      />
-                    )}
-                    {currentArt.text.trim() && (
-                      <span
-                        style={{ color: currentArt.textColor }}
-                        className="font-heading font-extrabold text-xs sm:text-sm text-center leading-tight mt-1 px-1 break-words max-w-full"
-                      >
-                        {currentArt.text}
-                      </span>
-                    )}
+              <div className="flex items-center gap-2">
+                {currentProduct.hasSides && (
+                  <div className="inline-flex p-1 rounded-full bg-white border border-purple-100 shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={() => setSide('front')}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-all ${
+                        side === 'front'
+                          ? 'bg-[#8A63FF] text-white'
+                          : 'text-gray-500 hover:text-indigo'
+                      }`}
+                    >
+                      Depan
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSide('back')}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-all ${
+                        side === 'back'
+                          ? 'bg-[#8A63FF] text-white'
+                          : 'text-gray-500 hover:text-indigo'
+                      }`}
+                    >
+                      Belakang
+                    </button>
                   </div>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEnable3DTilt((v) => !v)
+                    setTilt({ rotateX: 0, rotateY: 0 })
+                  }}
+                  title="Aktifkan/matikan efek miring 3D saat kursor bergerak"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-bold border transition-all ${
+                    enable3DTilt
+                      ? 'bg-white border-[#8A63FF] text-indigo shadow-2xs'
+                      : 'bg-white/60 border-purple-200 text-gray-400'
+                  }`}
+                >
+                  <Box size={13} />
+                  <span>3D {enable3DTilt ? 'ON' : 'OFF'}</span>
+                </button>
               </div>
             </div>
 
+            {/* 3D Perspective Garment Stage */}
+            <div
+              className="relative mx-auto w-full max-w-[440px] aspect-square flex items-center justify-center"
+              style={{ perspective: '1100px' }}
+            >
+              <motion.div
+                key={`${productType}-${side}`}
+                initial={{ opacity: 0.7, rotateY: side === 'back' ? -25 : 25, scale: 0.96 }}
+                animate={{
+                  opacity: 1,
+                  rotateX: tilt.rotateX,
+                  rotateY: tilt.rotateY,
+                  scale: 1,
+                }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 180,
+                  damping: 22,
+                }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                {productType === 'kaos' ? (
+                  <RealisticTshirt3D color={currentColor} side={side} />
+                ) : (
+                  <RealisticToteBag3D color={currentColor} />
+                )}
+
+                {/* Interactive Printable Safe Area Overlay */}
+                <div
+                  ref={printAreaRef}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  className={`absolute flex flex-col items-center justify-center overflow-hidden touch-none ${
+                    productType === 'kaos'
+                      ? 'top-[25%] left-[31%] w-[38%] h-[46%]'
+                      : 'top-[42%] left-[28%] w-[44%] h-[40%]'
+                  } ${
+                    showGuide
+                      ? `border border-dashed rounded-lg ${
+                          currentColor.isDark ? 'border-white/35' : 'border-indigo/35'
+                        }`
+                      : ''
+                  } ${currentArt.image || currentArt.text ? 'cursor-grab active:cursor-grabbing' : ''}`}
+                >
+                  {!currentArt.image && !currentArt.text ? (
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className={`flex flex-col items-center justify-center gap-1.5 p-3 text-center transition-opacity hover:opacity-100 opacity-80 ${
+                        currentColor.isDark ? 'text-white/85' : 'text-indigo/85'
+                      }`}
+                    >
+                      <Upload size={20} />
+                      <span className="text-[11px] font-heading font-bold leading-tight">
+                        Klik untuk Upload Desain
+                      </span>
+                    </button>
+                  ) : (
+                    <div
+                      style={{
+                        transform: `translate(${currentArt.x}%, ${currentArt.y}%) rotate(${currentArt.rotate}deg)`,
+                      }}
+                      className="flex flex-col items-center justify-center w-full h-full pointer-events-none select-none"
+                    >
+                      {currentArt.image && (
+                        <img
+                          src={currentArt.image}
+                          alt="Preview desain custom"
+                          style={{
+                            width: `${currentArt.scale}%`,
+                            maxHeight: '85%',
+                          }}
+                          className={`object-contain pointer-events-none select-none ${
+                            !currentColor.isDark ? 'mix-blend-multiply opacity-95' : 'opacity-[0.94]'
+                          }`}
+                        />
+                      )}
+                      {currentArt.text.trim() && (
+                        <span
+                          style={{ color: currentArt.textColor }}
+                          className="font-heading font-extrabold text-xs sm:text-sm text-center leading-tight mt-1 px-1 break-words max-w-full drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)]"
+                        >
+                          {currentArt.text}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </div>
+
             {/* Bottom Stage Hint & Guide Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 z-10">
               <span className="inline-flex items-center gap-1.5">
                 <Move size={14} className="text-indigo" />
                 <span>Geser desain langsung di area cetak untuk atur posisi</span>
@@ -617,7 +828,7 @@ export default function CustomMockupStudio() {
                       Pilih File Gambar (PNG, JPG, SVG)
                     </span>
                     <span className="text-[11px] text-gray-400">
-                      Disarankan PNG transparan agar hasil cetak maksimal
+                      Disarankan PNG transparan agar menyatu rapi dengan kain
                     </span>
                   </button>
                 ) : (
@@ -652,7 +863,7 @@ export default function CustomMockupStudio() {
                   </div>
                 )}
 
-                {/* Sliders for Scale & Rotate (shown when image or text exists) */}
+                {/* Sliders for Scale & Rotate */}
                 {(currentArt.image || currentArt.text) && (
                   <div className="p-3.5 rounded-2xl bg-[#FAF9FF] border border-purple-100 space-y-3">
                     <div className="space-y-1">
