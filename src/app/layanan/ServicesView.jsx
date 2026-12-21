@@ -78,28 +78,103 @@ export default function ServicesView() {
         </section>
 
         {/* Cara Pesan */}
-        <section id="cara-pesan" className="py-16 md:py-20 bg-lilac/30">
-          <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <SectionHeading
-              title="4 Langkah Mudah Memesan"
-              align="center"
-              className="mb-12"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {orderSteps.map(({ step, title, desc }, i) => (
+        <section id="cara-pesan" className="py-20 md:py-24 bg-[#FAF9FF] border-t border-purple-100/80">
+          <div className="max-w-6xl mx-auto px-4 md:px-8">
+            {/* Centered Heading with Flanking Sparkle Rays */}
+            <div className="text-center mb-14 md:mb-16">
+              <div className="inline-flex items-center justify-center gap-3 sm:gap-4">
+                {/* Left 3-ray burst */}
+                <svg
+                  width="24"
+                  height="28"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  aria-hidden="true"
+                  className="text-[#7C5CFC] shrink-0"
+                >
+                  <path d="M21 5L12 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M18 14H6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M21 23L12 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+
+                <h2 className="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-navy tracking-tight">
+                  4 Langkah Mudah Memesan
+                </h2>
+
+                {/* Right 3-ray burst */}
+                <svg
+                  width="24"
+                  height="28"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  aria-hidden="true"
+                  className="text-[#7C5CFC] shrink-0"
+                >
+                  <path d="M3 5L12 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M6 14H18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M3 23L12 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+              </div>
+
+              <p className="mt-2.5 text-sm sm:text-base text-gray-500 font-sans">
+                Wujudkan produk custom-mu hanya dengan beberapa langkah.
+              </p>
+            </div>
+
+            {/* 4 Horizontal Connected Steps */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 relative">
+              {orderSteps.map(({ step, iconSrc, title, desc }, i) => (
                 <motion.div
                   key={step}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="flex flex-col items-center text-center gap-3"
+                  className="relative flex flex-col items-center text-center"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo to-violet text-white font-heading font-extrabold text-xl flex items-center justify-center shadow-lg">
-                    {step}
+                  {/* Connecting horizontal arrow to next step (desktop lg+) */}
+                  {i < orderSteps.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:flex items-center absolute top-10 left-[calc(50%+54px)] w-[calc(100%-84px)] z-0 pointer-events-none"
+                    >
+                      <div className="h-[1.5px] flex-1 bg-purple-200" />
+                      <svg
+                        width="8"
+                        height="10"
+                        viewBox="0 0 8 10"
+                        fill="none"
+                        className="text-purple-300 -ml-0.5 shrink-0"
+                      >
+                        <path
+                          d="M1.5 1.5L6 5L1.5 8.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  )}
+
+                  {/* Lavender Icon Box + Top-Right Purple Number Badge */}
+                  <div className="relative z-10 w-20 h-20 rounded-2xl bg-[#EFEAFE] border border-purple-200/60 shadow-xs flex items-center justify-center mb-5">
+                    <img
+                      src={iconSrc}
+                      alt={title}
+                      className="w-9 h-9 object-contain"
+                    />
+                    <span className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-[#7C5CFC] text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
+                      {step}
+                    </span>
                   </div>
-                  <h3 className="font-heading font-bold text-navy text-base">{title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+
+                  <h3 className="font-heading font-extrabold text-navy text-base sm:text-[17px] mb-1.5">
+                    {title}
+                  </h3>
+                  <p className="text-gray-500 font-sans text-xs sm:text-sm leading-relaxed max-w-[220px]">
+                    {desc}
+                  </p>
                 </motion.div>
               ))}
             </div>

@@ -32,8 +32,8 @@ export const services = [
 ]
 
 export const orderSteps = [
-  { step: '01', title: 'Hubungi Kami', desc: 'Chat WhatsApp atau kunjungi langsung lokasi kami.' },
-  { step: '02', title: 'Kirim Desain', desc: 'Kirim file desain atau minta bantuan desainer kami.' },
-  { step: '03', title: 'Konfirmasi & Bayar', desc: 'Setujui proof desain dan lakukan pembayaran DP.' },
-  { step: '04', title: 'Produksi & Kirim', desc: 'Pesanan diproduksi dan dikirim ke alamat kamu.' },
+  { step: '01', iconSrc: '/hubungi.svg', title: 'Hubungi Kami', desc: 'Chat WhatsApp atau kunjungi langsung lokasi kami.' },
+  { step: '02', iconSrc: '/desain.svg', title: 'Kirim Desain', desc: 'Kirim file desain atau minta bantuan desainer kami.' },
+  { step: '03', iconSrc: '/bayar.svg', title: 'Konfirmasi & Bayar', desc: 'Setujui proof desain dan lakukan pembayaran DP.' },
+  { step: '04', iconSrc: '/kirim.svg', title: 'Produksi & Kirim', desc: 'Pesanan diproduksi dan dikirim ke alamat kamu.' },
 ]
