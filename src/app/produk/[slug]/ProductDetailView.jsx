@@ -17,6 +17,8 @@ import {
   ArrowLeft,
   ArrowRight,
   PencilLine,
+  Copy,
+  Send,
 } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import { buildWaUrl } from '@/data/contact'
@@ -39,6 +41,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
   const [note, setNote] = useState('')
   const [showNoteInput, setShowNoteInput] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [showShareMenu, setShowShareMenu] = useState(false)
 
   // Shopee / Tokopedia style hover zoom & fullscreen lightbox viewer
   const [isHoverZooming, setIsHoverZooming] = useState(false)
@@ -136,15 +139,63 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
 
   const consultWaMessage = `Halo KUB Dollyverse, saya ingin konsultasi desain dan bahan untuk produk *${product.name}*.`
 
+  const getShareData = () => {
+    const url = typeof window !== 'undefined' ? window.location.href : ''
+    const text = `Cek ${product.name} dari KUB Dollyverse Surabaya (Mulai ${formatRupiah(product.price)})`
+    return { title: `${product.name} — KUB Dollyverse`, text, url }
+  }
+
   const handleShare = async () => {
+    const shareData = getShareData()
+    // Use native OS share sheet on mobile / supported browsers (WA, IG, Telegram, etc.)
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share(shareData)
+        return
+      } catch (err) {
+        if (err?.name === 'AbortError') return
+      }
+    }
+    // Fallback on desktop: toggle quick share popover (WA, Telegram, Facebook, X, Copy Link)
+    setShowShareMenu((prev) => !prev)
+  }
+
+  const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setTimeout(() => {
+        setCopied(false)
+        setShowShareMenu(false)
+      }, 1500)
     } catch {
       // ignore clipboard errors
     }
   }
+
+  const shareData = getShareData()
+  const shareChannels = [
+    {
+      label: 'WhatsApp',
+      href: `https://wa.me/?text=${encodeURIComponent(`${shareData.text}\n${shareData.url}`)}`,
+      color: 'hover:bg-emerald-50 hover:text-emerald-700',
+    },
+    {
+      label: 'Telegram',
+      href: `https://t.me/share/url?url=${encodeURIComponent(shareData.url)}&text=${encodeURIComponent(shareData.text)}`,
+      color: 'hover:bg-sky-50 hover:text-sky-700',
+    },
+    {
+      label: 'Facebook',
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareData.url)}`,
+      color: 'hover:bg-blue-50 hover:text-blue-700',
+    },
+    {
+      label: 'X (Twitter)',
+      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareData.text)}&url=${encodeURIComponent(shareData.url)}`,
+      color: 'hover:bg-gray-100 hover:text-ink',
+    },
+  ]
 
   return (
     <div className="pt-20 md:pt-24 pb-16 bg-white text-ink">
@@ -441,8 +492,8 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 </a>
               </div>
 
-              {/* Utility Row: Share & Back */}
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-heading font-bold text-gray-500">
+              {/* Utility Row: Share (Native Web Share + Desktop Popover) & Back */}
+              <div className="relative pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-heading font-bold text-gray-500">
                 <button
                   type="button"
                   onClick={handleShare}
@@ -468,6 +519,65 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                   <ArrowLeft size={14} />
                   <span>Semua Produk</span>
                 </Link>
+
+                {/* Desktop Quick Share Popover */}
+                <AnimatePresence>
+                  {showShareMenu && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 bottom-10 z-30 w-52 rounded-2xl bg-white border border-purple-100 shadow-xl p-2 space-y-0.5 font-sans"
+                    >
+                      <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-gray-100 mb-1">
+                        <span className="text-[11px] font-heading font-bold text-navy uppercase tracking-wider">
+                          Bagikan Produk
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowShareMenu(false)}
+                          aria-label="Tutup menu bagikan"
+                          className="text-gray-400 hover:text-ink"
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
+
+                      {shareChannels.map((channel) => (
+                        <a
+                          key={channel.label}
+                          href={channel.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setShowShareMenu(false)}
+                          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-gray-700 transition-colors ${channel.color}`}
+                        >
+                          <Send size={13} className="shrink-0 opacity-70" />
+                          <span>{channel.label}</span>
+                        </a>
+                      ))}
+
+                      <button
+                        type="button"
+                        onClick={handleCopyLink}
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-gray-700 hover:bg-[#FAF9FF] hover:text-indigo transition-colors"
+                      >
+                        {copied ? (
+                          <>
+                            <Check size={13} className="text-green-600 shrink-0" />
+                            <span className="text-green-600 font-semibold">Link Tersalin!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} className="shrink-0 opacity-70" />
+                            <span>Salin Link</span>
+                          </>
+                        )}
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>
