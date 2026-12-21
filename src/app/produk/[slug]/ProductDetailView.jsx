@@ -7,7 +7,6 @@ import {
   ChevronRight,
   ZoomIn,
   ZoomOut,
-  RotateCcw,
   Maximize2,
   X,
   MessageCircle,
@@ -16,6 +15,7 @@ import {
   Share2,
   Check,
   ArrowLeft,
+  ArrowRight,
   PencilLine,
 } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
@@ -33,17 +33,56 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
   const gallery = product.gallery?.length ? product.gallery : [product.imageSrc]
   const minQty = product.minQty || 1
 
-  const [activeImage, setActiveImage] = useState(gallery[0])
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeImage = gallery[activeIndex] || gallery[0]
   const [qty, setQty] = useState(minQty)
   const [note, setNote] = useState('')
   const [showNoteInput, setShowNoteInput] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  // Shopee / Tokopedia style hover zoom & fullscreen lightbox zoom
+  // Shopee / Tokopedia style hover zoom & fullscreen lightbox viewer
   const [isHoverZooming, setIsHoverZooming] = useState(false)
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 })
   const [isFullscreenZoom, setIsFullscreenZoom] = useState(false)
-  const [zoomLevel, setZoomLevel] = useState(2)
+  const [zoomLevel, setZoomLevel] = useState(1)
+
+  const handlePrevImage = (e) => {
+    if (e) e.stopPropagation()
+    setActiveIndex((prev) => (prev - 1 + gallery.length) % gallery.length)
+    setZoomLevel(1)
+  }
+
+  const handleNextImage = (e) => {
+    if (e) e.stopPropagation()
+    setActiveIndex((prev) => (prev + 1) % gallery.length)
+    setZoomLevel(1)
+  }
+
+  const toggleBrowserFullscreen = async (e) => {
+    e.stopPropagation()
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen()
+      } else {
+        await document.exitFullscreen()
+      }
+    } catch {
+      // ignore if browser blocks fullscreen API
+    }
+  }
+
+  const openLightbox = () => {
+    setZoomLevel(1)
+    setIsFullscreenZoom(true)
+  }
+
+  const closeLightbox = () => {
+    setIsFullscreenZoom(false)
+    setZoomLevel(1)
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {})
+    }
+  }
 
   useEffect(() => {
     if (!isFullscreenZoom) return
@@ -51,8 +90,13 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
     document.body.style.overflow = 'hidden'
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setIsFullscreenZoom(false)
-        setZoomLevel(2)
+        closeLightbox()
+      } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
+        setActiveIndex((prev) => (prev - 1 + gallery.length) % gallery.length)
+        setZoomLevel(1)
+      } else if (e.key === 'ArrowRight' && gallery.length > 1) {
+        setActiveIndex((prev) => (prev + 1) % gallery.length)
+        setZoomLevel(1)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -60,7 +104,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [isFullscreenZoom])
+  }, [isFullscreenZoom, gallery.length])
 
   const handleImageMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -136,10 +180,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
               onMouseEnter={() => setIsHoverZooming(true)}
               onMouseLeave={() => setIsHoverZooming(false)}
               onMouseMove={handleImageMouseMove}
-              onClick={() => {
-                setIsFullscreenZoom(true)
-                setZoomLevel(2)
-              }}
+              onClick={openLightbox}
               className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#FAF9FF] border border-purple-100 shadow-xs cursor-zoom-in group"
             >
               <img
@@ -162,8 +203,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation()
-                  setIsFullscreenZoom(true)
-                  setZoomLevel(2)
+                  openLightbox()
                 }}
                 className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/80 hover:bg-indigo text-white text-xs font-heading font-semibold backdrop-blur-md shadow-md transition-colors"
               >
@@ -176,12 +216,12 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
             {gallery.length > 1 && (
               <div className="grid grid-cols-4 gap-2.5">
                 {gallery.map((imgSrc, idx) => {
-                  const isSelected = activeImage === imgSrc
+                  const isSelected = activeIndex === idx
                   return (
                     <button
                       key={`${imgSrc}-${idx}`}
                       type="button"
-                      onClick={() => setActiveImage(imgSrc)}
+                      onClick={() => setActiveIndex(idx)}
                       aria-label={`Lihat foto ${idx + 1}`}
                       className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${
                         isSelected
@@ -209,9 +249,9 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
 
           {/* ================= COL 2: PRODUCT DETAIL (lg:col-span-5) ================= */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Title & Price Header — Refined Typography Hierarchy */}
+            {/* Title & Price Header — Clear Hierarchy: Larger Title, Distinct Price */}
             <div className="space-y-3 pb-5 border-b border-gray-100">
-              <h1 className="font-heading font-semibold text-xl sm:text-2xl text-navy leading-snug">
+              <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-[34px] text-navy leading-tight tracking-tight">
                 {product.name}
               </h1>
 
@@ -219,7 +259,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 <div className="text-xs font-sans text-gray-400">
                   {product.priceLabel || 'Mulai dari'}
                 </div>
-                <div className="font-heading font-extrabold text-2xl sm:text-[30px] text-indigo tracking-tight leading-tight mt-0.5">
+                <div className="font-heading font-bold text-xl sm:text-2xl text-indigo leading-tight mt-0.5">
                   {formatRupiah(product.price)}
                   <span className="text-sm font-sans font-normal text-gray-400 ml-1.5">
                     / {product.unit || 'pcs'}
@@ -488,93 +528,102 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
         )}
       </div>
 
-      {/* ================= FULLSCREEN INTERACTIVE ZOOM VIEWER ================= */}
+      {/* ================= FULLSCREEN GALLERY LIGHTBOX VIEWER ================= */}
       <AnimatePresence>
         {isFullscreenZoom && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => {
-              setIsFullscreenZoom(false)
-              setZoomLevel(2)
-            }}
-            className="fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4"
+            onClick={closeLightbox}
+            className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-8"
           >
-            {/* Top Controls Bar */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl flex items-center justify-between gap-3 mb-4 text-white"
-            >
-              <div className="min-w-0">
-                <p className="font-heading font-bold text-sm sm:text-base truncate">
-                  {product.name}
-                </p>
-                <p className="text-xs text-white/60">
-                  Gerakkan kursor atau gunakan tombol zoom ({Math.round(zoomLevel * 100)}%)
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setZoomLevel((z) => Math.max(1, +(z - 0.4).toFixed(1)))}
-                  aria-label="Perkecil zoom"
-                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-                >
-                  <ZoomOut size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomLevel(1)}
-                  aria-label="Reset zoom"
-                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-                >
-                  <RotateCcw size={16} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomLevel((z) => Math.min(3, +(z + 0.4).toFixed(1)))}
-                  aria-label="Perbesar zoom"
-                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-                >
-                  <ZoomIn size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsFullscreenZoom(false)
-                    setZoomLevel(2)
-                  }}
-                  aria-label="Tutup mode zoom"
-                  className="p-2 rounded-full bg-[#8A63FF] hover:bg-indigo text-white transition-colors ml-1"
-                >
-                  <X size={18} />
-                </button>
-              </div>
+            {/* Top-left Image Counter (e.g. 1 / 3) */}
+            <div className="fixed top-4 left-4 sm:top-5 sm:left-6 z-20 text-white/90 font-sans text-xs sm:text-sm font-medium select-none">
+              {activeIndex + 1} / {gallery.length}
             </div>
 
-            {/* Interactive Zoomable Canvas */}
+            {/* Top-right Minimal Toolbar (Zoom, Fullscreen, Close) */}
             <div
+              onClick={(e) => e.stopPropagation()}
+              className="fixed top-3 right-3 sm:top-4 sm:right-5 z-20 flex items-center gap-1.5 text-white"
+            >
+              <button
+                type="button"
+                onClick={() => setZoomLevel((z) => (z > 1 ? 1 : 2))}
+                aria-label={zoomLevel > 1 ? 'Perkecil gambar' : 'Perbesar gambar'}
+                title={zoomLevel > 1 ? 'Reset Zoom (100%)' : 'Zoom (200%)'}
+                className="p-2.5 rounded-full hover:bg-white/15 text-white/90 hover:text-white transition-colors"
+              >
+                {zoomLevel > 1 ? <ZoomOut size={19} /> : <ZoomIn size={19} />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleBrowserFullscreen}
+                aria-label="Layar penuh"
+                title="Layar penuh"
+                className="p-2.5 rounded-full hover:bg-white/15 text-white/90 hover:text-white transition-colors"
+              >
+                <Maximize2 size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Tutup lightbox"
+                title="Tutup (Esc)"
+                className="p-2.5 rounded-full hover:bg-white/15 text-white/90 hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Left / Right Navigation Arrows */}
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  aria-label="Foto sebelumnya"
+                  className="fixed left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/35 hover:bg-black/60 text-white transition-colors"
+                >
+                  <ArrowLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  aria-label="Foto berikutnya"
+                  className="fixed right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/35 hover:bg-black/60 text-white transition-colors"
+                >
+                  <ArrowRight size={22} />
+                </button>
+              </>
+            )}
+
+            {/* Centered Full-View Image Frame (opens at 100% clean view, click to toggle zoom) */}
+            <motion.div
+              key={activeImage}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
               onClick={(e) => {
                 e.stopPropagation()
-                setZoomLevel((z) => (z > 1.2 ? 1 : 2.2))
+                setZoomLevel((z) => (z > 1 ? 1 : 2))
               }}
               onMouseMove={handleImageMouseMove}
-              className={`relative w-full max-w-3xl aspect-square sm:aspect-[4/3] max-h-[78vh] rounded-2xl overflow-hidden bg-ink border border-white/15 ${
+              className={`relative max-w-[90vw] max-h-[85vh] overflow-hidden bg-white shadow-2xl flex items-center justify-center ${
                 zoomLevel > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
               }`}
             >
               <img
                 src={activeImage}
-                alt={product.imageAlt || product.name}
+                alt={`${product.name} (${activeIndex + 1} dari ${gallery.length})`}
                 style={{
                   transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
                   transform: `scale(${zoomLevel})`,
                 }}
-                className="w-full h-full object-contain transition-transform duration-150 ease-out will-change-transform select-none"
+                className="max-w-[88vw] max-h-[84vh] w-auto h-auto object-contain transition-transform duration-200 ease-out will-change-transform select-none"
               />
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
