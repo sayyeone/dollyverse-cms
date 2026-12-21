@@ -90,7 +90,7 @@ export default function ServicesView() {
                   viewBox="0 0 26 30"
                   fill="none"
                   aria-hidden="true"
-                  className="text-indigo shrink-0"
+                  className="text-gold shrink-0"
                 >
                   <path d="M22 10L11 4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                   <path d="M20 15H6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
@@ -108,7 +108,7 @@ export default function ServicesView() {
                   viewBox="0 0 26 30"
                   fill="none"
                   aria-hidden="true"
-                  className="text-indigo shrink-0"
+                  className="text-gold shrink-0"
                 >
                   <path d="M4 10L15 4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                   <path d="M6 15H20" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
