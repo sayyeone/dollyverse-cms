@@ -18,9 +18,12 @@ export const products = [
     description:
       'Kaos custom kelompok minimal 10 pcs dengan teknik sablon DTF full color atau sublimasi. Warna tajam, lembut dipakai, dan awet dicuci.',
     price: 55000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: 'Best Seller',
     imageSrc: '/product-kaos.jpg',
+    gallery: ['/product-kaos.jpg', '/gallery-produksi.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Kaos custom sablon digital Dollyverse',
     specs: {
       material: 'Cotton Combed 24s / 30s',
@@ -44,9 +47,12 @@ export const products = [
     description:
       'Kaos berkerah rapi dan elegan untuk seragam kantor, panitia resmi, maupun identitas komunitas. Nyaman digunakan seharian.',
     price: 85000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-polo.jpg',
+    gallery: ['/product-polo.jpg', '/gallery-produksi.jpg'],
     imageAlt: 'Polo shirt custom seragam Dollyverse',
     specs: {
       material: 'Lacoste Cotton Pique / CVC',
@@ -70,9 +76,12 @@ export const products = [
     description:
       'Hoodie hangat dan stylish berbahan fleece tebal dengan cetak desain bebas. Ideal untuk jaket angkatan, komunitas, atau merchandise brand.',
     price: 135000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-hoodie.jpg',
+    gallery: ['/product-hoodie.jpg', '/gallery-produksi.jpg'],
     imageAlt: 'Hoodie custom sablon DTF Dollyverse',
     specs: {
       material: 'Cotton Fleece Premium 280 – 330 gsm',
@@ -96,9 +105,12 @@ export const products = [
     description:
       'Jersey olahraga full-print sublimasi untuk tim futsal, sepak bola, e-sport, hingga komunitas lari dengan bahan ringan cepat kering.',
     price: 95000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-jersey.jpg',
+    gallery: ['/product-jersey.jpg', '/gallery-produksi.jpg'],
     imageAlt: 'Jersey custom sublimasi Dollyverse',
     specs: {
       material: 'Dryfit Milano / Brazil / Benzema',
@@ -122,9 +134,12 @@ export const products = [
     description:
       'Mug keramik coating premium dengan cetak foto, ilustrasi, atau logo pilihan. Cocok untuk souvenir wisuda, kantor, dan hadiah.',
     price: 16500,
+    minQty: 1,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: 'Populer',
     imageSrc: '/product-mug.jpg',
+    gallery: ['/product-mug.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Mug custom merchandise Dollyverse',
     specs: {
       material: 'Keramik SNI Coating Sublim (325 ml)',
@@ -148,9 +163,12 @@ export const products = [
     description:
       'Tumbler stainless elegan dengan cetak desain custom yang tahan panas dan dingin. Pilihan tepat untuk seminar kit dan corporate gift.',
     price: 38500,
+    minQty: 1,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-tumbler.jpg',
+    gallery: ['/product-tumbler.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Tumbler custom merchandise Dollyverse',
     specs: {
       material: 'Stainless Steel Vacuum / Insert Paper',
@@ -174,9 +192,12 @@ export const products = [
     description:
       'Tote bag kanvas dan drill dengan sablon custom tajam. Kuat, stylish, ramah lingkungan, dan cocok untuk seminar kit maupun harian.',
     price: 24500,
+    minQty: 1,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-totebag.jpg',
+    gallery: ['/product-totebag.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Tote bag custom merchandise Dollyverse',
     specs: {
       material: 'Kanvas Marsoto / Blacu / American Drill',
@@ -200,9 +221,12 @@ export const products = [
     description:
       'Lanyard printing sublimasi 2 sisi full color dengan tekstur tisu lembut. Ideal untuk ID card kantor, panitia event, dan kampus.',
     price: 8000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-lanyard.jpg',
+    gallery: ['/product-lanyard.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Lanyard custom merchandise Dollyverse',
     specs: {
       material: 'Tali Tisu Halus Lebar 2 cm',
@@ -226,9 +250,12 @@ export const products = [
     description:
       'Topi baseball dan trucker jaring dengan sablon DTF atau bordir rapi. Nyaman dipakai untuk kegiatan outdoor, komunitas, dan promosi.',
     price: 35000,
+    minQty: 10,
+    unit: 'pcs',
     priceLabel: 'Mulai dari',
     badge: null,
     imageSrc: '/product-topi.jpg',
+    gallery: ['/product-topi.jpg', '/gallery-bazar.jpg'],
     imageAlt: 'Topi custom merchandise Dollyverse',
     specs: {
       material: 'Rafell / Twill Drill / Jaring Trucker',
