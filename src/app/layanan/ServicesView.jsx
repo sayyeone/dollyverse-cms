@@ -80,43 +80,43 @@ export default function ServicesView() {
         {/* Cara Pesan */}
         <section id="cara-pesan" className="py-20 md:py-24 bg-[#FAF9FF] border-t border-purple-100/80">
           <div className="max-w-6xl mx-auto px-4 md:px-8">
-            {/* Centered Heading with Flanking Sparkle Rays */}
+            {/* Centered Heading with Outward Flanking Sparkle Rays (same font style as Beranda) */}
             <div className="text-center mb-14 md:mb-16">
               <div className="inline-flex items-center justify-center gap-3 sm:gap-4">
-                {/* Left 3-ray burst */}
+                {/* Left 3-ray splash fanning outward to the left */}
                 <svg
-                  width="24"
-                  height="28"
-                  viewBox="0 0 24 28"
+                  width="26"
+                  height="30"
+                  viewBox="0 0 26 30"
                   fill="none"
                   aria-hidden="true"
-                  className="text-[#7C5CFC] shrink-0"
+                  className="text-indigo shrink-0"
                 >
-                  <path d="M21 5L12 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M18 14H6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M21 23L12 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M22 10L11 4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                  <path d="M20 15H6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                  <path d="M22 20L11 26" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                 </svg>
 
-                <h2 className="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-navy tracking-tight">
-                  4 Langkah Mudah Memesan
+                <h2 className="font-heading font-black text-3xl sm:text-4xl xl:text-[42px] text-ink leading-[1.15]">
+                  4 Langkah Mudah <span className="text-indigo">Memesan</span>
                 </h2>
 
-                {/* Right 3-ray burst */}
+                {/* Right 3-ray splash fanning outward to the right */}
                 <svg
-                  width="24"
-                  height="28"
-                  viewBox="0 0 24 28"
+                  width="26"
+                  height="30"
+                  viewBox="0 0 26 30"
                   fill="none"
                   aria-hidden="true"
-                  className="text-[#7C5CFC] shrink-0"
+                  className="text-indigo shrink-0"
                 >
-                  <path d="M3 5L12 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M6 14H18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M3 23L12 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M4 10L15 4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                  <path d="M6 15H20" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                  <path d="M4 20L15 26" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                 </svg>
               </div>
 
-              <p className="mt-2.5 text-sm sm:text-base text-gray-500 font-sans">
+              <p className="mt-3 font-sans font-normal text-gray-600 text-sm md:text-base">
                 Wujudkan produk custom-mu hanya dengan beberapa langkah.
               </p>
             </div>
