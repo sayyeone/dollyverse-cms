@@ -13,13 +13,8 @@ import {
   MessageCircle,
   Minus,
   Plus,
-  MapPin,
-  Truck,
-  Clock,
-  CheckCircle2,
   Share2,
   Check,
-  ShieldCheck,
   ArrowLeft,
   PencilLine,
 } from 'lucide-react'
@@ -39,7 +34,6 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
   const minQty = product.minQty || 1
 
   const [activeImage, setActiveImage] = useState(gallery[0])
-  const [activeTab, setActiveTab] = useState('detail')
   const [qty, setQty] = useState(minQty)
   const [note, setNote] = useState('')
   const [showNoteInput, setShowNoteInput] = useState(false)
@@ -111,7 +105,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
   return (
     <div className="pt-20 md:pt-24 pb-16 bg-white text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-        {/* ================= BREADCRUMB (TOKOPEDIA-STYLE) ================= */}
+        {/* ================= BREADCRUMB ================= */}
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-gray-500 py-4 border-b border-gray-100 mb-6"
@@ -213,198 +207,83 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
             </p>
           </div>
 
-          {/* ================= COL 2: PRODUCT DETAIL, TABS, STORE & SHIPPING (lg:col-span-5) ================= */}
+          {/* ================= COL 2: PRODUCT DETAIL (lg:col-span-5) ================= */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Title & Price Header */}
-            <div className="space-y-2.5 pb-5 border-b border-gray-100">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#ECE7FE] text-indigo font-heading font-bold text-[11px] uppercase tracking-wider">
-                  {product.category}
-                </span>
-                <span className="text-xs text-gray-400">
-                  Min. Pemesanan: <strong className="text-navy">{minQty} {product.unit || 'pcs'}</strong>
-                </span>
-              </div>
-
-              <h1 className="font-heading font-black text-2xl sm:text-3xl text-navy leading-snug">
+            {/* Title & Price Header — Refined Typography Hierarchy */}
+            <div className="space-y-3 pb-5 border-b border-gray-100">
+              <h1 className="font-heading font-semibold text-xl sm:text-2xl text-navy leading-snug">
                 {product.name}
               </h1>
 
-              <div className="pt-1">
-                <div className="text-xs text-gray-400">{product.priceLabel || 'Mulai dari'}</div>
-                <div className="font-heading font-black text-3xl text-ink mt-0.5">
+              <div>
+                <div className="text-xs font-sans text-gray-400">
+                  {product.priceLabel || 'Mulai dari'}
+                </div>
+                <div className="font-heading font-extrabold text-2xl sm:text-[30px] text-indigo tracking-tight leading-tight mt-0.5">
                   {formatRupiah(product.price)}
-                  <span className="text-sm font-sans font-medium text-gray-400 ml-1">
+                  <span className="text-sm font-sans font-normal text-gray-400 ml-1.5">
                     / {product.unit || 'pcs'}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Tabs: Detail Produk | Info Penting */}
-            <div>
-              <div className="flex items-center gap-6 border-b border-gray-200 mb-5">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('detail')}
-                  className={`pb-3 text-sm font-heading font-bold border-b-2 transition-colors ${
-                    activeTab === 'detail'
-                      ? 'border-[#8A63FF] text-indigo'
-                      : 'border-transparent text-gray-400 hover:text-ink'
-                  }`}
-                >
+            {/* Detail Produk Section */}
+            <div className="space-y-5">
+              <div className="border-b border-gray-200">
+                <h2 className="inline-block pb-3 text-sm font-heading font-bold text-indigo border-b-2 border-[#8A63FF]">
                   Detail Produk
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('info')}
-                  className={`pb-3 text-sm font-heading font-bold border-b-2 transition-colors ${
-                    activeTab === 'info'
-                      ? 'border-[#8A63FF] text-indigo'
-                      : 'border-transparent text-gray-400 hover:text-ink'
-                  }`}
-                >
-                  Info Penting
-                </button>
+                </h2>
               </div>
 
-              {activeTab === 'detail' ? (
-                <div className="space-y-5 text-sm">
-                  {/* Structured Tokopedia-style Key-Value Spec List */}
-                  <dl className="space-y-2 text-xs sm:text-sm">
-                    <div className="flex gap-2">
-                      <dt className="text-gray-400 w-32 shrink-0">Kondisi</dt>
-                      <dd className="text-ink font-medium">Baru (Custom Made)</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-gray-400 w-32 shrink-0">Min. Pemesanan</dt>
-                      <dd className="text-ink font-medium">{product.specs?.minOrder || `${minQty} pcs`}</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-gray-400 w-32 shrink-0">Kategori</dt>
-                      <dd className="text-indigo font-semibold">{product.category}</dd>
-                    </div>
-                    {product.specs?.material && (
-                      <div className="flex gap-2">
-                        <dt className="text-gray-400 w-32 shrink-0">Bahan</dt>
-                        <dd className="text-ink font-medium">{product.specs.material}</dd>
-                      </div>
-                    )}
+              {/* Clean Key-Value Spec List */}
+              <dl className="space-y-2.5 text-xs sm:text-sm">
+                <div className="flex gap-2">
+                  <dt className="text-gray-400 w-32 shrink-0">Kondisi</dt>
+                  <dd className="text-ink font-medium">Baru (Custom Made)</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="text-gray-400 w-32 shrink-0">Min. Pemesanan</dt>
+                  <dd className="text-ink font-medium">{product.specs?.minOrder || `${minQty} pcs`}</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="text-gray-400 w-32 shrink-0">Kategori</dt>
+                  <dd className="text-indigo font-semibold">{product.category}</dd>
+                </div>
+                {product.specs?.material && (
+                  <div className="flex gap-2">
+                    <dt className="text-gray-400 w-32 shrink-0">Bahan</dt>
+                    <dd className="text-ink font-medium">{product.specs.material}</dd>
+                  </div>
+                )}
+                {product.specs?.sizes && (
+                  <div className="flex gap-2">
+                    <dt className="text-gray-400 w-32 shrink-0">Ukuran</dt>
+                    <dd className="text-ink font-medium">{product.specs.sizes}</dd>
+                  </div>
+                )}
+              </dl>
+
+              {/* Product Description (includes printing method & production estimate) */}
+              <div className="space-y-3 text-gray-600 font-sans text-sm leading-relaxed pt-1">
+                <p>{product.description}</p>
+                {(product.specs?.method || product.specs?.estimate) && (
+                  <p>
                     {product.specs?.method && (
-                      <div className="flex gap-2">
-                        <dt className="text-gray-400 w-32 shrink-0">Teknik Cetak</dt>
-                        <dd className="text-ink font-medium">{product.specs.method}</dd>
-                      </div>
+                      <>
+                        Dikerjakan menggunakan teknik cetak{' '}
+                        <strong className="font-semibold text-navy">{product.specs.method}</strong>
+                      </>
                     )}
-                    {product.specs?.sizes && (
-                      <div className="flex gap-2">
-                        <dt className="text-gray-400 w-32 shrink-0">Ukuran</dt>
-                        <dd className="text-ink font-medium">{product.specs.sizes}</dd>
-                      </div>
+                    {product.specs?.method && product.specs?.estimate && ' '}
+                    {product.specs?.estimate && (
+                      <>
+                        dengan estimasi pengerjaan{' '}
+                        <strong className="font-semibold text-navy">{product.specs.estimate}</strong>.
+                      </>
                     )}
-                  </dl>
-
-                  {/* Product Description */}
-                  <p className="text-gray-600 font-sans leading-relaxed pt-1">
-                    {product.description}
                   </p>
-
-                  {/* Highlights Checklist */}
-                  {product.highlights?.length > 0 && (
-                    <div className="space-y-2 pt-1">
-                      <h3 className="font-heading font-bold text-navy text-sm">
-                        Keunggulan Produk
-                      </h3>
-                      <ul className="space-y-2">
-                        {product.highlights.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-gray-600 text-xs sm:text-sm">
-                            <CheckCircle2 size={16} className="text-[#8A63FF] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-purple-100 space-y-1.5">
-                    <h4 className="font-heading font-bold text-navy">Ketentuan File Desain</h4>
-                    <p>
-                      Kirim desain dalam format PNG resolusi tinggi (background transparan), PDF, CDR, atau AI. Belum punya desain? Tim kami siap bantu menyusun layoutnya gratis untuk pesanan kelompok.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-purple-100 space-y-1.5">
-                    <h4 className="font-heading font-bold text-navy">Alur Pembayaran & Produksi</h4>
-                    <p>
-                      Setelah mockup desain disetujui melalui WhatsApp, produksi dimulai setelah konfirmasi DP. Estimasi selesai {product.specs?.estimate || '3 – 5 hari kerja'} tergantung jumlah pesanan.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-purple-100 space-y-1.5">
-                    <h4 className="font-heading font-bold text-navy">Harga Grosir & Instansi</h4>
-                    <p>
-                      Pemesanan dalam jumlah besar untuk acara kampus, komunitas, atau seragam instansi mendapatkan penawaran harga khusus yang lebih hemat.
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Store / Seller Identity Card (Tokopedia-style) */}
-            <div className="py-5 border-y border-gray-100 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 rounded-full bg-[#FAF9FF] border border-purple-200 flex items-center justify-center p-1.5 shrink-0">
-                  <img
-                    src="/mascot-1.png"
-                    alt="KUB Dollyverse"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <ShieldCheck size={15} className="text-[#8A63FF] shrink-0" />
-                    <span className="font-heading font-bold text-navy text-sm truncate">
-                      KUB Dollyverse Official
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    RW 12 Putat Jaya, Surabaya · Workshop Resmi
-                  </p>
-                </div>
-              </div>
-
-              <Link
-                href="/tentang"
-                className="shrink-0 px-4 py-1.5 rounded-lg border border-indigo text-indigo hover:bg-indigo hover:text-white font-heading font-bold text-xs transition-colors"
-              >
-                Lihat Profil
-              </Link>
-            </div>
-
-            {/* Pengiriman Section (Tokopedia-style) */}
-            <div className="space-y-3">
-              <h3 className="font-heading font-bold text-navy text-sm">
-                Pengiriman & Pengambilan
-              </h3>
-              <div className="space-y-2.5 text-xs sm:text-sm text-gray-600">
-                <div className="flex items-start gap-2.5">
-                  <MapPin size={16} className="text-indigo shrink-0 mt-0.5" />
-                  <span>
-                    Dikirim dari <strong className="text-navy">Putat Jaya, Kec. Sawahan, Surabaya</strong>
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Truck size={16} className="text-indigo shrink-0 mt-0.5" />
-                  <span>
-                    Melayani pengiriman ke seluruh Indonesia atau ambil langsung di workshop Balai RW 12.
-                  </span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Clock size={16} className="text-indigo shrink-0 mt-0.5" />
-                  <span>
-                    Estimasi pengerjaan <strong className="text-navy">{product.specs?.estimate || '3 – 5 hari kerja'}</strong>
-                  </span>
-                </div>
+                )}
               </div>
             </div>
           </div>
@@ -412,7 +291,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
           {/* ================= COL 3: STICKY ORDER & QUANTITY CARD (lg:col-span-3) ================= */}
           <div className="lg:col-span-3 lg:sticky lg:top-24">
             <div className="rounded-2xl border border-purple-200/80 bg-white shadow-sm p-5 space-y-4">
-              <h2 className="font-heading font-extrabold text-navy text-base">
+              <h2 className="font-heading font-bold text-navy text-base">
                 Atur jumlah dan catatan
               </h2>
 
@@ -424,7 +303,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                   className="w-12 h-12 rounded-xl object-cover border border-purple-100 shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="font-heading font-bold text-xs text-navy truncate">
+                  <p className="font-heading font-semibold text-xs text-navy truncate">
                     {product.name}
                   </p>
                   <p className="text-[11px] text-gray-400">
@@ -497,7 +376,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
               <div className="pt-2 border-t border-gray-100">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-gray-500">Estimasi Subtotal</span>
-                  <span className="font-heading font-black text-lg text-navy">
+                  <span className="font-heading font-extrabold text-lg text-navy">
                     {formatRupiah(subtotal)}
                   </span>
                 </div>
@@ -506,15 +385,15 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                 </p>
               </div>
 
-              {/* Primary & Secondary CTAs */}
-              <div className="space-y-2.5 pt-1">
+              {/* Primary & Secondary CTAs — Side-by-side on mobile/tablet, stacked on desktop sidebar */}
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 pt-1">
                 <a
                   href={buildWaUrl(orderWaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-indigo to-[#8A63FF] hover:from-navy hover:to-indigo text-white font-heading font-bold text-sm shadow-md shadow-[#8A63FF]/25 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-gradient-to-r from-indigo to-[#8A63FF] hover:from-navy hover:to-indigo text-white font-heading font-bold text-xs sm:text-sm shadow-md shadow-[#8A63FF]/25 transition-all whitespace-nowrap"
                 >
-                  <MessageCircle size={17} />
+                  <MessageCircle size={15} className="shrink-0" />
                   <span>Pesan Sekarang</span>
                 </a>
 
@@ -522,7 +401,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                   href={buildWaUrl(consultWaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border-2 border-indigo text-indigo hover:bg-[#FAF9FF] font-heading font-bold text-sm transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 sm:px-4 rounded-xl border-2 border-indigo text-indigo hover:bg-[#FAF9FF] font-heading font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
                 >
                   <span>Konsultasi Desain</span>
                 </a>
@@ -564,7 +443,7 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
         {relatedProducts.length > 0 && (
           <section className="mt-16 pt-12 border-t border-gray-100">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-heading font-black text-xl sm:text-2xl text-navy">
+              <h2 className="font-heading font-bold text-lg sm:text-xl text-navy">
                 Produk Lainnya dari KUB Dollyverse
               </h2>
               <Link
@@ -594,11 +473,11 @@ export default function ProductDetailView({ product, relatedProducts = [] }) {
                     <span className="text-[10px] font-heading font-bold text-[#8A63FF] uppercase tracking-wider">
                       {item.category}
                     </span>
-                    <h3 className="font-heading font-bold text-navy text-sm sm:text-base mt-0.5 group-hover:text-indigo transition-colors">
+                    <h3 className="font-heading font-semibold text-navy text-sm sm:text-base mt-0.5 group-hover:text-indigo transition-colors">
                       {item.name}
                     </h3>
-                    <div className="mt-auto pt-2 font-heading font-extrabold text-ink text-sm sm:text-base">
-                      <span className="text-[11px] font-medium text-gray-400 mr-1">Mulai</span>
+                    <div className="mt-auto pt-2 font-heading font-extrabold text-indigo text-sm sm:text-base">
+                      <span className="text-[11px] font-normal text-gray-400 mr-1">Mulai</span>
                       {formatRupiah(item.price)}
                     </div>
                   </div>
