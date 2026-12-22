@@ -56,7 +56,7 @@ async function getProductBySlug(slug) {
           sanityItem.description ||
           localProduct?.description ||
           'Produk custom berkualitas dari KUB Dollyverse Surabaya dengan hasil cetak tajam dan tahan lama.',
-        price: sanityItem.price || localProduct?.price || 55000,
+        price: sanityItem.price || localProduct?.price || 65000,
         minQty: localProduct?.minQty || 10,
         unit: localProduct?.unit || 'pcs',
         priceLabel: sanityItem.priceLabel || 'Mulai dari',

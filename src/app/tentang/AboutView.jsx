@@ -95,29 +95,28 @@ export default function AboutView() {
   const [showAllPartners, setShowAllPartners] = useState(false)
   const sliderRef = useRef(null)
 
-  const totalSlides = partners.length
+  const totalSlides = 2
 
   const scrollToSlide = (targetIdx) => {
     const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx))
     setActiveSlide(clamped)
     if (sliderRef.current) {
-      const cardEl = sliderRef.current.children[clamped]
-      if (cardEl) {
-        sliderRef.current.scrollTo({
-          left: cardEl.offsetLeft - sliderRef.current.offsetLeft,
-          behavior: 'smooth',
-        })
-      }
+      const maxScroll = sliderRef.current.scrollWidth - sliderRef.current.clientWidth
+      const targetLeft = totalSlides > 1 ? (maxScroll * clamped) / (totalSlides - 1) : 0
+      sliderRef.current.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: 'smooth',
+      })
     }
   }
 
   const handleSliderScroll = () => {
     if (!sliderRef.current) return
     const { scrollLeft, clientWidth, scrollWidth } = sliderRef.current
-    if (scrollWidth <= clientWidth) return
-    const firstCard = sliderRef.current.children[0]
-    const cardStep = firstCard ? firstCard.offsetWidth + 20 : 300
-    const idx = Math.round(scrollLeft / cardStep)
+    const maxScroll = scrollWidth - clientWidth
+    if (maxScroll <= 0) return
+    const ratio = scrollLeft / maxScroll
+    const idx = Math.round(ratio * (totalSlides - 1))
     setActiveSlide(Math.max(0, Math.min(totalSlides - 1, idx)))
   }
 
@@ -355,14 +354,14 @@ export default function AboutView() {
                 <div className="mt-6 flex flex-col items-center gap-3">
                   {/* Pill Dots */}
                   <div className="flex items-center gap-2">
-                    {partners.map((p, idx) => {
+                    {Array.from({ length: totalSlides }, (_, idx) => {
                       const isCurrent = idx === activeSlide
                       return (
                         <button
-                          key={p.name}
+                          key={idx}
                           type="button"
                           onClick={() => scrollToSlide(idx)}
-                          aria-label={`Ke slide ${idx + 1}: ${p.name}`}
+                          aria-label={`Ke slide ${idx + 1} dari ${totalSlides}`}
                           className={`h-2 rounded-full transition-all duration-300 ${
                             isCurrent
                               ? 'w-6 bg-[#7C5CFC]'

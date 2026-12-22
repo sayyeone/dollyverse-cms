@@ -91,7 +91,7 @@ export default function ProductsView({ sanityProducts = [] }) {
             p.description ||
             matchedDefault?.description ||
             'Produk custom berkualitas dari KUB Dollyverse Surabaya dengan hasil cetak tajam dan tahan lama.',
-          price: p.price || matchedDefault?.price || 55000,
+          price: p.price || matchedDefault?.price || 65000,
           priceLabel: p.priceLabel || 'Mulai dari',
           badge: p.badge || null,
           imageSrc: p.image ? urlFor(p.image)?.url() : matchedDefault?.imageSrc || '/product-kaos.jpg',
