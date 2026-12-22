@@ -329,29 +329,30 @@ export default function CustomMockupStudio() {
   return (
     <section
       id="studio-mockup"
-      className="w-full grid grid-cols-1 lg:grid-cols-2 min-h-[640px] border-b border-gray-200/80"
+      className="relative w-full lg:h-[118svh] border-b border-gray-200/80"
     >
-      {/* ================= LEFT HALF: FULL-BLEED 3D STAGE ================= */}
-      <div
-        onMouseMove={handleStageMouseMove}
-        onMouseLeave={handleStageMouseLeave}
-        className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-12 sm:py-16 lg:py-20 overflow-hidden"
-      >
-        {/* Oversized Editorial Watermark Behind Garment */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 lg:sticky lg:top-[61px] lg:h-[calc(100svh-61px)]">
+        {/* ================= LEFT HALF: FULL-BLEED VIEWPORT-FITTED 3D STAGE ================= */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          onMouseMove={handleStageMouseMove}
+          onMouseLeave={handleStageMouseLeave}
+          className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-10 sm:py-12 lg:py-6 h-full overflow-hidden"
         >
-          <span className="font-heading font-black uppercase tracking-tight text-white/35 text-[24vw] lg:text-[13vw] leading-none whitespace-nowrap">
-            {currentProduct.watermark}
-          </span>
-        </div>
+          {/* Oversized Editorial Watermark Behind Garment */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          >
+            <span className="font-heading font-black uppercase tracking-tight text-white/35 text-[24vw] lg:text-[12.5vw] leading-none whitespace-nowrap">
+              {currentProduct.watermark}
+            </span>
+          </div>
 
-        {/* 3D Perspective Garment */}
-        <div
-          className="relative z-10 w-full max-w-[440px] aspect-square flex items-center justify-center"
-          style={{ perspective: '1100px' }}
-        >
+          {/* 3D Perspective Garment — Scales proportionally to laptop & monitor height */}
+          <div
+            className="relative z-10 w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[min(440px,58svh)] aspect-square flex items-center justify-center"
+            style={{ perspective: '1100px' }}
+          >
           <motion.div
             key={`${productType}-${side}`}
             initial={{ opacity: 0.75, rotateY: side === 'back' ? -22 : 22, scale: 0.97 }}
@@ -423,7 +424,7 @@ export default function CustomMockupStudio() {
         </div>
 
         {/* Minimal Stage Caption Pill */}
-        <div className="relative z-10 mt-4">
+        <div className="relative z-10 mt-2 lg:mt-3">
           <span className="inline-block px-4 py-1.5 rounded-full bg-white/55 text-navy/80 text-[11px] font-heading font-bold uppercase tracking-widest">
             {currentArt.image || currentArt.text
               ? 'Geser desain untuk atur posisi'
@@ -432,21 +433,21 @@ export default function CustomMockupStudio() {
         </div>
       </div>
 
-      {/* ================= RIGHT HALF: CLEAN EDITORIAL CONTROLS ================= */}
-      <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-14 xl:px-20 py-14 sm:py-16">
-        <div className="w-full max-w-lg space-y-6">
-          {/* Larger Editorial Heading Matching Beranda Scale */}
-          <div className="space-y-3">
-            <h2 className="font-heading font-black text-4xl sm:text-5xl xl:text-[50px] text-ink leading-[1.08] tracking-tight">
+      {/* ================= RIGHT HALF: VIEWPORT-ADAPTIVE EDITORIAL CONTROLS ================= */}
+      <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12 lg:py-5 h-full lg:overflow-y-auto">
+        <div className="w-full max-w-lg space-y-4 xl:space-y-5 2xl:space-y-6 my-auto">
+          {/* Fluid Editorial Heading Adapted for Laptop & Monitor */}
+          <div className="space-y-1.5 xl:space-y-2.5">
+            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[clamp(1.85rem,2.7vw,3rem)] text-ink leading-[1.08] tracking-tight">
               Coba Mockup <span className="text-indigo">Desainmu.</span>
             </h2>
-            <p className="font-sans text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p className="font-sans text-gray-600 text-xs sm:text-sm xl:text-base leading-relaxed">
               Unggah desain atau logo pada kaos maupun tote bag di sebelah kiri, atur posisi serta warnanya, lalu lanjut pesan lewat WhatsApp.
             </p>
           </div>
 
           {/* Minimal Product & Side Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200/80 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200/80 pb-2.5">
             <div className="flex items-center gap-6">
               <button
                 type="button"
@@ -527,7 +528,7 @@ export default function CustomMockupStudio() {
                     fileInputRef.current?.click()
                   }
                 }}
-                className={`w-full py-7 px-5 rounded-xl border border-dashed text-center cursor-pointer transition-colors ${
+                className={`w-full py-4 xl:py-6 px-5 rounded-xl border border-dashed text-center cursor-pointer transition-colors ${
                   isDraggingFile
                     ? 'border-indigo bg-indigo/5'
                     : 'border-gray-300 bg-white/75 hover:border-indigo'
@@ -718,12 +719,12 @@ export default function CustomMockupStudio() {
           </div>
 
           {/* Clean Pill Action Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
             <a
               href={buildWaUrl(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 text-center py-3.5 px-6 rounded-full bg-indigo hover:bg-navy text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+              className="w-full sm:flex-1 text-center py-3 xl:py-3.5 px-6 rounded-full bg-indigo hover:bg-navy text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
             >
               Pesan via WhatsApp
             </a>
@@ -732,13 +733,14 @@ export default function CustomMockupStudio() {
               type="button"
               onClick={handleDownloadMockup}
               disabled={isDownloading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 py-3.5 px-6 rounded-full border border-indigo text-indigo hover:bg-indigo/5 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 py-3 xl:py-3.5 px-6 rounded-full border border-indigo text-indigo hover:bg-indigo/5 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
             >
               <Download size={15} />
               <span>{isDownloading ? 'Menyimpan...' : 'Unduh'}</span>
             </button>
           </div>
         </div>
+      </div>
       </div>
     </section>
   )
