@@ -38,23 +38,28 @@ const brandIdentity = [
 
 function PartnerCard({ partner, className = '' }) {
   const FooterIcon = partner.footerIcon === 'MapPin' ? MapPin : Calendar
+  const circleBg =
+    partner.iconBg ||
+    'from-[#F6F1FF] to-[#E7DCFF] border-[#D6C4FF]/80 shadow-purple-200/60'
 
   return (
     <article
       className={`rounded-3xl border border-purple-100/90 bg-white p-6 shadow-[0_10px_30px_rgba(74,60,158,0.07)] hover:shadow-[0_14px_36px_rgba(74,60,158,0.13)] hover:border-purple-200 transition-all duration-300 flex flex-col justify-between ${className}`}
     >
       <div>
-        {/* Top Row: 3D Purple Circle Icon + Category Pill */}
+        {/* Top Row: Accent-Matched Circle Icon + Category Pill */}
         <div className="flex items-start justify-between gap-3 mb-5">
-          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#A684FF] to-[#6B46E5] shadow-md shadow-indigo/20 flex items-center justify-center p-2 shrink-0">
+          <div
+            className={`w-14 h-14 rounded-full bg-gradient-to-br border shadow-md flex items-center justify-center p-1.5 shrink-0 ${circleBg}`}
+          >
             {partner.iconSrc ? (
               <img
                 src={partner.iconSrc}
                 alt={partner.name}
-                className="w-10 h-10 object-contain drop-shadow-xs"
+                className="w-11 h-11 object-contain drop-shadow-sm"
               />
             ) : (
-              <Landmark size={26} className="text-white" />
+              <Landmark size={26} className="text-indigo" />
             )}
           </div>
 
