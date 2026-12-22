@@ -166,7 +166,7 @@ export default function ServicesView() {
                     <img
                       src={iconSrc}
                       alt={title}
-                      className="w-9 h-9 object-contain"
+                      className="w-12 h-12 object-contain"
                     />
                     <span className="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-[#7C5CFC] text-white font-heading font-bold text-xs flex items-center justify-center shadow-sm">
                       {step}
