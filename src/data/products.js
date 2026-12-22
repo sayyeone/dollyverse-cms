@@ -17,7 +17,7 @@ export const products = [
     category: 'Apparel',
     description:
       'Kaos custom kelompok minimal 10 pcs dengan teknik sablon DTF full color atau sublimasi. Warna tajam, lembut dipakai, dan awet dicuci.',
-    price: 55000,
+    price: 65000,
     minQty: 10,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
@@ -75,7 +75,7 @@ export const products = [
     category: 'Apparel',
     description:
       'Hoodie hangat dan stylish berbahan fleece tebal dengan cetak desain bebas. Ideal untuk jaket angkatan, komunitas, atau merchandise brand.',
-    price: 135000,
+    price: 155000,
     minQty: 10,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
@@ -104,7 +104,7 @@ export const products = [
     category: 'Apparel',
     description:
       'Jersey olahraga full-print sublimasi untuk tim futsal, sepak bola, e-sport, hingga komunitas lari dengan bahan ringan cepat kering.',
-    price: 95000,
+    price: 105000,
     minQty: 10,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
@@ -133,7 +133,7 @@ export const products = [
     category: 'Drinkware',
     description:
       'Mug keramik coating premium dengan cetak foto, ilustrasi, atau logo pilihan. Cocok untuk souvenir wisuda, kantor, dan hadiah.',
-    price: 16500,
+    price: 23500,
     minQty: 1,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
@@ -162,7 +162,7 @@ export const products = [
     category: 'Drinkware',
     description:
       'Tumbler stainless elegan dengan cetak desain custom yang tahan panas dan dingin. Pilihan tepat untuk seminar kit dan corporate gift.',
-    price: 38500,
+    price: 45000,
     minQty: 1,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
@@ -220,7 +220,7 @@ export const products = [
     category: 'Accessories',
     description:
       'Lanyard printing sublimasi 2 sisi full color dengan tekstur tisu lembut. Ideal untuk ID card kantor, panitia event, dan kampus.',
-    price: 8000,
+    price: 14500,
     minQty: 10,
     unit: 'pcs',
     priceLabel: 'Mulai dari',
