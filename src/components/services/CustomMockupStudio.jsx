@@ -329,15 +329,14 @@ export default function CustomMockupStudio() {
   return (
     <section
       id="studio-mockup"
-      className="relative w-full lg:h-[118svh] border-b border-gray-200/80"
+      className="relative w-full grid grid-cols-1 lg:grid-cols-2 lg:items-start border-b border-gray-200/80 bg-[#FAF9F5]"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-2 lg:sticky lg:top-[61px] lg:h-[calc(100svh-61px)]">
-        {/* ================= LEFT HALF: FULL-BLEED VIEWPORT-FITTED 3D STAGE ================= */}
-        <div
-          onMouseMove={handleStageMouseMove}
-          onMouseLeave={handleStageMouseLeave}
-          className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-10 sm:py-12 lg:py-6 h-full overflow-hidden"
-        >
+      {/* ================= LEFT HALF: STICKY FULL-BLEED 3D STAGE (NO DOUBLE SCROLLBAR) ================= */}
+      <div
+        onMouseMove={handleStageMouseMove}
+        onMouseLeave={handleStageMouseLeave}
+        className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-10 sm:py-12 lg:py-6 lg:sticky lg:top-[61px] lg:h-[calc(100svh-61px)] overflow-hidden"
+      >
           {/* Oversized Editorial Watermark Behind Garment */}
           <div
             aria-hidden="true"
@@ -433,9 +432,9 @@ export default function CustomMockupStudio() {
         </div>
       </div>
 
-      {/* ================= RIGHT HALF: VIEWPORT-ADAPTIVE EDITORIAL CONTROLS ================= */}
-      <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12 lg:py-5 h-full lg:overflow-y-auto">
-        <div className="w-full max-w-lg space-y-4 xl:space-y-5 2xl:space-y-6 my-auto">
+      {/* ================= RIGHT HALF: NATURAL PAGE SCROLL (NO INNER SCROLLBAR) ================= */}
+      <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12 lg:py-10 lg:min-h-[calc(100svh-61px)]">
+        <div className="w-full max-w-lg space-y-4 xl:space-y-5 my-auto">
           {/* Fluid Editorial Heading Adapted for Laptop & Monitor */}
           <div className="space-y-1.5 xl:space-y-2.5">
             <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[clamp(1.85rem,2.7vw,3rem)] text-ink leading-[1.08] tracking-tight">
@@ -740,7 +739,6 @@ export default function CustomMockupStudio() {
             </button>
           </div>
         </div>
-      </div>
       </div>
     </section>
   )
