@@ -13,9 +13,8 @@ import {
   ShoppingBag,
   Tag,
 } from 'lucide-react'
-import SectionHeading from '@/components/ui/SectionHeading'
 import Badge from '@/components/ui/Badge'
-import HeaderAccent from '@/components/ui/HeaderAccent'
+import PageHeader from '@/components/ui/PageHeader'
 import { products as defaultProducts, productCategories } from '@/data/products'
 import { buildWaUrl } from '@/data/contact'
 import { urlFor } from '@/sanity/client'
@@ -132,22 +131,10 @@ export default function ProductsView({ sanityProducts = [] }) {
   return (
     <>
       {/* ================= PAGE HEADER WITH BATIK ACCENTS ================= */}
-      <div className="pt-28 md:pt-32 pb-12 md:pb-14 bg-navy relative overflow-hidden">
-        <HeaderAccent />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <SectionHeading
-              title="Custom Sesukamu, Mulai 10 Pcs"
-              subtitle="Pilih produk, cek detail spesifikasi, lalu chat WhatsApp — kami siap bantu wujudkan desainmu."
-              light
-            />
-          </motion.div>
-        </div>
-      </div>
+      <PageHeader
+        title="Custom Sesukamu, Mulai 10 Pcs"
+        subtitle="Pilih produk, cek detail spesifikasi, lalu chat WhatsApp — kami siap bantu wujudkan desainmu."
+      />
 
       {/* ================= CATALOG SECTION ================= */}
       <div className="pt-6 md:pt-8 pb-16 bg-[#FAF9FF] min-h-[60vh]">

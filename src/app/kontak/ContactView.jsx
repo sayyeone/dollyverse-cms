@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { MapPin, Camera, Play, MessageCircle, ExternalLink, Clock, Navigation } from 'lucide-react'
 import SectionHeading from '@/components/ui/SectionHeading'
-import HeaderAccent from '@/components/ui/HeaderAccent'
+import PageHeader from '@/components/ui/PageHeader'
 import { locations, socials, marketplaces, buildWaUrl } from '@/data/contact'
 
 const socialIcons = { Instagram: Camera, Youtube: Play, MessageCircle }
@@ -12,22 +12,10 @@ export default function ContactView() {
   return (
     <>
       {/* Page header */}
-      <div className="pt-28 md:pt-36 pb-16 md:pb-20 bg-navy relative overflow-hidden">
-        <HeaderAccent />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <SectionHeading
-              title="Yuk, Ngobrol dengan Kami"
-              subtitle="Kami senang mendengar cerita dan kebutuhanmu. Chat WhatsApp atau datang langsung ke workshop produksi kami di Surabaya."
-              light
-            />
-          </motion.div>
-        </div>
-      </div>
+      <PageHeader
+        title="Yuk, Ngobrol dengan Kami"
+        subtitle="Kami senang mendengar cerita dan kebutuhanmu. Chat WhatsApp atau datang langsung ke workshop produksi kami di Surabaya."
+      />
 
       <main id="kontak" className="bg-white overflow-x-hidden">
         {/* Lokasi Produksi + Interactive Google Maps */}

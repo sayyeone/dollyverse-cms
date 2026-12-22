@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import SectionHeading from '@/components/ui/SectionHeading'
-import HeaderAccent from '@/components/ui/HeaderAccent'
+import PageHeader from '@/components/ui/PageHeader'
 import Timeline from '@/components/shared/Timeline'
 import { timeline, partners } from '@/data/timeline'
 import { Sparkles, ThumbsUp, Compass, ChevronDown } from 'lucide-react'
@@ -29,22 +29,10 @@ export default function AboutView() {
   return (
     <>
       {/* Page header */}
-      <div className="pt-28 md:pt-36 pb-16 md:pb-20 bg-navy relative overflow-hidden">
-        <HeaderAccent />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <SectionHeading
-              title="Transformasi Kampung Dolly Lewat Kreativitas"
-              subtitle="Cerita lengkap KUB Dollyverse — siapa kami, dari mana kami berasal, dan ke mana kami menuju."
-              light
-            />
-          </motion.div>
-        </div>
-      </div>
+      <PageHeader
+        title="Transformasi Kampung Dolly Lewat Kreativitas"
+        subtitle="Cerita lengkap KUB Dollyverse — siapa kami, dari mana kami berasal, dan ke mana kami menuju."
+      />
 
       <main className="bg-white">
         {/* Deskripsi Usaha */}
