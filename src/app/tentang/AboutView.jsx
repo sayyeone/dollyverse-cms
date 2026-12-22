@@ -1,11 +1,22 @@
 'use client';
 
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import PageHeader from '@/components/ui/PageHeader'
 import Timeline from '@/components/shared/Timeline'
 import { timeline, partners } from '@/data/timeline'
-import { Sparkles, ThumbsUp, Compass, ChevronDown } from 'lucide-react'
+import {
+  Sparkles,
+  ThumbsUp,
+  Compass,
+  ChevronDown,
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  MapPin,
+  Landmark,
+} from 'lucide-react'
 
 const brandIdentity = [
   {
@@ -23,9 +34,93 @@ const brandIdentity = [
     title: 'Maskot Sura & Buaya',
     desc: 'Perpaduan ikon khas Surabaya sebagai tekad membangun usaha sablon komunitas yang membanggakan kota.',
   },
-];
+]
+
+function PartnerCard({ partner, className = '' }) {
+  const FooterIcon = partner.footerIcon === 'MapPin' ? MapPin : Calendar
+
+  return (
+    <article
+      className={`rounded-3xl border border-purple-100/90 bg-white p-6 shadow-[0_10px_30px_rgba(74,60,158,0.07)] hover:shadow-[0_14px_36px_rgba(74,60,158,0.13)] hover:border-purple-200 transition-all duration-300 flex flex-col justify-between ${className}`}
+    >
+      <div>
+        {/* Top Row: 3D Purple Circle Icon + Category Pill */}
+        <div className="flex items-start justify-between gap-3 mb-5">
+          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#A684FF] to-[#6B46E5] shadow-md shadow-indigo/20 flex items-center justify-center p-2 shrink-0">
+            {partner.iconSrc ? (
+              <img
+                src={partner.iconSrc}
+                alt={partner.name}
+                className="w-10 h-10 object-contain drop-shadow-xs"
+              />
+            ) : (
+              <Landmark size={26} className="text-white" />
+            )}
+          </div>
+
+          {partner.badge && (
+            <span className="px-3 py-1 rounded-full bg-[#F5F1FF] border border-purple-200/70 text-[11px] font-semibold text-navy/80 whitespace-nowrap">
+              {partner.badge}
+            </span>
+          )}
+        </div>
+
+        {/* Title, Role & Description */}
+        <h3 className="font-heading font-extrabold text-navy text-lg leading-snug">
+          {partner.name}
+        </h3>
+        <p className="text-xs sm:text-[13px] font-semibold text-[#6C47E8] mt-1 mb-3">
+          {partner.role}
+        </p>
+        <p className="font-sans text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+          {partner.desc}
+        </p>
+      </div>
+
+      {/* Bottom Tag Pill */}
+      {partner.footerTag && (
+        <div className="pt-5 mt-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F5FA] text-[11px] font-medium text-navy/80">
+            <FooterIcon size={12} className="text-[#7C5CFC] shrink-0" />
+            <span>{partner.footerTag}</span>
+          </span>
+        </div>
+      )}
+    </article>
+  )
+}
 
 export default function AboutView() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [showAllPartners, setShowAllPartners] = useState(false)
+  const sliderRef = useRef(null)
+
+  const totalSlides = partners.length
+
+  const scrollToSlide = (targetIdx) => {
+    const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx))
+    setActiveSlide(clamped)
+    if (sliderRef.current) {
+      const cardEl = sliderRef.current.children[clamped]
+      if (cardEl) {
+        sliderRef.current.scrollTo({
+          left: cardEl.offsetLeft - sliderRef.current.offsetLeft,
+          behavior: 'smooth',
+        })
+      }
+    }
+  }
+
+  const handleSliderScroll = () => {
+    if (!sliderRef.current) return
+    const { scrollLeft, clientWidth, scrollWidth } = sliderRef.current
+    if (scrollWidth <= clientWidth) return
+    const firstCard = sliderRef.current.children[0]
+    const cardStep = firstCard ? firstCard.offsetWidth + 20 : 300
+    const idx = Math.round(scrollLeft / cardStep)
+    setActiveSlide(Math.max(0, Math.min(totalSlides - 1, idx)))
+  }
+
   return (
     <>
       {/* Page header */}
@@ -34,10 +129,24 @@ export default function AboutView() {
         subtitle="Cerita lengkap KUB Dollyverse — siapa kami, dari mana kami berasal, dan ke mana kami menuju."
       />
 
-      <main className="bg-white">
-        {/* Deskripsi Usaha */}
-        <section className="py-20 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-8">
+      <main className="bg-white overflow-x-hidden">
+        {/* ================= DESKRIPSI USAHA (WITH SUBTLE BATIK & MEGA ACCENTS) ================= */}
+        <section className="relative py-20 md:py-24 overflow-hidden">
+          {/* Decorative Batik & Mega Mendung filling empty background corners */}
+          <img
+            src="/batik.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-20 -left-20 w-72 sm:w-80 h-auto object-contain opacity-[0.11] z-0"
+          />
+          <img
+            src="/mega-1.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-12 right-4 w-52 sm:w-64 h-auto object-contain opacity-[0.22] z-0"
+          />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-start">
               <div>
                 <SectionHeading
@@ -60,7 +169,7 @@ export default function AboutView() {
               {/* Filosofi & Identitas Brand */}
               <div className="flex flex-col gap-4">
                 {brandIdentity.map(({ icon: Icon, title, desc }) => (
-                  <div key={title} className="p-5 rounded-2xl bg-lilac/40 border border-lilac hover:border-indigo/40 transition-colors flex items-start gap-4">
+                  <div key={title} className="p-5 rounded-2xl bg-lilac/40 border border-lilac hover:border-indigo/40 transition-colors flex items-start gap-4 backdrop-blur-[2px]">
                     <div className="w-10 h-10 rounded-xl bg-white text-indigo flex items-center justify-center shrink-0 shadow-xs">
                       <Icon size={20} />
                     </div>
@@ -80,10 +189,23 @@ export default function AboutView() {
           <div className="border-t border-lilac" />
         </div>
 
-        {/* Timeline */}
-        <section className="py-20 md:py-24 bg-[#F8F7FC]">
-          <div className="max-w-7xl mx-auto px-4 md:px-8">
-            {/* Mobile heading (layout awal) */}
+        {/* ================= TIMELINE (WITH SUBTLE MEGA MENDUNG ACCENTS) ================= */}
+        <section className="relative py-20 md:py-24 bg-[#F8F7FC] overflow-hidden">
+          <img
+            src="/mega-2.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-10 -right-12 w-60 sm:w-72 h-auto object-contain opacity-[0.18] z-0"
+          />
+          <img
+            src="/mega-1.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute bottom-8 -left-12 w-56 sm:w-64 h-auto object-contain opacity-[0.18] z-0"
+          />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+            {/* Mobile heading */}
             <SectionHeading
               title="Latar Belakang & Jejak Langkah"
               subtitle="Dari inisiasi warga hingga menjadi kelompok usaha sablon mandiri."
@@ -117,29 +239,154 @@ export default function AboutView() {
           <div className="border-t border-lilac" />
         </div>
 
-        {/* Mitra & Dukungan */}
-        <section className="py-20 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <SectionHeading
-              title="Mitra & Dukungan"
-              subtitle="Pihak-pihak yang telah mendukung perjalanan KUB Dollyverse."
-              className="mb-12"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-              {partners.map((partner, idx) => {
-                const name = typeof partner === 'string' ? partner : partner.name;
-                const role = typeof partner === 'string' ? 'Mitra Pendukung' : partner.role;
-                return (
-                  <div
-                    key={name || idx}
-                    className="p-5 rounded-2xl border border-lilac bg-white shadow-xs hover:border-violet transition-colors flex flex-col justify-between"
-                  >
-                    <span className="font-heading font-bold text-navy text-sm">{name}</span>
-                    <span className="text-xs text-gray-400 mt-2">{role}</span>
-                  </div>
-                );
-              })}
+        {/* ================= MITRA & DUKUNGAN (BATIK + MEGA MENDUNG + CAROUSEL) ================= */}
+        <section className="relative py-20 md:py-28 bg-[#FDFCFF] overflow-hidden">
+          {/* Top-right Kawung Batik Ornament */}
+          <img
+            src="/batik.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-16 -right-16 w-72 sm:w-96 h-auto object-contain opacity-[0.16] z-0"
+          />
+
+          {/* Bottom-left Kawung Batik Ornament */}
+          <img
+            src="/batik.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-20 -left-20 w-72 sm:w-96 h-auto object-contain opacity-[0.15] z-0"
+          />
+
+          {/* Left-edge Mega Mendung 2 Cloud */}
+          <img
+            src="/mega-2.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute bottom-24 -left-12 w-48 sm:w-60 h-auto object-contain opacity-35 z-0"
+          />
+
+          {/* Bottom Mega Mendung 1 Cloud */}
+          <img
+            src="/mega-1.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-10 left-[12%] sm:left-[15%] w-52 sm:w-64 h-auto object-contain opacity-35 z-0"
+          />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+            {/* Header Row with Controls */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+              <SectionHeading
+                title="Mitra & Dukungan"
+                subtitle="Pihak-pihak yang telah mendukung perjalanan KUB Dollyverse."
+              />
+
+              {/* Right Navigation Controls */}
+              <div className="flex flex-wrap items-center gap-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowAllPartners((v) => !v)}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-heading font-bold text-navy hover:text-indigo transition-colors"
+                >
+                  <span>{showAllPartners ? 'Tampilan Slide' : 'Lihat Semua Mitra'}</span>
+                  <ArrowRight size={15} />
+                </button>
+
+                {!showAllPartners && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => scrollToSlide(activeSlide - 1)}
+                        disabled={activeSlide === 0}
+                        aria-label="Mitra sebelumnya"
+                        className="w-10 h-10 rounded-full bg-[#F3EEFF] border border-purple-200/90 text-indigo flex items-center justify-center hover:bg-indigo hover:text-white disabled:opacity-40 disabled:hover:bg-[#F3EEFF] disabled:hover:text-indigo transition-all"
+                      >
+                        <ArrowLeft size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSlide(activeSlide + 1)}
+                        disabled={activeSlide >= totalSlides - 1}
+                        aria-label="Mitra berikutnya"
+                        className="w-10 h-10 rounded-full bg-[#F3EEFF] border border-purple-200/90 text-indigo flex items-center justify-center hover:bg-indigo hover:text-white disabled:opacity-40 disabled:hover:bg-[#F3EEFF] disabled:hover:text-indigo transition-all"
+                      >
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
+
+                    <span className="font-mono text-xs sm:text-sm text-gray-500 tabular-nums">
+                      {String(activeSlide + 1).padStart(2, '0')} — {String(totalSlides).padStart(2, '0')}
+                    </span>
+                  </>
+                )}
+              </div>
             </div>
+
+            {/* Cards View: Horizontal Carousel (with right peek) OR Full Expanded Grid */}
+            {showAllPartners ? (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {partners.map((partner) => (
+                  <PartnerCard key={partner.name} partner={partner} />
+                ))}
+              </motion.div>
+            ) : (
+              <>
+                <div
+                  ref={sliderRef}
+                  onScroll={handleSliderScroll}
+                  className="flex gap-5 overflow-x-auto pb-6 pt-1 -mr-4 pr-8 md:-mr-8 md:pr-16 snap-x snap-mandatory scrollbar-none"
+                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                >
+                  {partners.map((partner) => (
+                    <PartnerCard
+                      key={partner.name}
+                      partner={partner}
+                      className="shrink-0 w-[272px] sm:w-[290px] md:w-[300px] snap-start"
+                    />
+                  ))}
+                </div>
+
+                {/* Bottom Dots, Progress Bar & Slide Counter */}
+                <div className="mt-6 flex flex-col items-center gap-3">
+                  {/* Pill Dots */}
+                  <div className="flex items-center gap-2">
+                    {partners.map((p, idx) => {
+                      const isCurrent = idx === activeSlide
+                      return (
+                        <button
+                          key={p.name}
+                          type="button"
+                          onClick={() => scrollToSlide(idx)}
+                          aria-label={`Ke slide ${idx + 1}: ${p.name}`}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            isCurrent
+                              ? 'w-6 bg-[#7C5CFC]'
+                              : 'w-2 bg-gray-300 hover:bg-purple-300'
+                          }`}
+                        />
+                      )
+                    })}
+                  </div>
+
+                  {/* Progress Track */}
+                  <div className="w-36 h-1 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      style={{ width: `${((activeSlide + 1) / totalSlides) * 100}%` }}
+                      className="h-full bg-[#7C5CFC] rounded-full transition-all duration-300"
+                    />
+                  </div>
+
+                  <span className="text-xs font-sans text-gray-500">
+                    Slide {activeSlide + 1} dari {totalSlides}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </main>
