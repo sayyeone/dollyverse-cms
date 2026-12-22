@@ -33,56 +33,8 @@ export default function ServicesView() {
         {/* Interactive Mockup Customizer Studio (Kaos & Tote Bag) */}
         <CustomMockupStudio />
 
-        {/* Services detail */}
-        <section className="py-20 md:py-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-16">
-            {services.map((service, i) => {
-              const Icon = icons[service.icon]
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''}`}
-                >
-                  {/* Icon panel */}
-                  <div className={`p-6 sm:p-8 md:p-10 rounded-3xl bg-gradient-to-br from-indigo/10 to-violet/10 border border-indigo/20 flex flex-col items-start gap-4 ${i % 2 === 1 ? 'lg:order-last' : ''}`}>
-                    <div className="w-16 h-16 rounded-2xl bg-indigo/10 flex items-center justify-center text-indigo">
-                      <Icon size={32} />
-                    </div>
-                    <h2 className="font-heading font-extrabold text-navy text-2xl md:text-3xl leading-tight">
-                      {service.title}
-                    </h2>
-                    <p className="text-gray-500 leading-relaxed">{service.description}</p>
-                    <a
-                      href={buildWaUrl(service.waText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-indigo to-violet text-white font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
-                    >
-                      Tanya via WhatsApp
-                    </a>
-                  </div>
-
-                  {/* Detail list */}
-                  <ul className="flex flex-col gap-3">
-                    {service.detail.map((item, j) => (
-                      <li key={j} className="flex items-start gap-3">
-                        <CheckCircle2 size={18} className="text-violet mt-0.5 shrink-0" />
-                        <span className="text-gray-600 leading-relaxed">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )
-            })}
-          </div>
-        </section>
-
         {/* Cara Pesan */}
-        <section id="cara-pesan" className="py-20 md:py-24 bg-[#FAF9FF] border-t border-purple-100/80">
+        <section id="cara-pesan" className="py-20 md:py-24 bg-[#FAF9FF] border-b border-purple-100/80">
           <div className="max-w-6xl mx-auto px-4 md:px-8">
             {/* Centered Heading with Outward Flanking Sparkle Rays (same font style as Beranda) */}
             <div className="text-center mb-14 md:mb-16">
@@ -182,6 +134,54 @@ export default function ServicesView() {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Services detail */}
+        <section className="py-20 md:py-24">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-16">
+            {services.map((service, i) => {
+              const Icon = icons[service.icon]
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className={`grid lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''}`}
+                >
+                  {/* Icon panel */}
+                  <div className={`p-6 sm:p-8 md:p-10 rounded-3xl bg-gradient-to-br from-indigo/10 to-violet/10 border border-indigo/20 flex flex-col items-start gap-4 ${i % 2 === 1 ? 'lg:order-last' : ''}`}>
+                    <div className="w-16 h-16 rounded-2xl bg-indigo/10 flex items-center justify-center text-indigo">
+                      <Icon size={32} />
+                    </div>
+                    <h2 className="font-heading font-extrabold text-navy text-2xl md:text-3xl leading-tight">
+                      {service.title}
+                    </h2>
+                    <p className="text-gray-500 leading-relaxed">{service.description}</p>
+                    <a
+                      href={buildWaUrl(service.waText)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-indigo to-violet text-white font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
+                    >
+                      Tanya via WhatsApp
+                    </a>
+                  </div>
+
+                  {/* Detail list */}
+                  <ul className="flex flex-col gap-3">
+                    {service.detail.map((item, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <CheckCircle2 size={18} className="text-violet mt-0.5 shrink-0" />
+                        <span className="text-gray-600 leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )
+            })}
           </div>
         </section>
       </main>
