@@ -82,87 +82,110 @@ export default function PelatihanView() {
       
       {/* ================= HERO HEADER ================= */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-28 bg-navy relative overflow-hidden text-white">
-        {/* Glow ambient */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full bg-[#8A63FF]/15 blur-[130px] pointer-events-none" />
-        <div className="absolute top-10 right-10 w-80 h-80 rounded-full bg-violet/10 blur-3xl pointer-events-none" />
+        {/* Rich indigo-purple gradient matching subpage headers */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#231942] via-[#2F245C] to-[#1E1B3A] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[460px] rounded-full bg-[#8A63FF]/16 blur-[130px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
+        {/* Top-left batik ornamental accent (header-up.png) */}
+        <img
+          src="/header-up.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-14 sm:top-16 left-0 w-[62%] sm:w-[44%] lg:w-[36%] max-w-[500px] h-auto object-contain object-left-top opacity-30 sm:opacity-45 lg:opacity-60 z-0"
+        />
+
+        {/* Bottom-right batik ornamental accent */}
+        <img
+          src="/kanan-header.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute bottom-0 right-0 w-[56%] sm:w-[40%] lg:w-[34%] max-w-[460px] h-auto object-contain object-right-bottom opacity-30 sm:opacity-50 lg:opacity-70 z-0"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* Left Column */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 space-y-5 sm:space-y-6 lg:pl-6"
             >
-              {/* Title */}
-              <h1 className="font-heading font-black text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl text-white leading-[1.12]">
-                Belajar Sablon <br />
-                <span className="text-[#8A63FF] relative inline-block">
-                  Dari Nol Sampai Buka Usaha.
-                </span>
+              {/* Balanced, Fluid Title — Primarily crisp white, single warm accent phrase */}
+              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] text-white leading-[1.18] tracking-tight">
+                Belajar Sablon dari Nol,{' '}
+                <br className="hidden sm:inline" />
+                Siap <span className="text-[#C4AEFF]">Buka Usaha</span> Mandiri.
               </h1>
 
               {/* Desc */}
-              <p className="font-sans text-white/70 text-sm md:text-base leading-relaxed max-w-xl">
-                Dollyverse membuka pintu bagi siapa saja yang ingin belajar keterampilan sablon digital (DTF & sublim) dan sablon manual. Belajar langsung dari praktisi pemuda RW 12 Putat Jaya di pusat produksi eks-Wisma Barbara.
+              <p className="font-sans text-white/75 text-sm sm:text-base leading-relaxed max-w-xl">
+                Terbuka bagi siapa saja yang ingin menguasai sablon digital (DTF & sublimasi) maupun sablon manual — dibimbing langsung oleh praktisi pemuda RW 12 Putat Jaya di workshop eks-Wisma Barbara.
               </p>
 
               {/* CTA Row */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <a
                   href={buildWaUrl('Halo Dollyverse, saya ingin tanya info pendaftaran pelatihan sablon!')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-[#8A63FF] hover:bg-[#784eed] text-white font-heading font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg hover:shadow-[#8A63FF]/30 hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="inline-flex items-center gap-2.5 bg-[#8A63FF] hover:bg-[#784eed] text-white font-heading font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg shadow-[#8A63FF]/25 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
                 >
                   <MessageCircle size={18} />
-                  <span>Daftar Pelatihan via WhatsApp</span>
+                  <span>Daftar via WhatsApp</span>
                   <ArrowRight size={16} />
                 </a>
 
                 <a
                   href="#paket"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/20 hover:bg-white/10 text-white font-heading font-bold text-sm sm:text-base transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 bg-white/5 hover:bg-white/15 text-white font-heading font-bold text-sm sm:text-base backdrop-blur-xs transition-colors"
                 >
                   <span>Lihat Pilihan Kelas</span>
                 </a>
               </div>
             </motion.div>
 
-            {/* Right Column (Hero Photo Collage) */}
+            {/* Right Column (Hero Photo Card — non-overlapping badges) */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 relative"
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="lg:col-span-5 relative pb-4 sm:pb-0"
             >
-              <div className="relative rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl bg-white group rotate-1 hover:rotate-0 transition-transform duration-500">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-2xl bg-navy group">
                 <img
                   src="/gallery-pelatihan.jpg"
                   alt="Suasana Pelatihan Sablon di Wisma Barbara"
-                  className="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-72 sm:h-[340px] lg:h-[360px] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent flex flex-col justify-end p-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8A63FF]">
-                    <MapPin size={14} />
-                    <span>Eks-Wisma Barbara Lt. 3, Surabaya</span>
-                  </div>
-                  <h3 className="font-heading font-bold text-lg text-white mt-1">
+
+                {/* Top-left location pill (never blocked by bottom card) */}
+                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink/70 backdrop-blur-md border border-white/15 text-xs font-medium text-white">
+                  <MapPin size={13} className="text-[#C4AEFF] shrink-0" />
+                  <span>Eks-Wisma Barbara Lt. 3, Surabaya</span>
+                </div>
+
+                {/* Clean bottom caption */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#16122B]/90 via-[#16122B]/45 to-transparent pt-12 pb-5 px-5">
+                  <p className="font-heading font-bold text-sm sm:text-base text-white pr-36 sm:pr-44">
                     Workshop Produksi & Pelatihan Terpadu
-                  </h3>
+                  </p>
                 </div>
               </div>
 
-              {/* Floating Stat Badge */}
-              <div className="absolute -bottom-5 left-2 sm:-left-4 bg-white p-3.5 sm:p-4 rounded-2xl border border-gray-100 shadow-xl flex items-center gap-3 text-ink">
-                <div className="w-11 h-11 rounded-xl bg-lilac/70 text-indigo flex items-center justify-center shrink-0">
-                  <Award size={22} />
+              {/* Floating Certificate Badge anchored bottom-right so it never covers caption */}
+              <div className="absolute -bottom-3 right-3 sm:-bottom-5 sm:-right-3 bg-white px-4 py-3 rounded-2xl border border-purple-100 shadow-xl flex items-center gap-3 text-ink">
+                <div className="w-10 h-10 rounded-xl bg-[#ECE7FE] text-indigo flex items-center justify-center shrink-0">
+                  <Award size={20} />
                 </div>
                 <div>
-                  <p className="font-heading font-black text-sm text-ink leading-tight">Bersertifikat</p>
-                  <p className="font-sans text-xs text-gray-500">Bimbingan sampai mandiri</p>
+                  <p className="font-heading font-extrabold text-xs sm:text-sm text-navy leading-tight">
+                    Bersertifikat
+                  </p>
+                  <p className="font-sans text-[11px] text-gray-500">
+                    Bimbingan sampai mandiri
+                  </p>
                 </div>
               </div>
             </motion.div>
