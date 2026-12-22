@@ -329,14 +329,15 @@ export default function CustomMockupStudio() {
   return (
     <section
       id="studio-mockup"
-      className="relative w-full grid grid-cols-1 lg:grid-cols-2 lg:items-start border-b border-gray-200/80 bg-[#FAF9F5]"
+      className="relative w-full lg:h-[118svh] border-b border-gray-200/80 bg-[#FAF9F5]"
     >
-      {/* ================= LEFT HALF: STICKY FULL-BLEED 3D STAGE (NO DOUBLE SCROLLBAR) ================= */}
-      <div
-        onMouseMove={handleStageMouseMove}
-        onMouseLeave={handleStageMouseLeave}
-        className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-10 sm:py-12 lg:py-6 lg:sticky lg:top-[61px] lg:h-[calc(100svh-61px)] overflow-hidden"
-      >
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 lg:sticky lg:top-[61px] lg:h-[calc(100svh-61px)] lg:overflow-hidden">
+        {/* ================= LEFT HALF: VIEWPORT-LOCKED 3D STAGE ================= */}
+        <div
+          onMouseMove={handleStageMouseMove}
+          onMouseLeave={handleStageMouseLeave}
+          className="relative bg-[#E7DFFF] flex flex-col items-center justify-center px-6 py-10 sm:py-12 lg:py-4 h-full overflow-hidden"
+        >
           {/* Oversized Editorial Watermark Behind Garment */}
           <div
             aria-hidden="true"
@@ -349,335 +350,333 @@ export default function CustomMockupStudio() {
 
           {/* 3D Perspective Garment — Scales proportionally to laptop & monitor height */}
           <div
-            className="relative z-10 w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[min(440px,58svh)] aspect-square flex items-center justify-center"
+            className="relative z-10 w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[min(430px,56svh)] aspect-square flex items-center justify-center"
             style={{ perspective: '1100px' }}
           >
-          <motion.div
-            key={`${productType}-${side}`}
-            initial={{ opacity: 0.75, rotateY: side === 'back' ? -22 : 22, scale: 0.97 }}
-            animate={{
-              opacity: 1,
-              rotateX: tilt.rotateX,
-              rotateY: tilt.rotateY,
-              scale: 1,
-            }}
-            transition={{ type: 'spring', stiffness: 180, damping: 22 }}
-            style={{ transformStyle: 'preserve-3d' }}
-            className="relative w-full h-full flex items-center justify-center"
-          >
-            <RealisticGarment3D
-              imageSrc={activeGarmentSrc}
-              alt={`Mockup 3D ${currentProduct.label} ${side === 'back' ? 'Belakang' : 'Depan'}`}
-              color={currentColor}
-            />
-
-            {/* Printable Area Overlay */}
-            <div
-              ref={printAreaRef}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              className={`absolute flex flex-col items-center justify-center overflow-hidden touch-none ${
-                productType === 'kaos'
-                  ? 'top-[24%] left-[31%] w-[38%] h-[47%]'
-                  : 'top-[46%] left-[29%] w-[42%] h-[39%]'
-              } ${
-                currentArt.image || currentArt.text
-                  ? 'cursor-grab active:cursor-grabbing'
-                  : ''
-              }`}
+            <motion.div
+              key={`${productType}-${side}`}
+              initial={{ opacity: 0.75, rotateY: side === 'back' ? -22 : 22, scale: 0.97 }}
+              animate={{
+                opacity: 1,
+                rotateX: tilt.rotateX,
+                rotateY: tilt.rotateY,
+                scale: 1,
+              }}
+              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+              style={{ transformStyle: 'preserve-3d' }}
+              className="relative w-full h-full flex items-center justify-center"
             >
-              {(currentArt.image || currentArt.text) && (
-                <div
-                  style={{
-                    transform: `translate(${currentArt.x}%, ${currentArt.y}%) rotate(${currentArt.rotate}deg)`,
-                  }}
-                  className="flex flex-col items-center justify-center w-full h-full pointer-events-none select-none"
+              <RealisticGarment3D
+                imageSrc={activeGarmentSrc}
+                alt={`Mockup 3D ${currentProduct.label} ${side === 'back' ? 'Belakang' : 'Depan'}`}
+                color={currentColor}
+              />
+
+              {/* Printable Area Overlay */}
+              <div
+                ref={printAreaRef}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                className={`absolute flex flex-col items-center justify-center overflow-hidden touch-none ${
+                  productType === 'kaos'
+                    ? 'top-[24%] left-[31%] w-[38%] h-[47%]'
+                    : 'top-[46%] left-[29%] w-[42%] h-[39%]'
+                } ${
+                  currentArt.image || currentArt.text
+                    ? 'cursor-grab active:cursor-grabbing'
+                    : ''
+                }`}
+              >
+                {(currentArt.image || currentArt.text) && (
+                  <div
+                    style={{
+                      transform: `translate(${currentArt.x}%, ${currentArt.y}%) rotate(${currentArt.rotate}deg)`,
+                    }}
+                    className="flex flex-col items-center justify-center w-full h-full pointer-events-none select-none"
+                  >
+                    {currentArt.image && (
+                      <img
+                        src={currentArt.image}
+                        alt="Preview desain custom"
+                        style={{
+                          width: `${currentArt.scale}%`,
+                          maxHeight: '85%',
+                        }}
+                        className={`object-contain pointer-events-none select-none ${
+                          !currentColor.isDark ? 'mix-blend-multiply opacity-95' : 'opacity-[0.94]'
+                        }`}
+                      />
+                    )}
+                    {currentArt.text.trim() && (
+                      <span
+                        style={{ color: currentArt.textColor }}
+                        className="font-heading font-extrabold text-xs sm:text-sm text-center leading-tight mt-1 px-1 break-words max-w-full"
+                      >
+                        {currentArt.text}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Minimal Stage Caption Pill */}
+          <div className="relative z-10 mt-2">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-white/55 text-navy/80 text-[10px] sm:text-[11px] font-heading font-bold uppercase tracking-widest">
+              {currentArt.image || currentArt.text
+                ? 'Geser desain untuk atur posisi'
+                : `${currentProduct.label} · ${productType === 'kaos' ? (side === 'front' ? 'Sisi Depan' : 'Sisi Belakang') : 'Sisi Depan'}`}
+            </span>
+          </div>
+        </div>
+
+        {/* ================= RIGHT HALF: COMPACT VIEWPORT-FITTED CONTROLS (ZERO INNER SCROLL) ================= */}
+        <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-10 xl:px-16 2xl:px-20 py-10 lg:py-4 h-full">
+          <div className="w-full max-w-lg space-y-3.5 xl:space-y-4 2xl:space-y-5 my-auto">
+            {/* Editorial Heading */}
+            <div className="space-y-1 xl:space-y-1.5">
+              <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[clamp(1.65rem,2.4vw,2.75rem)] text-ink leading-[1.08] tracking-tight">
+                Coba Mockup <span className="text-indigo">Desainmu.</span>
+              </h2>
+              <p className="font-sans text-gray-600 text-xs xl:text-sm leading-relaxed">
+                Unggah desain atau logo di sebelah kiri, atur posisi serta warna, lalu lanjut pesan lewat WhatsApp.
+              </p>
+            </div>
+
+            {/* Compact Product & Side Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-2">
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={() => handleProductSwitch('kaos')}
+                  className={`pb-0.5 text-xs sm:text-sm font-heading font-bold transition-colors border-b-2 ${
+                    productType === 'kaos'
+                      ? 'border-indigo text-ink'
+                      : 'border-transparent text-gray-400 hover:text-ink'
+                  }`}
                 >
-                  {currentArt.image && (
-                    <img
-                      src={currentArt.image}
-                      alt="Preview desain custom"
-                      style={{
-                        width: `${currentArt.scale}%`,
-                        maxHeight: '85%',
-                      }}
-                      className={`object-contain pointer-events-none select-none ${
-                        !currentColor.isDark ? 'mix-blend-multiply opacity-95' : 'opacity-[0.94]'
-                      }`}
-                    />
-                  )}
-                  {currentArt.text.trim() && (
-                    <span
-                      style={{ color: currentArt.textColor }}
-                      className="font-heading font-extrabold text-xs sm:text-sm text-center leading-tight mt-1 px-1 break-words max-w-full"
-                    >
-                      {currentArt.text}
-                    </span>
-                  )}
+                  Kaos Custom
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleProductSwitch('totebag')}
+                  className={`pb-0.5 text-xs sm:text-sm font-heading font-bold transition-colors border-b-2 ${
+                    productType === 'totebag'
+                      ? 'border-indigo text-ink'
+                      : 'border-transparent text-gray-400 hover:text-ink'
+                  }`}
+                >
+                  Tote Bag
+                </button>
+              </div>
+
+              {currentProduct.hasSides && (
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setSide('front')}
+                    className={`px-3 py-1 rounded-full text-[11px] font-heading font-bold transition-colors ${
+                      side === 'front'
+                        ? 'bg-indigo text-white'
+                        : 'text-gray-500 hover:text-ink'
+                    }`}
+                  >
+                    Depan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSide('back')}
+                    className={`px-3 py-1 rounded-full text-[11px] font-heading font-bold transition-colors ${
+                      side === 'back'
+                        ? 'bg-indigo text-white'
+                        : 'text-gray-500 hover:text-ink'
+                    }`}
+                  >
+                    Belakang
+                  </button>
                 </div>
               )}
             </div>
-          </motion.div>
-        </div>
 
-        {/* Minimal Stage Caption Pill */}
-        <div className="relative z-10 mt-2 lg:mt-3">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-white/55 text-navy/80 text-[11px] font-heading font-bold uppercase tracking-widest">
-            {currentArt.image || currentArt.text
-              ? 'Geser desain untuk atur posisi'
-              : `${currentProduct.label} · ${productType === 'kaos' ? (side === 'front' ? 'Sisi Depan' : 'Sisi Belakang') : 'Sisi Depan'}`}
-          </span>
-        </div>
-      </div>
+            {/* Compact Dropzone / Uploaded Controls (Matched Height so Layout Never Overflows) */}
+            <div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                onChange={(e) => handleFileUpload(e.target.files?.[0])}
+                className="hidden"
+              />
 
-      {/* ================= RIGHT HALF: NATURAL PAGE SCROLL (NO INNER SCROLLBAR) ================= */}
-      <div className="bg-[#FAF9F5] flex items-center justify-center px-6 sm:px-12 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12 lg:py-10 lg:min-h-[calc(100svh-61px)]">
-        <div className="w-full max-w-lg space-y-4 xl:space-y-5 my-auto">
-          {/* Fluid Editorial Heading Adapted for Laptop & Monitor */}
-          <div className="space-y-1.5 xl:space-y-2.5">
-            <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-[clamp(1.85rem,2.7vw,3rem)] text-ink leading-[1.08] tracking-tight">
-              Coba Mockup <span className="text-indigo">Desainmu.</span>
-            </h2>
-            <p className="font-sans text-gray-600 text-xs sm:text-sm xl:text-base leading-relaxed">
-              Unggah desain atau logo pada kaos maupun tote bag di sebelah kiri, atur posisi serta warnanya, lalu lanjut pesan lewat WhatsApp.
-            </p>
-          </div>
-
-          {/* Minimal Product & Side Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200/80 pb-2.5">
-            <div className="flex items-center gap-6">
-              <button
-                type="button"
-                onClick={() => handleProductSwitch('kaos')}
-                className={`pb-1 text-sm sm:text-base font-heading font-bold transition-colors border-b-2 ${
-                  productType === 'kaos'
-                    ? 'border-indigo text-ink'
-                    : 'border-transparent text-gray-400 hover:text-ink'
-                }`}
-              >
-                Kaos Custom
-              </button>
-              <button
-                type="button"
-                onClick={() => handleProductSwitch('totebag')}
-                className={`pb-1 text-sm sm:text-base font-heading font-bold transition-colors border-b-2 ${
-                  productType === 'totebag'
-                    ? 'border-indigo text-ink'
-                    : 'border-transparent text-gray-400 hover:text-ink'
-                }`}
-              >
-                Tote Bag
-              </button>
-            </div>
-
-            {currentProduct.hasSides && (
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setSide('front')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-colors ${
-                    side === 'front'
-                      ? 'bg-indigo text-white'
-                      : 'text-gray-500 hover:text-ink'
-                  }`}
-                >
-                  Depan
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSide('back')}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-colors ${
-                    side === 'back'
-                      ? 'bg-indigo text-white'
-                      : 'text-gray-500 hover:text-ink'
-                  }`}
-                >
-                  Belakang
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Clean Dropzone */}
-          <div className="space-y-3">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
-              onChange={(e) => handleFileUpload(e.target.files?.[0])}
-              className="hidden"
-            />
-
-            {!currentArt.image ? (
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                onDragOver={(e) => {
-                  e.preventDefault()
-                  setIsDraggingFile(true)
-                }}
-                onDragLeave={() => setIsDraggingFile(false)}
-                onDrop={handleDrop}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+              {!currentArt.image ? (
+                <div
+                  onClick={() => fileInputRef.current?.click()}
+                  onDragOver={(e) => {
                     e.preventDefault()
-                    fileInputRef.current?.click()
-                  }
-                }}
-                className={`w-full py-4 xl:py-6 px-5 rounded-xl border border-dashed text-center cursor-pointer transition-colors ${
-                  isDraggingFile
-                    ? 'border-indigo bg-indigo/5'
-                    : 'border-gray-300 bg-white/75 hover:border-indigo'
-                }`}
-              >
-                <p className="font-heading font-bold text-sm sm:text-base text-ink">
-                  Tarik & lepas desain {productType === 'kaos' ? (side === 'front' ? 'sisi depan' : 'sisi belakang') : 'tote bag'} di sini
-                </p>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                  atau klik untuk <span className="text-indigo font-semibold underline">pilih file</span> (PNG, JPG, SVG)
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-3 py-2 border-b border-gray-200/80">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={currentArt.image}
-                      alt="Desain terunggah"
-                      className="w-11 h-11 rounded-lg object-contain bg-white p-1 shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="font-heading font-bold text-xs sm:text-sm text-ink truncate">
+                    setIsDraggingFile(true)
+                  }}
+                  onDragLeave={() => setIsDraggingFile(false)}
+                  onDrop={handleDrop}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      fileInputRef.current?.click()
+                    }
+                  }}
+                  className={`w-full py-3.5 xl:py-5 px-4 rounded-xl border border-dashed text-center cursor-pointer transition-colors ${
+                    isDraggingFile
+                      ? 'border-indigo bg-indigo/5'
+                      : 'border-gray-300 bg-white/75 hover:border-indigo'
+                  }`}
+                >
+                  <p className="font-heading font-bold text-xs sm:text-sm text-ink">
+                    Tarik & lepas desain {productType === 'kaos' ? (side === 'front' ? 'sisi depan' : 'sisi belakang') : 'tote bag'} di sini
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">
+                    atau klik untuk <span className="text-indigo font-semibold underline">pilih file</span> (PNG, JPG, SVG)
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {/* Single Compact File + Quick Actions Row */}
+                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-gray-200/80">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <img
+                        src={currentArt.image}
+                        alt="Desain terunggah"
+                        className="w-8 h-8 rounded-md object-contain bg-white p-0.5 shrink-0 border border-gray-200/70"
+                      />
+                      <p className="font-heading font-bold text-xs text-ink truncate">
                         {currentArt.fileName || 'desain.png'}
                       </p>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 shrink-0 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => updateArt({ x: 0, y: 0 })}
+                        className="text-indigo font-semibold hover:underline"
+                      >
+                        Tengah
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateArt({ x: 0, y: 0, scale: 75, rotate: 0 })}
+                        className="text-gray-400 hover:text-ink"
+                      >
+                        Reset
+                      </button>
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="text-xs text-indigo font-semibold hover:underline"
+                        className="text-indigo font-semibold hover:underline"
                       >
-                        Ganti file
+                        Ganti
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateArt({ image: null, fileName: '' })}
+                        aria-label="Hapus gambar"
+                        className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                      >
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => updateArt({ image: null, fileName: '' })}
-                    aria-label="Hapus gambar"
-                    className="p-1.5 text-gray-400 hover:text-red-500 transition-colors"
-                  >
-                    <Trash2 size={17} />
-                  </button>
-                </div>
 
-                {/* Minimal Inline Sliders */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <div className="flex justify-between text-xs text-gray-500 mb-1">
-                      <span>Ukuran</span>
-                      <span className="font-semibold text-ink">{currentArt.scale}%</span>
+                  {/* Compact 2-Col Sliders */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <div className="flex justify-between text-[11px] text-gray-500 mb-0.5">
+                        <span>Ukuran</span>
+                        <span className="font-semibold text-ink">{currentArt.scale}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={30}
+                        max={120}
+                        value={currentArt.scale}
+                        onChange={(e) => updateArt({ scale: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-indigo cursor-pointer"
+                      />
                     </div>
-                    <input
-                      type="range"
-                      min={30}
-                      max={120}
-                      value={currentArt.scale}
-                      onChange={(e) => updateArt({ scale: Number(e.target.value) })}
-                      className="w-full accent-indigo"
-                    />
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs text-gray-500 mb-1">
-                      <span>Rotasi</span>
-                      <span className="font-semibold text-ink">{currentArt.rotate}°</span>
+                    <div>
+                      <div className="flex justify-between text-[11px] text-gray-500 mb-0.5">
+                        <span>Rotasi</span>
+                        <span className="font-semibold text-ink">{currentArt.rotate}°</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={-45}
+                        max={45}
+                        value={currentArt.rotate}
+                        onChange={(e) => updateArt({ rotate: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-indigo cursor-pointer"
+                      />
                     </div>
-                    <input
-                      type="range"
-                      min={-45}
-                      max={45}
-                      value={currentArt.rotate}
-                      onChange={(e) => updateArt({ rotate: Number(e.target.value) })}
-                      className="w-full accent-indigo"
-                    />
                   </div>
                 </div>
+              )}
+            </div>
 
-                <div className="flex items-center gap-4 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => updateArt({ x: 0, y: 0 })}
-                    className="text-indigo font-semibold hover:underline"
-                  >
-                    Posisikan tengah
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => updateArt({ x: 0, y: 0, scale: 75, rotate: 0 })}
-                    className="text-gray-400 hover:text-ink"
-                  >
-                    Reset
-                  </button>
-                </div>
+            {/* Compact Single-Row Garment Color Swatches */}
+            <div className="flex flex-wrap items-center justify-between gap-2 py-0.5">
+              <div className="text-[11px] font-heading font-bold uppercase tracking-wider text-gray-500">
+                Warna {productType === 'kaos' ? 'Kaos' : 'Tas'}
+                <span className="text-ink font-semibold normal-case tracking-normal ml-1.5">
+                  · {currentColor.name}
+                </span>
               </div>
-            )}
-          </div>
 
-          {/* Garment Color Swatches */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-heading font-bold uppercase tracking-wider text-gray-500">
-                Warna {productType === 'kaos' ? 'Kaos' : 'Tote Bag'}
-              </span>
-              <span className="font-semibold text-ink">{currentColor.name}</span>
+              <div className="flex items-center gap-2">
+                {currentProduct.colors.map((c) => {
+                  const active = c.id === currentColor.id
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedColorId(c.id)
+                        if (!currentArt.text) {
+                          updateArt({ textColor: c.isDark ? '#FFFFFF' : '#18181B' })
+                        }
+                      }}
+                      title={c.name}
+                      aria-label={`Warna ${c.name}`}
+                      style={{ backgroundColor: c.hex }}
+                      className={`w-5 h-5 xl:w-6 xl:h-6 rounded-full border transition-transform ${
+                        active
+                          ? 'ring-2 ring-offset-1 ring-indigo scale-110 border-gray-300'
+                          : 'border-gray-300 hover:scale-105'
+                      }`}
+                    />
+                  )
+                })}
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              {currentProduct.colors.map((c) => {
-                const active = c.id === currentColor.id
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedColorId(c.id)
-                      if (!currentArt.text) {
-                        updateArt({ textColor: c.isDark ? '#FFFFFF' : '#18181B' })
-                      }
-                    }}
-                    title={c.name}
-                    aria-label={`Warna ${c.name}`}
-                    style={{ backgroundColor: c.hex }}
-                    className={`w-8 h-8 rounded-full border transition-transform ${
-                      active
-                        ? 'ring-2 ring-offset-2 ring-indigo scale-110 border-gray-300'
-                        : 'border-gray-300 hover:scale-105'
-                    }`}
-                  />
-                )
-              })}
-            </div>
-          </div>
 
-          {/* Optional Text Input + Intuitive Text Color Picker */}
-          <div className="space-y-3">
-            <input
-              type="text"
-              value={currentArt.text}
-              onChange={(e) => updateArt({ text: e.target.value })}
-              placeholder="Tambah teks opsional pada desain..."
-              maxLength={40}
-              className="w-full bg-transparent border-b border-gray-300 focus:border-indigo py-2 text-sm sm:text-base text-ink placeholder:text-gray-400 focus:outline-none transition-colors"
-            />
+            {/* Compact Single-Row Optional Text + Mini Text Color Palette */}
+            <div className="flex items-center gap-2.5 border-b border-gray-300 focus-within:border-indigo pb-1.5 transition-colors">
+              <input
+                type="text"
+                value={currentArt.text}
+                onChange={(e) => updateArt({ text: e.target.value })}
+                placeholder="Tambah teks opsional..."
+                maxLength={40}
+                className="flex-1 min-w-0 bg-transparent py-1 text-xs sm:text-sm text-ink placeholder:text-gray-400 focus:outline-none"
+              />
 
-            {/* Self-explanatory Text Color Selector */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-heading font-bold uppercase tracking-wider text-gray-500">
-                Warna Teks
-              </span>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {TEXT_COLOR_PRESETS.map((tc) => {
+              {/* Compact Inline Text Color Dots */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="hidden sm:inline text-[10px] font-heading font-bold uppercase tracking-wider text-gray-400 mr-0.5">
+                  Teks:
+                </span>
+                {TEXT_COLOR_PRESETS.slice(0, 5).map((tc) => {
                   const isSelected = currentArt.textColor.toLowerCase() === tc.hex.toLowerCase()
                   return (
                     <button
@@ -687,23 +686,23 @@ export default function CustomMockupStudio() {
                       title={`Warna teks ${tc.name}`}
                       aria-label={`Warna teks ${tc.name}`}
                       style={{ backgroundColor: tc.hex }}
-                      className={`w-6 h-6 rounded-full border transition-transform ${
+                      className={`w-4 h-4 rounded-full border transition-transform ${
                         isSelected
-                          ? 'ring-2 ring-offset-1 ring-indigo scale-110 border-gray-400'
+                          ? 'ring-1 ring-offset-1 ring-indigo scale-110 border-gray-400'
                           : 'border-gray-300 hover:scale-105'
                       }`}
                     />
                   )
                 })}
 
-                {/* Custom Color Picker Pill Button */}
                 <button
                   type="button"
                   onClick={() => customColorInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-300 hover:border-indigo bg-white text-[11px] font-heading font-bold text-ink transition-colors"
+                  title="Pilih warna teks lainnya"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-gray-300 hover:border-indigo bg-white text-[10px] font-heading font-bold text-ink transition-colors"
                 >
-                  <Palette size={12} className="text-indigo" />
-                  <span>Warna Lain</span>
+                  <Palette size={10} className="text-indigo" />
+                  <span>Lain</span>
                 </button>
                 <input
                   ref={customColorInputRef}
@@ -715,28 +714,28 @@ export default function CustomMockupStudio() {
                 />
               </div>
             </div>
-          </div>
 
-          {/* Clean Pill Action Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
-            <a
-              href={buildWaUrl(waMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:flex-1 text-center py-3 xl:py-3.5 px-6 rounded-full bg-indigo hover:bg-navy text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
-            >
-              Pesan via WhatsApp
-            </a>
+            {/* Clean Pill Action Row */}
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+              <a
+                href={buildWaUrl(waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:flex-1 text-center py-2.5 xl:py-3 px-5 rounded-full bg-indigo hover:bg-navy text-white font-heading font-bold text-xs uppercase tracking-wider transition-colors"
+              >
+                Pesan via WhatsApp
+              </a>
 
-            <button
-              type="button"
-              onClick={handleDownloadMockup}
-              disabled={isDownloading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 py-3 xl:py-3.5 px-6 rounded-full border border-indigo text-indigo hover:bg-indigo/5 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors disabled:opacity-50"
-            >
-              <Download size={15} />
-              <span>{isDownloading ? 'Menyimpan...' : 'Unduh'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={handleDownloadMockup}
+                disabled={isDownloading}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 py-2.5 xl:py-3 px-5 rounded-full border border-indigo text-indigo hover:bg-indigo/5 font-heading font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50"
+              >
+                <Download size={14} />
+                <span>{isDownloading ? 'Menyimpan...' : 'Unduh'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
